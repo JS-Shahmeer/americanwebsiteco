@@ -1,0 +1,94 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("Home page", () => {
+  test("renders key sections with one h1", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Websites built to");
+    for (const id of ["services-title", "why-title", "process-title", "work-title", "pricing-title", "faq-title", "contact-title"]) {
+      await expect(page.locator(`#${id}`)).toBeVisible();
+    }
+  });
+
+  test("has no horizontal overflow", async ({ page }) => {
+    await page.goto("/");
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+
+  test("SEO metadata is present", async ({ page }) => {
+    await page.goto("/");
+    await expect(page).toHaveTitle(/American Website Co/);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /web design/i);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /americanwebsiteco\.com\/?$/);
+    await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en-US");
+  });
+
+  test("structured data (Organization, WebSite, FAQPage) is valid JSON", async ({ page }) => {
+    await page.goto("/");
+    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const types = blocks.flatMap((b) => {
+      const json = JSON.parse(b);
+      const nodes = json["@graph"] ?? [json];
+      return nodes.flatMap((n: { "@type": string | string[] }) => n["@type"]);
+    });
+    expect(types).toEqual(expect.arrayContaining(["Organization", "WebSite", "FAQPage"]));
+  });
+
+  test("FAQ items expand", async ({ page }) => {
+    await page.goto("/");
+    const q = page.getByText("How long does it take to build a website?");
+    await q.click();
+    await expect(page.getByText(/one-page site usually takes/)).toBeVisible();
+  });
+
+  test("contact form validates required fields", async ({ page }) => {
+    await page.goto("/");
+    const form = page.getByRole("form", { name: "Project enquiry" });
+    await form.getByRole("button", { name: "Send my enquiry" }).click();
+    const valid = await form.evaluate((f: HTMLFormElement) => f.checkValidity());
+    expect(valid).toBe(false);
+    await expect(page.getByRole("status")).toHaveText("");
+  });
+});
+
+test.describe("Navigation", () => {
+  test("mobile menu opens and closes", async ({ page }) => {
+    await page.goto("/");
+    const toggle = page.getByRole("button", { name: "Open menu" });
+    if (!(await toggle.isVisible())) test.skip(true, "hamburger hidden at this width");
+    await toggle.click();
+    const menu = page.getByRole("navigation", { name: "Mobile" });
+    await expect(menu).toBeVisible();
+    await expect(menu.getByRole("link", { name: "Contact" })).toBeVisible();
+    await page.getByRole("button", { name: "Close menu" }).click();
+    await expect(menu).toBeHidden();
+  });
+
+  test("desktop nav shows main links", async ({ page, isMobile }) => {
+    test.skip(isMobile, "desktop only");
+    const nav = page.getByRole("navigation", { name: "Main" });
+    await page.goto("/");
+    if (!(await nav.isVisible())) test.skip(true, "nav collapsed at this width");
+    for (const label of ["About", "Services", "Industries", "Plans", "Case Studies", "Blog", "Contact"]) {
+      await expect(nav.getByRole("link", { name: label, exact: true })).toBeVisible();
+    }
+  });
+});
+
+test.describe("Crawlability (SEO / GEO)", () => {
+  test("robots.txt allows AI crawlers and links sitemap", async ({ request }) => {
+    const body = await (await request.get("/robots.txt")).text();
+    expect(body).toContain("Sitemap:");
+    expect(body).toMatch(/GPTBot/);
+    expect(body).not.toMatch(/Disallow: \/\s*$/m);
+  });
+
+  test("sitemap.xml, llms.txt, manifest and OG image respond", async ({ request }) => {
+    for (const path of ["/sitemap.xml", "/llms.txt", "/manifest.webmanifest", "/opengraph-image", "/icon.svg"]) {
+      const res = await request.get(path);
+      expect(res.status(), path).toBe(200);
+    }
+  });
+});
