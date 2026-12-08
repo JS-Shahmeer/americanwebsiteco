@@ -13,4 +13,5 @@ test("capture full-page screenshot", async ({ page }, info) => {
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(1500);
   await page.screenshot({ path: `screenshots/home-${info.project.name}.png`, fullPage: true });
+  await page.screenshot({ path: `screenshots/home-${info.project.name}.jpg`, fullPage: true, type: "jpeg", quality: 45, scale: "css" });
 });

@@ -47,8 +47,7 @@ jobs:
       - name: Print screenshot previews
         if: always()
         run: |
-          for f in screenshots/*.png; do
+          for f in screenshots/*.jpg; do
             [ -f "$f" ] || continue
-            convert "$f" -resize 50% -quality 55 /tmp/p.jpg 2>/dev/null || continue
-            echo "SHOT_BEGIN $(basename "$f")"; base64 -w0 /tmp/p.jpg; echo; echo "SHOT_END"
+            echo "SHOT_BEGIN $(basename "$f")"; base64 -w0 "$f"; echo; echo "SHOT_END"
           done
