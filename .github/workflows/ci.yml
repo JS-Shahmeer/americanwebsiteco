@@ -43,3 +43,12 @@ jobs:
           name: screenshots
           path: screenshots/
           retention-days: 14
+      # Temporary: print downscaled screenshots into the log for remote review.
+      - name: Print screenshot previews
+        if: always()
+        run: |
+          for f in screenshots/*.png; do
+            [ -f "$f" ] || continue
+            convert "$f" -resize 50% -quality 55 /tmp/p.jpg 2>/dev/null || continue
+            echo "SHOT_BEGIN $(basename "$f")"; base64 -w0 /tmp/p.jpg; echo; echo "SHOT_END"
+          done

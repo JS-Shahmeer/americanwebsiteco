@@ -2,7 +2,8 @@ import { test } from "@playwright/test";
 
 // Full-page screenshots for visual review; uploaded as a CI artifact.
 test("capture full-page screenshot", async ({ page }, info) => {
-  await page.goto("/", { waitUntil: "networkidle" });
+  test.setTimeout(120_000);
+  await page.goto("/");
   // Scroll through the page so lazy images load.
   const height = await page.evaluate(() => document.body.scrollHeight);
   for (let y = 0; y < height; y += 600) {
@@ -10,6 +11,6 @@ test("capture full-page screenshot", async ({ page }, info) => {
     await page.waitForTimeout(120);
   }
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForLoadState("networkidle");
+  await page.waitForTimeout(1500);
   await page.screenshot({ path: `screenshots/home-${info.project.name}.png`, fullPage: true });
 });

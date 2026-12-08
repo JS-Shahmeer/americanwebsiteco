@@ -12,8 +12,22 @@ test.describe("Home page", () => {
 
   test("has no horizontal overflow", async ({ page }) => {
     await page.goto("/");
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(overflow).toBeLessThanOrEqual(0);
+    const offenders = await page.evaluate(() =>
+      [...document.querySelectorAll("body *")]
+        .filter((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.width === 0) return false;
+          // ignore content inside elements that clip their own overflow
+          for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+            const o = getComputedStyle(p).overflowX;
+            if (o !== "visible") return false;
+          }
+          return r.right > window.innerWidth + 1 || r.left < -1;
+        })
+        .slice(0, 5)
+        .map((el) => `${el.tagName}.${String(el.className).slice(0, 80)}`),
+    );
+    expect(offenders, "elements wider than the viewport").toEqual([]);
   });
 
   test("SEO metadata is present", async ({ page }) => {

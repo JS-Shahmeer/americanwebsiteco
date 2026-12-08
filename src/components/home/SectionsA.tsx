@@ -7,7 +7,8 @@ import { Arrow, Check, Heading } from "./ui";
 export function RollBand() {
   const words = [...rollWords, ...rollWords];
   return (
-    <div aria-hidden="true" className="relative z-10 -my-px overflow-hidden bg-brand py-5 [transform:rotate(-1.5deg)_scale(1.03)]">
+    <div aria-hidden="true" className="relative z-10 -my-6 overflow-hidden py-6">
+      <div className="bg-brand py-5 [transform:rotate(-1.5deg)_scale(1.03)]">
       <div className="flex w-max animate-marquee items-center gap-10">
         {words.map((w, i) => (
           <span key={i} className="flex items-center gap-10 font-display text-2xl font-bold whitespace-nowrap text-[#180c08] sm:text-4xl">
@@ -15,6 +16,7 @@ export function RollBand() {
             <svg viewBox="0 0 24 24" className="size-6 sm:size-8" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" /></svg>
           </span>
         ))}
+      </div>
       </div>
     </div>
   );
@@ -209,8 +211,8 @@ export function WhyUs() {
           </ul>
         </div>
         <div className="relative">
-          <div aria-hidden="true" className="absolute -top-6 -right-4 size-40 rotate-12 rounded-3xl bg-brand" />
-          <div aria-hidden="true" className="absolute -bottom-6 -left-4 size-32 -rotate-12 rounded-3xl border-2 border-brand" />
+          <div aria-hidden="true" className="absolute -top-6 right-2 size-40 rotate-12 sm:-right-4 rounded-3xl bg-brand" />
+          <div aria-hidden="true" className="absolute -bottom-6 left-2 size-32 -rotate-12 sm:-left-4 rounded-3xl border-2 border-brand" />
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-hairline">
             <Photo id={photos.teamDiverse} alt="Agency team reviewing a website build" />
           </div>
@@ -225,7 +227,7 @@ export function Strategies() {
     <section aria-labelledby="strategies-title" className="section bg-band">
       <div className="container-x grid items-center gap-14 lg:grid-cols-2">
         <div className="relative order-2 lg:order-1">
-          <div aria-hidden="true" className="absolute -top-8 -left-6 size-44 -rotate-6 rounded-[2rem] bg-gradient-to-br from-brand-2 to-brand-3" />
+          <div aria-hidden="true" className="absolute -top-8 left-2 size-44 -rotate-6 sm:-left-6 rounded-[2rem] bg-gradient-to-br from-brand-2 to-brand-3" />
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-hairline">
             <Photo id={photos.dashboardScreen} alt="Performance dashboard on a monitor" />
           </div>
