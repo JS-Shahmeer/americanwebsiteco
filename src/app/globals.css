@@ -2,21 +2,26 @@
 
 /* ---------- Design tokens: American Website Co ---------- */
 @theme {
-  --color-ink: #0a1630;          /* deep navy, primary dark surface */
-  --color-ink-2: #11214a;
-  --color-navy: #1b3a8a;
-  --color-brand: #d62839;        /* "old glory" red, primary accent */
-  --color-brand-dark: #b01f2e;
-  --color-sky: #3b82f6;
-  --color-cream: #f7f5f0;
-  --color-line: #e6e3db;
-  --color-muted: #5b6478;
+  --color-ink: #0a0605;        /* page background (warm near-black) */
+  --color-band: #0e0908;       /* alternate section band */
+  --color-card: #161110;       /* card surface */
+  --color-card-2: #1d1614;
+  --color-paper: #f7f3f1;      /* primary text on dark */
+  --color-dim: #a39a96;        /* secondary text */
+  --color-hairline: rgb(255 255 255 / 0.08);
+  --color-brand: #f94c30;      /* orange-red accent */
+  --color-brand-2: #ff6a4d;
+  --color-brand-3: #c0301c;
+  --color-brand-deep: #651f14;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
 
-  --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee: marquee 35s linear infinite;
+  --animate-marquee-slow: marquee 60s linear infinite;
   --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 40s linear infinite;
 
   @keyframes marquee {
     from { transform: translateX(0); }
@@ -24,17 +29,19 @@
   }
   @keyframes float {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+    50% { transform: translateY(-12px); }
   }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
+    background: var(--color-ink);
   }
   body {
-    @apply bg-white font-sans text-ink antialiased;
+    @apply bg-ink font-sans text-paper antialiased;
+    overflow-x: clip;
   }
   h1, h2, h3, h4 {
     @apply font-display tracking-tight;
@@ -42,28 +49,52 @@
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-brand;
   }
+  ::selection {
+    @apply bg-brand text-white;
+  }
 }
 
 @utility container-x {
   @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
 }
+/* Italic serif accent word used inside headings */
+@utility accent {
+  @apply font-serif font-normal tracking-normal text-brand italic;
+}
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 sm:text-base;
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold whitespace-nowrap transition duration-200;
 }
 @utility btn-primary {
-  @apply btn bg-brand text-white shadow-lg shadow-brand/25 hover:bg-brand-dark hover:-translate-y-0.5;
+  @apply btn text-[#180c08] shadow-[0_10px_40px_-10px_rgb(249_76_48/0.7)] hover:-translate-y-0.5 hover:brightness-110;
+  background-image: linear-gradient(100deg, #ff6a4d, #f94c30 52%, #c0301c);
 }
 @utility btn-ghost {
-  @apply btn border border-current/25 hover:border-current/60;
+  @apply btn border border-white/15 bg-white/[0.03] text-paper hover:border-white/40;
 }
-@utility eyebrow {
-  @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-brand uppercase;
+@utility tag {
+  @apply inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-3.5 py-1 font-mono text-[11px] font-medium tracking-[0.18em] text-brand uppercase;
 }
 @utility section {
-  @apply py-20 sm:py-28;
+  @apply py-24 md:py-32;
 }
 @utility h2 {
-  @apply text-3xl leading-tight font-bold sm:text-4xl lg:text-5xl;
+  @apply text-[2.25rem] leading-[1.05] font-bold sm:text-5xl lg:text-[3.4rem];
+}
+@utility card {
+  @apply rounded-3xl border border-hairline bg-card;
+}
+@utility wash-hero {
+  background-image: radial-gradient(80% 60% at 10% -10%, rgb(101 31 20 / 0.8), transparent 55%);
+}
+@utility outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.22);
+}
+
+/* Sticky stacked process cards */
+.stack-card {
+  position: sticky;
+  top: calc(7rem + var(--i) * 1.25rem);
 }
 
 @media (prefers-reduced-motion: reduce) {

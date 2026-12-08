@@ -1,6 +1,7 @@
 import { Hero } from "@/components/home/Hero";
-import { Intro, Marquee, Process, Services, WhyUs, Work } from "@/components/home/Sections";
-import { Contact, Faq, Pricing, Testimonials } from "@/components/home/Sections2";
+import { CoreValues, Intro, RollBand, Services, Strategies, WhyUs } from "@/components/home/SectionsA";
+import { CaseStudies, Contact, Counters, Faq, Process, Testimonials } from "@/components/home/SectionsB";
+import { Capabilities, Pricing, Work } from "@/components/home/Interactive";
 import { JsonLd } from "@/components/JsonLd";
 import { faqSchema } from "@/lib/schema";
 
@@ -8,12 +9,17 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Marquee />
+      <RollBand />
       <Intro />
       <Services />
+      <CoreValues />
       <WhyUs />
+      <Strategies />
       <Process />
+      <Counters />
+      <Capabilities />
       <Work />
+      <CaseStudies />
       <Pricing />
       <Testimonials />
       <Faq />

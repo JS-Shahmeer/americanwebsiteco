@@ -4,7 +4,7 @@ test.describe("Home page", () => {
   test("renders key sections with one h1", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Websites built to");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("We build websites");
     for (const id of ["services-title", "why-title", "process-title", "work-title", "pricing-title", "faq-title", "contact-title"]) {
       await expect(page.locator(`#${id}`)).toBeVisible();
     }
@@ -43,6 +43,16 @@ test.describe("Home page", () => {
     await expect(page.getByText(/one-page site usually takes/)).toBeVisible();
   });
 
+  test("tabs switch capability, portfolio and pricing panels", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("tablist", { name: "Capabilities" }).getByRole("tab", { name: "AI Solutions" }).click();
+    await expect(page.getByRole("tabpanel", { name: "AI Solutions" })).toBeVisible();
+    await page.getByRole("tablist", { name: "Pricing category" }).getByRole("tab", { name: "E-commerce" }).click();
+    await expect(page.getByRole("tabpanel", { name: "E-commerce" })).toContainText("Growth Store");
+    await page.getByRole("tablist", { name: "Filter portfolio" }).getByRole("tab", { name: "Branding" }).click();
+    await expect(page.locator("#work article")).toHaveCount(1);
+  });
+
   test("contact form validates required fields", async ({ page }) => {
     await page.goto("/");
     const form = page.getByRole("form", { name: "Project enquiry" });
@@ -61,7 +71,7 @@ test.describe("Navigation", () => {
     await toggle.click();
     const menu = page.getByRole("navigation", { name: "Mobile" });
     await expect(menu).toBeVisible();
-    await expect(menu.getByRole("link", { name: "Contact" })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "Contact Us" })).toBeVisible();
     await page.getByRole("button", { name: "Close menu" }).click();
     await expect(menu).toBeHidden();
   });
@@ -71,7 +81,7 @@ test.describe("Navigation", () => {
     const nav = page.getByRole("navigation", { name: "Main" });
     await page.goto("/");
     if (!(await nav.isVisible())) test.skip(true, "nav collapsed at this width");
-    for (const label of ["About", "Services", "Industries", "Plans", "Case Studies", "Blog", "Contact"]) {
+    for (const label of ["About Us", "Services", "Industries", "Plans", "Blogs", "Case Studies", "Contact Us"]) {
       await expect(nav.getByRole("link", { name: label, exact: true })).toBeVisible();
     }
   });

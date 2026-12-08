@@ -6,15 +6,21 @@ const industries = nav.find((n) => n.label === "Industries")?.children ?? [];
 
 export function Footer() {
   return (
-    <footer className="bg-ink text-white/75">
-      <div className="container-x grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <footer className="border-t border-hairline bg-band pb-24 text-paper">
+      <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div className="space-y-5">
-          <Logo light />
-          <p className="max-w-sm text-sm leading-relaxed">{site.description}</p>
-          <address className="space-y-1 text-sm not-italic">
-            <a href={site.phoneHref} className="block hover:text-white">{site.phone}</a>
-            <a href={`mailto:${site.email}`} className="block hover:text-white">{site.email}</a>
-            <span className="block">{site.hours}</span>
+          <Logo />
+          <p className="max-w-xs text-sm leading-relaxed text-dim">{site.tagline}</p>
+          <address className="space-y-2 text-sm not-italic">
+            <a href={site.phoneHref} className="flex items-center gap-2 hover:text-brand">
+              <Dot /> Call: {site.phone}
+            </a>
+            <a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:text-brand">
+              <Dot /> {site.email}
+            </a>
+            <span className="flex items-center gap-2 text-dim">
+              <Dot /> {site.hours}
+            </span>
           </address>
         </div>
 
@@ -22,32 +28,33 @@ export function Footer() {
           {services.map((s) => (
             <FooterLink key={s.slug} href={`/services/${s.slug}`}>{s.title}</FooterLink>
           ))}
+          <FooterLink href="/plans">Packages & Pricing</FooterLink>
         </FooterCol>
 
-        <FooterCol title="Industries">
+        <FooterCol title="Company">
+          <FooterLink href="/about">About Us</FooterLink>
+          <FooterLink href="/case-studies">Case Studies</FooterLink>
+          <FooterLink href="/blog">Blogs</FooterLink>
+          <FooterLink href="/reviews">Reviews</FooterLink>
+          <FooterLink href="/contact">Contact Us</FooterLink>
+          <FooterLink href="/industries">Industries We Serve</FooterLink>
+        </FooterCol>
+
+        <FooterCol title="Top Industries">
           {industries.map((i) => (
             <FooterLink key={i.href} href={i.href}>{i.label}</FooterLink>
           ))}
         </FooterCol>
-
-        <FooterCol title="Company">
-          <FooterLink href="/about">About us</FooterLink>
-          <FooterLink href="/case-studies">Case studies</FooterLink>
-          <FooterLink href="/plans">Plans & pricing</FooterLink>
-          <FooterLink href="/reviews">Reviews</FooterLink>
-          <FooterLink href="/blog">Blog</FooterLink>
-          <FooterLink href="/contact">Contact</FooterLink>
-        </FooterCol>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-4 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+      <div className="container-x">
+        <div className="flex flex-col gap-4 border-t border-hairline py-6 text-xs text-dim sm:flex-row sm:items-center sm:justify-between">
           <p>© <Year /> {site.name}. All rights reserved.</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
-            <li><Link href="/privacy-policy" className="hover:text-white">Privacy policy</Link></li>
-            <li><Link href="/terms" className="hover:text-white">Terms & conditions</Link></li>
-            <li><Link href="/refund-policy" className="hover:text-white">Refund policy</Link></li>
-            <li><a href="/sitemap.xml" className="hover:text-white">Sitemap</a></li>
+            <li><Link href="/privacy-policy" className="hover:text-paper">Privacy Policy</Link></li>
+            <li><Link href="/terms" className="hover:text-paper">Terms & Conditions</Link></li>
+            <li><Link href="/refund-policy" className="hover:text-paper">Refund Policy</Link></li>
+            <li><a href="/sitemap.xml" className="hover:text-paper">Sitemap</a></li>
           </ul>
         </div>
       </div>
@@ -55,11 +62,15 @@ export function Footer() {
   );
 }
 
+function Dot() {
+  return <span className="size-1.5 rounded-full bg-brand" aria-hidden="true" />;
+}
+
 function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="mb-4 text-sm font-semibold tracking-wider text-white uppercase">{title}</h2>
-      <ul className="space-y-2.5 text-sm">{children}</ul>
+      <h2 className="mb-5 font-mono text-[11px] tracking-[0.2em] text-dim uppercase">{title}</h2>
+      <ul className="space-y-3 text-sm">{children}</ul>
     </div>
   );
 }
@@ -67,7 +78,7 @@ function FooterCol({ title, children }: { title: string; children: React.ReactNo
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link href={href} className="transition hover:text-white">{children}</Link>
+      <Link href={href} className="text-paper/85 transition hover:text-brand">{children}</Link>
     </li>
   );
 }
