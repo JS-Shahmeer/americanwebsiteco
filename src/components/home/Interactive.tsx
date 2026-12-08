@@ -17,7 +17,7 @@ function Tabs({ tabs, active, onChange, label }: { tabs: string[]; active: numbe
           aria-selected={active === i}
           onClick={() => onChange(i)}
           className={`shrink-0 rounded-full px-4 py-2 font-mono text-[11px] tracking-[0.15em] uppercase transition ${
-            active === i ? "bg-brand text-[#180c08]" : "border border-hairline text-dim hover:text-paper"
+            active === i ? "bg-brand text-on-brand" : "border border-hairline text-dim hover:text-paper"
           }`}
         >
           {t}
@@ -70,7 +70,7 @@ export function Work() {
   const [filter, setFilter] = useState(0);
   const items = filter === 0 ? work : work.filter((w) => w.category === workFilters[filter]);
   return (
-    <section id="work" aria-labelledby="work-title" className="section relative overflow-hidden bg-[#121212]">
+    <section id="work" aria-labelledby="work-title" className="section relative overflow-hidden bg-band">
       <div className="container-x">
         <h2 id="work-title" className="text-center font-display text-[5.5rem] leading-none font-bold tracking-tighter sm:text-[11rem] lg:text-[15rem]">
           Work
@@ -93,7 +93,7 @@ export function Work() {
                     <h3 className="font-semibold">{w.title}</h3>
                     <p className="text-xs text-dim">{w.category}</p>
                   </div>
-                  <span className="grid size-10 place-items-center rounded-full border border-hairline text-brand transition group-hover:bg-brand group-hover:text-[#180c08]" aria-hidden="true">
+                  <span className="grid size-10 place-items-center rounded-full border border-hairline text-brand transition group-hover:bg-brand group-hover:text-on-brand" aria-hidden="true">
                     <Arrow />
                   </span>
                 </div>
@@ -113,7 +113,7 @@ export function Pricing() {
   const [active, setActive] = useState(0);
   return (
     <section id="pricing" aria-labelledby="pricing-title" className="section relative overflow-hidden">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(70%_50%_at_50%_0%,rgb(101_31_20/0.55),transparent_70%)]" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(70%_50%_at_50%_0%,rgb(201_243_29/0.10),transparent_70%)]" />
       <div className="container-x">
         <Heading
           id="pricing-title"
@@ -132,11 +132,11 @@ export function Pricing() {
               <li
                 key={p.name}
                 className={`relative flex flex-col rounded-[1.5rem] p-6 ${
-                  "featured" in p && p.featured ? "border border-brand bg-gradient-to-b from-brand/15 to-card shadow-[0_0_60px_-15px_rgb(249_76_48/0.6)]" : "card"
+                  "featured" in p && p.featured ? "border border-brand bg-gradient-to-b from-brand/15 to-card shadow-[0_0_60px_-15px_rgb(201_243_29/0.45)]" : "card"
                 }`}
               >
                 {"featured" in p && p.featured && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-brand px-3 py-1 font-mono text-[10px] tracking-widest text-[#180c08] uppercase">
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-brand px-3 py-1 font-mono text-[10px] tracking-widest text-on-brand uppercase">
                     Recommended
                   </span>
                 )}

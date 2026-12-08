@@ -7,8 +7,8 @@ export function Logo() {
       <svg viewBox="0 0 48 32" className="h-7 w-auto shrink-0" aria-hidden="true">
         <defs>
           <linearGradient id="lg" x1="0" x2="1">
-            <stop offset="0" stopColor="#ff6a4d" />
-            <stop offset="1" stopColor="#c0301c" />
+            <stop offset="0" stopColor="#d9ff4a" />
+            <stop offset="1" stopColor="#a8cc0f" />
           </linearGradient>
         </defs>
         <path d="M2 30 16 2l14 28h-6L16 14 8 30z" fill="url(#lg)" />

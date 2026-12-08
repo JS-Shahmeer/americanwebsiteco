@@ -72,9 +72,9 @@ export function GlowWave({ className = "" }: { className?: string }) {
     <svg viewBox="0 0 1200 260" preserveAspectRatio="none" className={className} aria-hidden="true">
       <defs>
         <linearGradient id="wavefade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ff6a4d" stopOpacity=".05" />
-          <stop offset=".6" stopColor="#f94c30" stopOpacity=".9" />
-          <stop offset="1" stopColor="#c0301c" stopOpacity=".3" />
+          <stop offset="0" stopColor="#d9ff4a" stopOpacity=".05" />
+          <stop offset=".6" stopColor="#c9f31d" stopOpacity=".9" />
+          <stop offset="1" stopColor="#a8cc0f" stopOpacity=".3" />
         </linearGradient>
       </defs>
       <g fill="none" stroke="url(#wavefade)" strokeDasharray="2 7" strokeLinecap="round" strokeWidth="2">

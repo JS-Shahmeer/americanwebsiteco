@@ -1,5 +1,5 @@
 import { Hero } from "@/components/home/Hero";
-import { CoreValues, Intro, RollBand, Services, Strategies, WhyUs } from "@/components/home/SectionsA";
+import { About, CoreValues, Intro, RollBand, Services, Strategies, WhyUs } from "@/components/home/SectionsA";
 import { CaseStudies, Contact, Counters, Faq, Process, Testimonials } from "@/components/home/SectionsB";
 import { Capabilities, Pricing, Work } from "@/components/home/Interactive";
 import { JsonLd } from "@/components/JsonLd";
@@ -11,6 +11,7 @@ export default function HomePage() {
       <Hero />
       <RollBand />
       <Intro />
+      <About />
       <Services />
       <CoreValues />
       <WhyUs />

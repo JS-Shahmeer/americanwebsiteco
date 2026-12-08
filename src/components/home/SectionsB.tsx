@@ -56,7 +56,7 @@ export function Process() {
 /** Big outlined-circle counters (deswave). */
 export function Counters() {
   return (
-    <section aria-label="Results in numbers" className="border-y border-hairline bg-band py-16">
+    <section aria-label="Results in numbers" className="theme-light py-20">
       <dl className="container-x grid gap-6 sm:grid-cols-3">
         {counters.map((c) => (
           <div key={c.label} className="relative mx-auto grid aspect-square w-full max-w-72 place-items-center rounded-full border border-hairline text-center">
@@ -86,7 +86,7 @@ export function CaseStudies() {
               <article className="group relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-hairline">
                 <Photo id={c.photo} alt={`${c.sector} case study`} sizes="(min-width: 768px) 33vw, 100vw" className="transition duration-700 group-hover:scale-105" />
                 <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-                <span className="absolute top-4 left-4 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-[#180c08]">{c.badge}</span>
+                <span className="absolute top-4 left-4 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-on-brand">{c.badge}</span>
                 <div className="absolute inset-x-0 bottom-0 p-6">
                   <p className="font-mono text-[11px] tracking-[0.2em] text-brand uppercase">{c.sector}</p>
                   <h3 className="mt-2 text-xl leading-snug font-bold">{c.title}</h3>
@@ -138,7 +138,7 @@ export function Testimonials() {
 
 export function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="section">
+    <section id="faq" aria-labelledby="faq-title" className="section theme-light">
       <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr]">
         <Heading id="faq-title" tag="FAQ" before="Questions," accent="answered." lead="Straight answers about cost, timelines, SEO, GEO and AEO." />
         <div className="space-y-3">
@@ -162,7 +162,7 @@ export function Faq() {
 /** Orange "Let's talk" band with oversized asterisk (autobyte) + enquiry form. */
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="section relative isolate overflow-hidden bg-brand text-[#180c08]">
+    <section id="contact" aria-labelledby="contact-title" className="section relative isolate overflow-hidden bg-brand text-on-brand">
       <svg viewBox="0 0 24 24" aria-hidden="true" className="animate-spin-slow absolute -top-24 -right-24 -z-10 size-[36rem] text-black/10">
         <path fill="currentColor" d="M10.5 0h3v8.4l6-6 2.1 2.1-6 6H24v3h-8.4l6 6-2.1 2.1-6-6V24h-3v-8.4l-6 6-2.1-2.1 6-6H0v-3h8.4l-6-6 2.1-2.1 6 6z" />
       </svg>
