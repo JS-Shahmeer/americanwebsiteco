@@ -43,7 +43,7 @@ jobs:
           name: screenshots
           path: screenshots/
           retention-days: 14
-      # Temporary: print downscaled screenshots into the log for remote review.
+      # Print JPEG screenshot previews into the log (handy for remote visual review).
       - name: Print screenshot previews
         if: always()
         run: |

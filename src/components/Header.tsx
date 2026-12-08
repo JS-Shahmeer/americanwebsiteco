@@ -26,7 +26,7 @@ export function Header() {
               <li key={item.href} className="group relative">
                 <Link
                   href={item.href}
-                  className="flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-paper/80 transition hover:text-paper"
+                  className="flex items-center gap-1 rounded-full px-2.5 py-2 text-sm font-medium whitespace-nowrap text-paper/80 transition hover:text-paper"
                 >
                   {item.label}
                   {item.children && (
@@ -54,7 +54,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href={site.phoneHref} className="hidden items-center gap-2 rounded-full border border-hairline bg-white/[0.03] px-4 py-2 text-xs text-paper/70 lg:flex">
+          <a href={site.phoneHref} className="hidden items-center gap-2 rounded-full border border-hairline bg-white/[0.03] px-4 py-2 text-xs whitespace-nowrap text-paper/70 lg:flex xl:hidden 2xl:flex">
             <PhoneIcon /> Call Us Now: <span className="font-semibold text-paper">{site.phone}</span>
           </a>
           <Link href="#contact" className="btn-primary hidden px-5! py-2.5! sm:inline-flex">
