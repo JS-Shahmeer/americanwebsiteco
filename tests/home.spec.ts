@@ -5,7 +5,7 @@ test.describe("Home page", () => {
     await page.goto("/");
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("We build websites");
-    for (const id of ["services-title", "why-title", "process-title", "work-title", "pricing-title", "faq-title", "contact-title"]) {
+    for (const id of ["services-title", "why-title", "process-title", "work-title", "calculator-title", "values-title", "faq-title", "contact-title"]) {
       await expect(page.locator(`#${id}`)).toBeVisible();
     }
   });
@@ -57,12 +57,10 @@ test.describe("Home page", () => {
     await expect(page.getByText(/one-page site usually takes/)).toBeVisible();
   });
 
-  test("tabs switch capability and pricing panels", async ({ page }) => {
+  test("tabs switch capability panels", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("tablist", { name: "Capabilities" }).getByRole("tab", { name: "AI Solutions" }).click();
     await expect(page.getByRole("tabpanel", { name: "AI Solutions" })).toBeVisible();
-    await page.getByRole("tablist", { name: "Pricing category" }).getByRole("tab", { name: "E-commerce" }).click();
-    await expect(page.getByRole("tabpanel", { name: "E-commerce" })).toContainText("Growth Store");
   });
 
   test("contact form validates required fields", async ({ page }) => {
@@ -71,7 +69,7 @@ test.describe("Home page", () => {
     await form.getByRole("button", { name: "Send my enquiry" }).click();
     const valid = await form.evaluate((f: HTMLFormElement) => f.checkValidity());
     expect(valid).toBe(false);
-    await expect(page.getByRole("status")).toHaveText("");
+    await expect(form.getByRole("status")).toHaveText("");
   });
 });
 
@@ -141,4 +139,48 @@ test("hero fits in one screen", async ({ page }) => {
   expect(box!.height).toBeLessThanOrEqual(vh + 1);
   const badges = await page.getByRole("list", { name: "Review platforms" }).boundingBox();
   expect(badges!.y + badges!.height).toBeLessThanOrEqual(vh);
+});
+
+test("website calculator updates the estimate", async ({ page }) => {
+  await page.goto("/");
+  const calc = page.locator("#calculator");
+  const hours = calc.getByText(/^\d+ Hours$/);
+  const before = Number((await hours.textContent())!.split(" ")[0]);
+  await calc.getByRole("switch", { name: "E-commerce" }).check({ force: true });
+  await expect(calc.getByText("E-commerce", { exact: true }).last()).toBeVisible();
+  const after = Number((await hours.textContent())!.split(" ")[0]);
+  expect(after).toBeGreaterThan(before);
+  await calc.getByRole("radio", { name: /Standard Website/ }).check({ force: true });
+  expect(Number((await hours.textContent())!.split(" ")[0])).toBeLessThan(after);
+  await calc.getByLabel("Currency").selectOption("EUR");
+  await expect(calc.getByText(/€/).first()).toBeVisible();
+});
+
+test("calculator fits one screen on desktop", async ({ page, isMobile }) => {
+  const vp = page.viewportSize()!;
+  test.skip(isMobile || vp.width < 1024, "desktop only");
+  await page.goto("/");
+  const box = await page.locator("#calculator").boundingBox();
+  expect(box!.height).toBeLessThanOrEqual(vp.height + 1);
+});
+
+test("services marquee has working navigation dots", async ({ page }) => {
+  await page.goto("/");
+  const dots = page.getByRole("group", { name: "Choose a service" }).getByRole("button");
+  await expect(dots).toHaveCount(6);
+  await dots.nth(3).click();
+  await expect(dots.nth(3)).toHaveAttribute("aria-current", "true");
+  await expect(page.getByRole("button", { name: /Pause services slider|Play services slider/ })).toBeVisible();
+});
+
+test("values section lists four detailed values", async ({ page }) => {
+  await page.goto("/");
+  const cards = page.locator("#values ul.grid > li");
+  await expect(cards).toHaveCount(4);
+  await expect(cards.first().locator("ul li")).toHaveCount(3);
+});
+
+test("section eyebrows are gone", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText(/^\/\/ /)).toHaveCount(0);
 });

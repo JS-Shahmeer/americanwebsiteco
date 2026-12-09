@@ -12,7 +12,6 @@ export function Process() {
         <div className="lg:sticky lg:top-32 lg:self-start">
           <Heading
             id="process-title"
-            tag="Our process"
             before="A clear path"
             accent="from idea to launch"
             lead="Five steps, one dedicated team, and an update from us every week."
@@ -77,7 +76,7 @@ export function CaseStudies() {
     <section aria-labelledby="cases-title" className="section">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <Heading id="cases-title" tag="Case studies" before="Work that moved the" accent="needle." />
+          <Heading id="cases-title" before="Work that moved the" accent="needle." />
           <Link href="/case-studies" className="btn-ghost shrink-0 self-start md:self-auto">All case studies <Arrow /></Link>
         </div>
         <ul className="mt-14 grid gap-5 md:grid-cols-3">
@@ -107,7 +106,7 @@ export function Testimonials() {
   return (
     <section aria-labelledby="testimonials-title" className="section overflow-hidden bg-band">
       <div className="container-x">
-        <Heading id="testimonials-title" tag="Testimonials" before="Everyone who's hired us has a" accent="story to share" center />
+        <Heading id="testimonials-title" before="Everyone who's hired us has a" accent="story to share" center />
       </div>
       <div className="mt-14 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
         <ul className="flex w-max animate-marquee-slow gap-5 hover:[animation-play-state:paused]">
@@ -140,7 +139,7 @@ export function Faq() {
   return (
     <section id="faq" aria-labelledby="faq-title" className="section theme-light">
       <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr]">
-        <Heading id="faq-title" tag="FAQ" before="Questions," accent="answered." lead="Straight answers about cost, timelines, SEO, GEO and AEO." />
+        <Heading id="faq-title" before="Questions," accent="answered." lead="Straight answers about cost, timelines, SEO, GEO and AEO." />
         <div className="space-y-3">
           {faqs.map((f, i) => (
             <details key={f.q} className="group card px-6" open={i === 0}>
@@ -159,7 +158,7 @@ export function Faq() {
   );
 }
 
-/** Orange "Let's talk" band with oversized asterisk (autobyte) + enquiry form. */
+/** Lime "Let's talk" band with oversized asterisk (autobyte) + enquiry form. */
 export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="section relative isolate overflow-hidden bg-brand text-on-brand">
@@ -168,8 +167,7 @@ export function Contact() {
       </svg>
       <div className="container-x grid gap-14 lg:grid-cols-2">
         <div>
-          <p className="inline-flex rounded-full border border-black/20 px-3.5 py-1 font-mono text-[11px] tracking-[0.18em] uppercase">{"// "}Let&apos;s talk</p>
-          <h2 id="contact-title" className="mt-5 text-6xl leading-[0.95] font-bold sm:text-8xl">
+          <h2 id="contact-title" className="text-6xl leading-[0.95] font-bold sm:text-8xl">
             Let&apos;s <span className="font-serif font-normal italic">talk.</span>
           </h2>
           <p className="mt-6 max-w-md text-lg text-black/75">

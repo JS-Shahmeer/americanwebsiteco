@@ -72,9 +72,6 @@
 @utility btn-ghost {
   @apply btn border border-white/15 bg-white/[0.03] text-paper hover:border-white/40;
 }
-@utility tag {
-  @apply inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-3.5 py-1 font-mono text-[11px] font-medium tracking-[0.18em] text-brand uppercase;
-}
 @utility section {
   @apply py-24 md:py-32;
 }
@@ -107,11 +104,6 @@
   color: #0b0b0b;
   background: linear-gradient(transparent 58%, var(--color-brand) 58%, var(--color-brand) 92%, transparent 92%);
   padding-inline: 0.08em;
-}
-.theme-light .tag {
-  color: #0b0b0b;
-  background: var(--color-brand);
-  border-color: transparent;
 }
 .theme-light .text-brand {
   color: #5f7a00;
@@ -156,4 +148,33 @@
       animation-range: entry 0% cover 45%;
     }
   }
+}
+
+/* Website calculator range slider (lime fill up to the thumb). */
+.calc-range {
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-brand) var(--fill, 50%), rgb(255 255 255 / 0.14) var(--fill, 50%));
+  cursor: pointer;
+}
+.calc-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #000;
+  border: 3px solid var(--color-paper);
+  box-shadow: 0 0 0 4px rgb(201 243 29 / 0.25);
+}
+.calc-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #000;
+  border: 3px solid var(--color-paper);
+}
+.calc-range:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 6px;
 }

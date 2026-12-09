@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { photos, rollWords, services, strategies, values, whyUs } from "@/content/site";
+import { photos, rollWords, strategies, values, valuesIntro, whyUs } from "@/content/site";
 import { Photo } from "@/components/Photo";
+import { ServicesMarquee } from "./ServicesMarquee";
 import { Arrow, Check, Heading } from "./ui";
 
 /** Rolling keyword band (deswave "roll" strip, in brand colors). */
@@ -31,8 +32,7 @@ export function Intro() {
           <div aria-hidden="true" className="absolute -top-16 -right-16 size-36 rotate-12 sm:-top-10 sm:-right-10 rounded-[2rem] bg-gradient-to-br from-brand-2 to-brand-3 opacity-80 sm:size-64" />
           <div aria-hidden="true" className="absolute -bottom-16 left-1/3 hidden size-40 sm:block -rotate-12 rounded-[2rem] bg-gradient-to-br from-brand-2 to-brand-3 opacity-50" />
           <div className="relative max-w-2xl">
-            <p className="tag">{"// "}What we do</p>
-            <h2 id="intro-title" className="mt-5 text-4xl leading-[1.02] font-bold sm:text-6xl lg:text-7xl">
+            <h2 id="intro-title" className="text-4xl leading-[1.02] font-bold sm:text-6xl lg:text-7xl">
               Ideas engineered into <span className="accent">growth.</span>
             </h2>
             <p className="mt-6 max-w-lg text-lg text-paper/75">
@@ -71,7 +71,6 @@ export function About() {
         <div>
           <Heading
             id="vision-title"
-            tag="About us"
             before="Bringing your vision to reality &"
             accent="your ideas"
             after="to execution."
@@ -89,7 +88,7 @@ export function Services() {
   return (
     <section id="services" aria-labelledby="services-title" className="section relative overflow-hidden bg-band">
       <div className="container-x">
-        <Heading id="services-title" tag="Services" before="Design that sells" accent="without" after="compromise." center />
+        <Heading id="services-title" before="Design that sells" accent="without" after="compromise." center />
       </div>
 
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 overflow-hidden">
@@ -102,35 +101,7 @@ export function Services() {
         </div>
       </div>
 
-      <ul className="relative mt-16 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 [scrollbar-width:none] sm:px-8 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))] [perspective:1400px]">
-        {services.map((s, i) => (
-          <li key={s.slug} className="w-[82vw] max-w-sm shrink-0 snap-center sm:w-[360px]">
-            <Link
-              href={`/services/${s.slug}`}
-              className={`group block overflow-hidden rounded-[1.75rem] border border-hairline bg-card/90 backdrop-blur transition duration-500 hover:[transform:rotateY(0deg)_translateY(-6px)] ${
-                i % 2 ? "lg:[transform:rotateY(-6deg)]" : "lg:[transform:rotateY(6deg)]"
-              }`}
-            >
-              <div className="relative aspect-[4/3]">
-                <Photo id={s.photo} alt={`${s.title} services`} sizes="360px" className="transition duration-700 group-hover:scale-105" />
-                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
-                <span className="absolute top-4 left-4 flex items-center gap-2 rounded-full bg-black/60 py-1.5 pr-3 pl-1.5 text-xs backdrop-blur">
-                  <span className="grid size-5 place-items-center rounded-full bg-brand text-on-brand">+</span>
-                  {s.tag}
-                </span>
-              </div>
-              <div className="p-6">
-                <p className="font-mono text-xs text-brand">0{i + 1}</p>
-                <h3 className="mt-2 text-2xl font-bold">{s.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-dim">{s.body}</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand">
-                  Learn more <Arrow />
-                </span>
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <ServicesMarquee />
 
       <div className="container-x mt-10 text-center">
         <Link href="/services" className="btn-primary">Explore all services <Arrow /></Link>
@@ -140,40 +111,64 @@ export function Services() {
   );
 }
 
+const valueIcons: Record<string, string> = {
+  eye: "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+  flex: "M4 7h11m0 0-3-3m3 3-3 3M20 17H9m0 0 3-3m-3 3 3 3",
+  hands: "M7 11 3 15l4 4 2-2m6-6 4 4-6 6-6-6 4-4 2 2 2-2-2-2-3 3",
+  chart: "M4 20V10m6 10V4m6 16v-7m4 7H2",
+};
+
 export function CoreValues() {
   return (
-    <section aria-labelledby="values-title" className="section theme-light">
+    <section id="values" aria-labelledby="values-title" className="section theme-light">
       <div className="container-x">
-        <Heading
-          id="values-title"
-          tag="Our values"
-          before="Core values &"
-          accent="strategy strength"
-          center
-          lead="We follow clear values and smart strategies to build trust, improve visibility and drive growth."
-        />
-        <div className="mt-16 grid items-center gap-12 lg:grid-cols-2">
-          <div className="grid grid-cols-2 gap-4">
+        <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-16">
+          <Heading id="values-title" before="Core values &" accent="strategy strength" />
+          <p className="text-lg leading-relaxed text-dim">{valuesIntro}</p>
+        </div>
+
+        <div className="mt-14 grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
+          {/* Photo column with promise card */}
+          <div className="relative grid grid-cols-2 gap-4 self-start">
             <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
-              <Photo id={photos.meetingLaptop} alt="Client strategy meeting" sizes="(min-width: 1024px) 25vw, 50vw" />
+              <Photo id={photos.meetingLaptop} alt="Client strategy meeting" sizes="(min-width: 1024px) 20vw, 50vw" />
             </div>
             <div className="relative mt-12 aspect-[4/5] overflow-hidden rounded-3xl">
-              <Photo id={photos.darkDesk} alt="Designer workstation" sizes="(min-width: 1024px) 25vw, 50vw" />
+              <Photo id={photos.darkDesk} alt="Designer workstation" sizes="(min-width: 1024px) 20vw, 50vw" />
             </div>
+            <figure className="col-span-2 rounded-3xl bg-ink p-6 text-white sm:p-7">
+              <svg viewBox="0 0 32 24" className="h-6 w-8 text-brand" aria-hidden="true">
+                <path d="M0 24V13C0 5.5 4.5 1 12 0l1.5 3.5C8.5 5 6.5 8 6.5 11H12v13H0zm19 0V13c0-7.5 4.5-12 12-13l1.5 3.5c-5 1.5-7 4.5-7 7.5H31v13H19z" fill="currentColor" />
+              </svg>
+              <blockquote className="mt-4 font-display text-xl leading-snug font-semibold sm:text-2xl">
+                We treat every website like it&apos;s our own business on the line, because your growth is how we measure ours.
+              </blockquote>
+              <figcaption className="mt-4 text-sm text-white/60">Our promise to every client</figcaption>
+            </figure>
           </div>
-          <ul className="space-y-4">
+
+          {/* Value cards */}
+          <ul className="grid gap-4 sm:grid-cols-2">
             {values.map((v, i) => (
-              <li key={v.title} className="card p-6">
-                <div className="flex items-center justify-between gap-4">
-                  <span className="flex items-center gap-3">
-                    <span className="grid size-10 place-items-center rounded-xl border border-hairline font-mono text-xs text-brand">0{i + 1}</span>
-                    <span className="font-semibold">{v.title}</span>
+              <li key={v.title} className="card flex flex-col p-6 sm:p-7">
+                <div className="flex items-center justify-between">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-brand text-on-brand">
+                    <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d={valueIcons[v.icon]} />
+                    </svg>
                   </span>
-                  <span className="font-mono text-sm text-brand">{v.value}%</span>
+                  <span className="font-display text-4xl font-bold text-paper/10">{String(i + 1).padStart(2, "0")}</span>
                 </div>
-                <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/5" role="presentation">
-                  <div className="h-full rounded-full bg-gradient-to-r from-brand-3 via-brand to-brand-2" style={{ width: `${v.value}%` }} />
-                </div>
+                <h3 className="mt-5 text-xl font-bold">{v.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-dim">{v.body}</p>
+                <ul className="mt-5 space-y-2 border-t border-hairline pt-5 text-sm">
+                  {v.points.map((pt) => (
+                    <li key={pt} className="flex items-center gap-2.5">
+                      <Check className="size-4" />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ul>
@@ -197,7 +192,6 @@ export function WhyUs() {
         <div>
           <Heading
             id="why-title"
-            tag="Why choose American Website Co"
             before="Stronger visibility & growth with our"
             accent="proven strategies"
             lead="We use smart strategies to improve your visibility, reach the right audience and turn traffic into real enquiries. Clear, data-driven work that helps your business grow."
@@ -250,7 +244,6 @@ export function Strategies() {
         <div className="order-1 lg:order-2">
           <Heading
             id="strategies-title"
-            tag="Our approach"
             before="Smart strategies that drive real"
             accent="growth"
             lead="Our team combines smart strategy and creativity to deliver real results for your business. We focus on growth, visibility and meaningful experiences for your audience."

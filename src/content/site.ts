@@ -99,7 +99,6 @@ export const nav: NavItem[] = [
 ];
 
 export const hero = {
-  eyebrow: "Web design & growth agency, USA",
   titleTop: "We build websites",
   titleAccent: "that rank",
   titleBottom: "& convert.",
@@ -150,10 +149,34 @@ export const services = [
   { slug: "marketing", title: "Digital Marketing", body: "Local SEO, paid search and email campaigns measured against leads and revenue.", photo: photos.laptopStats, tag: "Grow my leads" },
 ] as const;
 
+export const valuesIntro =
+  "Values only matter if you can feel them in the work. These four shape how we quote, design, build and support every website, from a one-page launch to a full e-commerce store.";
+
 export const values = [
-  { title: "Transparency & Innovation", value: 100 },
-  { title: "Flexibility & Adaptability", value: 100 },
-  { title: "Long-Term Partnerships", value: 100 },
+  {
+    title: "Transparency & Innovation",
+    icon: "eye",
+    body: "You always know what we're doing, why, and what it costs. We pair that honesty with modern tech: fast Next.js builds, structured data and AI-search readiness from day one.",
+    points: ["Fixed, itemised quotes", "Weekly progress updates", "Future-proof tech stack"],
+  },
+  {
+    title: "Flexibility & Adaptability",
+    icon: "flex",
+    body: "Your business changes, and your website should keep up. We plan in phases, adjust when priorities shift and build on systems your team can update without calling us.",
+    points: ["Phased project roadmaps", "Easy-to-edit content", "Room to change priorities"],
+  },
+  {
+    title: "Long-Term Partnerships",
+    icon: "hands",
+    body: "Launch day is the start, not the finish. We keep watching speed, rankings and leads, and keep improving the site as Google and AI assistants evolve.",
+    points: ["Post-launch support", "Monthly performance reviews", "One dedicated contact"],
+  },
+  {
+    title: "Results You Can Measure",
+    icon: "chart",
+    body: "Every design decision ties back to a business goal: calls, bookings or sales. Tracking goes in before launch, and we report on outcomes, not vanity metrics.",
+    points: ["Conversion tracking built in", "KPIs agreed upfront", "Plain-English reports"],
+  },
 ];
 
 export const whyUs = [
@@ -218,7 +241,7 @@ export const caseStudies = [
   { badge: "2× Online Orders", sector: "Hospitality", title: "Launching direct online ordering for a family restaurant.", photo: photos.restaurant },
 ];
 
-// PLACEHOLDER: sample prices. Confirm before launch.
+// PLACEHOLDER: sample prices for the Plans page module. Confirm before launch.
 export const pricing = [
   {
     tab: "Web Design",
@@ -267,3 +290,53 @@ export const faqs = [
   { q: "Do you offer website maintenance after launch?", a: "Yes. Our care plans cover hosting, security updates, backups, content edits and monthly performance reports." },
   { q: "Do I own my website?", a: "Yes. Once the project is paid, you own the design, the code, the content and the domain." },
 ];
+
+/* ------------------------------------------------------------------ */
+/* Website cost calculator (homepage). Every figure below is a         */
+/* PLACEHOLDER: set your real hourly rate, hours and offer before      */
+/* launch. Results are shown as estimates, never as a binding quote.   */
+/* ------------------------------------------------------------------ */
+export type CalcTypeId = "custom" | "standard";
+
+export const calculator = {
+  /** USD per hour of work. */
+  hourlyRate: 45,
+  /** New-client discount (0.15 = 15%). Set to 0 to hide the offer. */
+  newClientDiscount: 0.15,
+  /** Hours of work per week, used for the rough timeline. */
+  hoursPerWeek: 20,
+  types: [
+    { id: "custom", title: "Custom Website", body: "A tailored design with advanced features and custom layouts.", hours: 60 },
+    { id: "standard", title: "Standard Website", body: "A clean, fast site built on our proven layouts and features.", hours: 20 },
+  ] as { id: CalcTypeId; title: string; body: string; hours: number }[],
+  features: [
+    { id: "ecommerce", label: "E-commerce", hours: 30 },
+    { id: "blog", label: "Blog", hours: 8 },
+    { id: "booking", label: "Online booking", hours: 10 },
+    { id: "portal", label: "Client portal", hours: 30 },
+    { id: "multilingual", label: "Multi-language", hours: 12 },
+    { id: "crm", label: "CRM & live chat", hours: 8 },
+    { id: "events", label: "Events & tickets", hours: 15 },
+    { id: "courses", label: "Online courses", hours: 20 },
+    { id: "locator", label: "Store locator", hours: 10 },
+  ],
+  pages: { min: 1, max: 30, initial: 8, included: 5, hoursPerExtraPage: { custom: 3, standard: 1.5 } as Record<CalcTypeId, number> },
+  packs: [
+    { id: "seo", label: "SEO, GEO & AEO pack", hours: 15 },
+    { id: "copy", label: "Copywriting pack", hours: 15 },
+    { id: "brand", label: "Logo & brand pack", hours: 12 },
+  ],
+  /** Approximate rates from USD. Update periodically. */
+  currencies: [
+    { code: "USD", rate: 1 },
+    { code: "CAD", rate: 1.38 },
+    { code: "GBP", rate: 0.78 },
+    { code: "EUR", rate: 0.92 },
+    { code: "AUD", rate: 1.52 },
+  ],
+  included: {
+    custom: ["Sitemap", "{pages} page designs", "Wireframes", "Clickable prototype", "Custom design system", "Responsive layout", "On-page SEO & schema", "Testing & go-live", "Training"],
+    standard: ["Sitemap", "{pages} page layouts", "Theme setup & styling", "Responsive layout", "On-page SEO & schema", "Testing & go-live", "Training"],
+  } as Record<CalcTypeId, string[]>,
+};
+

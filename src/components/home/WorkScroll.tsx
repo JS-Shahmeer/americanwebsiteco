@@ -13,10 +13,9 @@ export function Work() {
     <section id="work" aria-labelledby="work-title" className="relative bg-band [overflow-x:clip]">
       {/* Pinned giant word */}
       <div className="sticky top-0 flex h-svh flex-col items-center justify-center px-4 text-center">
-        <p className="tag">{"// "}Our portfolio</p>
         <h2
           id="work-title"
-          className="mt-4 font-display text-[34vw] leading-[0.78] font-bold tracking-[-0.06em] text-paper sm:text-[27vw] lg:text-[23vw]"
+          className="font-display text-[34vw] leading-[0.78] font-bold tracking-[-0.06em] text-paper sm:text-[27vw] lg:text-[23vw]"
         >
           Work
         </h2>

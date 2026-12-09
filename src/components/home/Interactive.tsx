@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { capabilityTabs, pricing } from "@/content/site";
-import { Arrow, Check, Heading } from "./ui";
+import { capabilityTabs } from "@/content/site";
+import { Arrow, Heading } from "./ui";
 
 function Tabs({ tabs, active, onChange, label }: { tabs: string[]; active: number; onChange: (i: number) => void; label: string }) {
   return (
@@ -32,14 +32,13 @@ export function Capabilities() {
   return (
     <section aria-labelledby="capabilities-title" className="section">
       <div className="container-x">
-        <Heading id="capabilities-title" tag="Keyword targeting" before="Browse our core" accent="capabilities." center />
+        <Heading id="capabilities-title" before="Browse our core" accent="capabilities." center />
         <div className="mt-10">
           <Tabs tabs={capabilityTabs.map((c) => c.tab)} active={active} onChange={setActive} label="Capabilities" />
         </div>
         <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <p className="tag">{"// "}Search visibility sectors</p>
-            <h3 className="mt-5 text-4xl font-bold sm:text-5xl">
+            <h3 className="text-4xl font-bold sm:text-5xl">
               Target search <span className="accent">optimization.</span>
             </h3>
             <p className="mt-5 text-dim">
@@ -59,60 +58,6 @@ export function Capabilities() {
             </ul>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-
-/** Portfolio: giant "Work" word (deswave) + filterable grid (autobyte). */
-export function Pricing() {
-  const [active, setActive] = useState(0);
-  return (
-    <section id="pricing" aria-labelledby="pricing-title" className="section relative overflow-hidden">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(70%_50%_at_50%_0%,rgb(201_243_29/0.10),transparent_70%)]" />
-      <div className="container-x">
-        <Heading
-          id="pricing-title"
-          tag="Plans & pricing"
-          before="Unrivaled value, bespoke"
-          accent="investments."
-          center
-          lead="Fixed prices, clear deliverables, no surprises. Every plan includes mobile-first design and search-ready code."
-        />
-        <div className="mt-10">
-          <Tabs tabs={pricing.map((p) => p.tab)} active={active} onChange={setActive} label="Pricing category" />
-        </div>
-        {pricing.map((group, gi) => (
-          <ul key={group.tab} role="tabpanel" aria-label={group.tab} hidden={active !== gi} className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {group.plans.map((p) => (
-              <li
-                key={p.name}
-                className={`relative flex flex-col rounded-[1.5rem] p-6 ${
-                  "featured" in p && p.featured ? "border border-brand bg-gradient-to-b from-brand/15 to-card shadow-[0_0_60px_-15px_rgb(201_243_29/0.45)]" : "card"
-                }`}
-              >
-                {"featured" in p && p.featured && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-brand px-3 py-1 font-mono text-[10px] tracking-widest text-on-brand uppercase">
-                    Recommended
-                  </span>
-                )}
-                <h3 className="font-mono text-xs tracking-[0.2em] text-dim uppercase">{p.name} package</h3>
-                <p className="mt-3 font-serif text-5xl">{p.price}</p>
-                <p className="mt-1 text-sm text-dim">{p.note}</p>
-                <ul className="mt-6 flex-1 space-y-3 border-t border-hairline pt-6 text-sm">
-                  {p.features.map((f) => (
-                    <li key={f} className="flex gap-2.5">
-                      <Check className="mt-0.5 size-4" /> {f}
-                    </li>
-                  ))}
-                </ul>
-                <Link href="#contact" className={`mt-8 ${"featured" in p && p.featured ? "btn-primary" : "btn-ghost"}`}>
-                  Begin consultation
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ))}
       </div>
     </section>
   );

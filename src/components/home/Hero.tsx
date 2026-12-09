@@ -24,10 +24,9 @@ export function Hero() {
       <div className="container-x flex flex-1 flex-col">
         <div className="grid flex-1 content-center items-end gap-6 [@media(max-height:700px)]:gap-4 sm:gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
           <div>
-            <p className="tag">{"// "}{hero.eyebrow}</p>
             <h1
               id="hero-title"
-              className="mt-4 [@media(max-height:700px)]:mt-3 text-[clamp(2.4rem,11vw,2.9rem)] leading-[0.98] font-bold sm:mt-5 sm:text-7xl lg:text-[clamp(3.4rem,10.2vh,5.6rem)]"
+              className="text-[clamp(2.4rem,11vw,2.9rem)] leading-[0.98] font-bold sm:text-7xl lg:text-[clamp(3.4rem,10.2vh,5.6rem)]"
             >
               {hero.titleTop}
               <br />
