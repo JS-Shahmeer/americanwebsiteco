@@ -108,8 +108,28 @@ export const hero = {
   secondary: { label: "View work", href: "#work" },
 };
 
-/** Honest "every build includes" chips (swap for review-platform badges once you have real ratings). */
-export const trustBadges = ["Google Search Console", "Schema.org", "Core Web Vitals", "Next.js", "AI-crawler ready"];
+export type ReviewPlatform = {
+  id: "designrush" | "clutch" | "thumbtack" | "bark" | "trustpilot";
+  name: string;
+  /** Public profile URL. The badge links to it when set. */
+  url: string;
+  /** Average star rating (e.g. 5.0). Shown ONLY when filled in: never publish a rating you don't have. */
+  rating: number | null;
+  /** Number of reviews behind the rating. */
+  reviews: number | null;
+  /** DesignRush only: true once the agency profile is actually verified. */
+  verified?: boolean;
+};
+
+// PLACEHOLDER: add the real profile URLs and ratings for each platform before launch.
+// Badges without a rating show the platform name only; stars appear automatically once a rating is set.
+export const reviewPlatforms: ReviewPlatform[] = [
+  { id: "designrush", name: "DesignRush", url: "", rating: null, reviews: null, verified: false },
+  { id: "clutch", name: "Clutch", url: "", rating: null, reviews: null },
+  { id: "thumbtack", name: "Thumbtack", url: "", rating: null, reviews: null },
+  { id: "bark", name: "Bark", url: "", rating: null, reviews: null },
+  { id: "trustpilot", name: "Trustpilot", url: "", rating: null, reviews: null },
+];
 
 // PLACEHOLDER numbers: replace with real, verifiable figures.
 export const heroStats = [
@@ -177,6 +197,7 @@ export const capabilityTabs = [
 ];
 
 // PLACEHOLDER: sample portfolio tiles. Replace with real client work.
+// PLACEHOLDER: sample portfolio items. Swap in real client projects (title, type, screenshot) before launch.
 export const work = [
   { title: "Dental Clinic Website", category: "Web Design", photo: photos.dental },
   { title: "Law Firm Lead Engine", category: "Web Design", photo: photos.law },
@@ -186,8 +207,9 @@ export const work = [
   { title: "SaaS Analytics Dashboard", category: "UI / UX", photo: photos.dashboardDark },
   { title: "Brand Identity System", category: "Branding", photo: photos.brandingMockup },
   { title: "Mobile Booking App", category: "UI / UX", photo: photos.phoneApps },
+  { title: "Local SEO Growth Campaign", category: "SEO & GEO", photo: photos.analytics },
+  { title: "Agency Website Redesign", category: "Web Design", photo: photos.webDesign },
 ];
-export const workFilters = ["All", "Web Design", "Web Development", "E-commerce", "UI / UX", "Branding"];
 
 // PLACEHOLDER: sample case studies.
 export const caseStudies = [

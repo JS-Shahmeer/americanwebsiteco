@@ -57,14 +57,12 @@ test.describe("Home page", () => {
     await expect(page.getByText(/one-page site usually takes/)).toBeVisible();
   });
 
-  test("tabs switch capability, portfolio and pricing panels", async ({ page }) => {
+  test("tabs switch capability and pricing panels", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("tablist", { name: "Capabilities" }).getByRole("tab", { name: "AI Solutions" }).click();
     await expect(page.getByRole("tabpanel", { name: "AI Solutions" })).toBeVisible();
     await page.getByRole("tablist", { name: "Pricing category" }).getByRole("tab", { name: "E-commerce" }).click();
     await expect(page.getByRole("tabpanel", { name: "E-commerce" })).toContainText("Growth Store");
-    await page.getByRole("tablist", { name: "Filter portfolio" }).getByRole("tab", { name: "Branding" }).click();
-    await expect(page.locator("#work article")).toHaveCount(1);
   });
 
   test("contact form validates required fields", async ({ page }) => {
@@ -115,4 +113,23 @@ test.describe("Crawlability (SEO / GEO)", () => {
       expect(res.status(), path).toBe(200);
     }
   });
+});
+
+test("work section pins the giant word and lists every project", async ({ page }) => {
+  await page.goto("/");
+  const word = page.locator("#work-title");
+  await expect(word).toHaveText("Work");
+  const sticky = await word.evaluate((el) => getComputedStyle(el.parentElement!).position);
+  expect(sticky).toBe("sticky");
+  await expect(page.locator("#work article")).toHaveCount(10);
+  await expect(page.locator("#work").getByRole("link", { name: /View all\s*projects/ })).toBeVisible();
+});
+
+test("hero shows the review platform badges", async ({ page }) => {
+  await page.goto("/");
+  const list = page.getByRole("list", { name: "Review platforms" });
+  await expect(list.getByRole("listitem")).toHaveCount(5);
+  for (const name of ["DesignRush", "Clutch", "Thumbtack", "Bark", "Trustpilot"]) {
+    await expect(list.getByText(name, { exact: true })).toBeVisible();
+  }
 });

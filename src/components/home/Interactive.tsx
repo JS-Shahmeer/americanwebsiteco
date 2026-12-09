@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { capabilityTabs, pricing, work, workFilters } from "@/content/site";
-import { Photo } from "@/components/Photo";
+import { capabilityTabs, pricing } from "@/content/site";
 import { Arrow, Check, Heading } from "./ui";
 
 function Tabs({ tabs, active, onChange, label }: { tabs: string[]; active: number; onChange: (i: number) => void; label: string }) {
@@ -66,49 +65,6 @@ export function Capabilities() {
 }
 
 /** Portfolio: giant "Work" word (deswave) + filterable grid (autobyte). */
-export function Work() {
-  const [filter, setFilter] = useState(0);
-  const items = filter === 0 ? work : work.filter((w) => w.category === workFilters[filter]);
-  return (
-    <section id="work" aria-labelledby="work-title" className="section relative overflow-hidden bg-band">
-      <div className="container-x">
-        <h2 id="work-title" className="text-center font-display text-[5.5rem] leading-none font-bold tracking-tighter sm:text-[11rem] lg:text-[15rem]">
-          Work
-        </h2>
-        <p className="mx-auto mt-2 max-w-xl text-center text-dim">
-          Our outstanding <span className="accent">portfolio</span>: websites, apps and brands built for businesses like yours.
-        </p>
-        <div className="mt-10">
-          <Tabs tabs={workFilters} active={filter} onChange={setFilter} label="Filter portfolio" />
-        </div>
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((w, i) => (
-            <li key={w.title} className={i % 3 === 1 ? "lg:translate-y-10" : ""}>
-              <article className="group overflow-hidden rounded-[1.5rem] border border-hairline bg-card">
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <Photo id={w.photo} alt={w.title} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="transition duration-700 group-hover:scale-105" />
-                </div>
-                <div className="flex items-center justify-between gap-4 p-5">
-                  <div>
-                    <h3 className="font-semibold">{w.title}</h3>
-                    <p className="text-xs text-dim">{w.category}</p>
-                  </div>
-                  <span className="grid size-10 place-items-center rounded-full border border-hairline text-brand transition group-hover:bg-brand group-hover:text-on-brand" aria-hidden="true">
-                    <Arrow />
-                  </span>
-                </div>
-              </article>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-20 text-center">
-          <Link href="/case-studies" className="btn-ghost">View all projects <Arrow /></Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function Pricing() {
   const [active, setActive] = useState(0);
   return (

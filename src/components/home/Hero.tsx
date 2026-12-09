@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { hero, heroStats, trustBadges } from "@/content/site";
+import { hero, heroStats } from "@/content/site";
 import { HeroCanvas } from "./HeroCanvas";
+import { ReviewBadges } from "./ReviewBadges";
 import { Arrow, Rings } from "./ui";
 
 export function Hero() {
@@ -38,14 +39,7 @@ export function Hero() {
           </div>
         </div>
 
-        <ul aria-label="Included in every build" className="mt-10 flex flex-wrap gap-2.5">
-          {trustBadges.map((b) => (
-            <li key={b} className="flex items-center gap-2 rounded-xl border border-hairline bg-white/[0.03] px-3.5 py-2 text-xs text-paper/80">
-              <span className="size-1.5 rounded-full bg-brand" aria-hidden="true" />
-              {b}
-            </li>
-          ))}
-        </ul>
+        <ReviewBadges className="mt-10" />
 
         <dl className="mt-14 grid grid-cols-3 gap-3 sm:max-w-2xl sm:gap-4">
           {heroStats.map((s) => (

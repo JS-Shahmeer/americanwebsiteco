@@ -15,3 +15,22 @@ test("capture full-page screenshot", async ({ page }, info) => {
   await page.screenshot({ path: `screenshots/home-${info.project.name}.png`, fullPage: true });
   await page.screenshot({ path: `screenshots/home-${info.project.name}.jpg`, fullPage: true, type: "jpeg", quality: 45, scale: "css" });
 });
+
+// Viewport frames of the hero and the Work scroll section with motion on, to review the scroll effect.
+test("capture hero and work scroll frames", async ({ page }, info) => {
+  test.setTimeout(120_000);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: `screenshots/hero-${info.project.name}.jpg`, type: "jpeg", quality: 60, scale: "css" });
+  const { top, height } = await page.evaluate(() => {
+    const el = document.querySelector("#work") as HTMLElement;
+    return { top: el.getBoundingClientRect().top + window.scrollY, height: el.offsetHeight };
+  });
+  const vh = page.viewportSize()!.height;
+  for (const [i, f] of [0.12, 0.3, 0.55].entries()) {
+    await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top + f * (height - vh));
+    await page.waitForTimeout(1200);
+    await page.screenshot({ path: `screenshots/work-${info.project.name}-${i + 1}.jpg`, type: "jpeg", quality: 60, scale: "css" });
+  }
+});
