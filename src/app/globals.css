@@ -135,3 +135,25 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Work section: cards tilt in from a 3D angle and settle flat as they scroll over the pinned word (deswave-style). */
+@keyframes work-tilt-in {
+  from {
+    transform: perspective(1400px) rotateX(32deg) rotateZ(var(--tilt-z, -6deg)) scale(0.7);
+    opacity: 0.35;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .work-card {
+      transform-origin: 50% 100%;
+      animation: work-tilt-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
