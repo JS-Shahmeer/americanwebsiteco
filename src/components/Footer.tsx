@@ -28,7 +28,7 @@ export function Footer() {
           {services.map((s) => (
             <FooterLink key={s.slug} href={`/services/${s.slug}`}>{s.title}</FooterLink>
           ))}
-          <FooterLink href="/plans">Packages & Pricing</FooterLink>
+          <FooterLink href="/#calculator">Website Calculator</FooterLink>
         </FooterCol>
 
         <FooterCol title="Company">

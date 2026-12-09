@@ -77,7 +77,7 @@ export const nav: NavItem[] = [
       { label: "Graphic Design & Branding", href: "/services/graphic-design" },
       { label: "Digital Marketing", href: "/services/marketing" },
       { label: "AI Solutions", href: "/services/ai-solutions" },
-      { label: "Packages & Pricing", href: "/plans" },
+      { label: "Website Calculator", href: "/#calculator" },
     ],
   },
   {
@@ -92,7 +92,7 @@ export const nav: NavItem[] = [
       { label: "Real Estate", href: "/industries/real-estate" },
     ],
   },
-  { label: "Plans", href: "/plans" },
+  { label: "Calculator", href: "/#calculator" },
   { label: "Blogs", href: "/blog" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "Contact Us", href: "/contact" },
