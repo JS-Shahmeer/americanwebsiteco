@@ -16,10 +16,9 @@ export function Check({ className = "size-4" }: { className?: string }) {
   );
 }
 
-/** "// LABEL" pill eyebrow + heading with italic serif accent word. */
+/** Section heading with an italic serif accent word and optional lead. */
 export function Heading({
   id,
-  tag,
   before,
   accent,
   after,
@@ -27,7 +26,6 @@ export function Heading({
   center = false,
 }: {
   id: string;
-  tag: string;
   before: string;
   accent: string;
   after?: string;
@@ -36,8 +34,7 @@ export function Heading({
 }) {
   return (
     <div className={`max-w-3xl ${center ? "mx-auto text-center" : ""}`}>
-      <p className="tag">{"// "}{tag}</p>
-      <h2 id={id} className="h2 mt-5">
+      <h2 id={id} className="h2">
         {before} <span className="accent">{accent}</span>
         {after ? ` ${after}` : ""}
       </h2>

@@ -14,10 +14,10 @@
 Healthcare, dental, law firms, restaurants, automotive, real estate.
 
 ## Pricing
-Plans start at $499 for a one-page site; most business websites cost $1,499 to $2,999. Custom projects are quoted after a free discovery call.
+Use the website cost calculator on the homepage for an instant estimate. Custom projects are quoted after a free discovery call.
 
 ## Key pages
-- [Home](https://americanwebsiteco.com/): overview, services, process, pricing and FAQ.
+- [Home](https://americanwebsiteco.com/): overview, services, process, website cost calculator and FAQ.
 - [Sitemap](https://americanwebsiteco.com/sitemap.xml)
 
 ## Contact

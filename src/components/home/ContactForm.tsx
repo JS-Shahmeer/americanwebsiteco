@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 
 /**
@@ -10,6 +10,18 @@ import { site } from "@/content/site";
  */
 export function ContactForm() {
   const [sent, setSent] = useState(false);
+  const message = useRef<HTMLTextAreaElement>(null);
+
+  // Prefill the message with the website calculator estimate when the visitor clicks "Discuss your project".
+  useEffect(() => {
+    const onEstimate = (e: Event) => {
+      const el = message.current;
+      const text = (e as CustomEvent<string>).detail;
+      if (el && (!el.value.trim() || el.value.startsWith("Website calculator estimate:"))) el.value = text;
+    };
+    window.addEventListener("awc:estimate", onEstimate);
+    return () => window.removeEventListener("awc:estimate", onEstimate);
+  }, []);
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -50,7 +62,7 @@ export function ContactForm() {
         </label>
         <label className="grid gap-1.5 text-sm text-dim sm:col-span-2">
           Project details
-          <textarea name="message" required rows={4} className={input} placeholder="Tell us about your business and what you need." />
+          <textarea ref={message} name="message" required rows={4} className={input} placeholder="Tell us about your business and what you need." />
         </label>
       </div>
       <button type="submit" className="btn-primary mt-6 w-full">Send my enquiry</button>
