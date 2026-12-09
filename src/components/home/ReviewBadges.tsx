@@ -89,7 +89,7 @@ function Badge({ p }: { p: ReviewPlatform }) {
     </>
   );
   const cls =
-    "flex h-full min-h-16 items-center gap-3 rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] px-4 py-3 backdrop-blur-md transition";
+    "flex h-full min-h-14 items-center gap-3 rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] px-4 py-2.5 backdrop-blur-md transition lg:min-h-16 lg:py-3";
 
   return (
     <li>
@@ -110,7 +110,11 @@ export function ReviewBadges({ className = "" }: { className?: string }) {
   return (
     <div className={className}>
       <p className="font-mono text-[11px] tracking-[0.25em] text-paper/50 uppercase">Find us on</p>
-      <ul aria-label="Review platforms" className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5 [&>li:last-child]:col-span-2 sm:[&>li:last-child]:col-span-1">
+      <ul
+        aria-label="Review platforms"
+        tabIndex={0}
+        className="-mx-5 mt-3 flex snap-x gap-2.5 overflow-x-auto px-5 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0 [&>li]:shrink-0 [&>li]:snap-start [&::-webkit-scrollbar]:hidden"
+      >
         {reviewPlatforms.map((p) => (
           <Badge key={p.id} p={p} />
         ))}
