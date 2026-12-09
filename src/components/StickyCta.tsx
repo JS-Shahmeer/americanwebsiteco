@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-/** Floating "Request Proposal" pill. Hides while the contact section or footer is on screen. */
+/** Floating "Request Proposal" pill. Hides while the hero, the contact section or the footer is on screen. */
 export function StickyCta() {
-  const [hidden, setHidden] = useState(false);
+  const [hidden, setHidden] = useState(true);
 
   useEffect(() => {
-    const targets = [document.getElementById("contact"), document.querySelector("footer")].filter(Boolean) as Element[];
+    const targets = [document.getElementById("hero"), document.getElementById("contact"), document.querySelector("footer")].filter(Boolean) as Element[];
     if (!targets.length) return;
     const visible = new Set<Element>();
     const io = new IntersectionObserver((entries) => {

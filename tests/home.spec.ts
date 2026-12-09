@@ -133,3 +133,12 @@ test("hero shows the review platform badges", async ({ page }) => {
     await expect(list.getByText(name, { exact: true })).toBeVisible();
   }
 });
+
+test("hero fits in one screen", async ({ page }) => {
+  await page.goto("/");
+  const vh = page.viewportSize()!.height;
+  const box = await page.locator("#hero").boundingBox();
+  expect(box!.height).toBeLessThanOrEqual(vh + 1);
+  const badges = await page.getByRole("list", { name: "Review platforms" }).boundingBox();
+  expect(badges!.y + badges!.height).toBeLessThanOrEqual(vh);
+});
