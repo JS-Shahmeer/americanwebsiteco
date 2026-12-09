@@ -91,7 +91,7 @@ test.describe("Navigation", () => {
     const nav = page.getByRole("navigation", { name: "Main" });
     await page.goto("/");
     if (!(await nav.isVisible())) test.skip(true, "nav collapsed at this width");
-    for (const label of ["About Us", "Services", "Industries", "Plans", "Blogs", "Case Studies", "Contact Us"]) {
+    for (const label of ["About Us", "Services", "Industries", "Calculator", "Blogs", "Case Studies", "Contact Us"]) {
       await expect(nav.getByRole("link", { name: label, exact: true })).toBeVisible();
     }
   });
