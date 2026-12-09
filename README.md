@@ -1,6 +1,8 @@
 # American Website Co
 
-Agency website for [americanwebsiteco.com](https://americanwebsiteco.com), built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4. Designed to be SEO, GEO (generative engine) and AEO (answer engine) friendly.
+Agency website for [americanwebsiteco.com](https://americanwebsiteco.com), built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4.
+
+Design direction: a blend of the two reference homepages. Colors follow deswave (black, charcoal #121212, white bands, lime #c9f31d); the hero has an animated canvas particle wave in the style of autobyte (`src/components/home/HeroCanvas.tsx`). Layout cues: Space Grotesk + italic serif accent words, floating pill header, rolling keyword band, giant "Work" heading, sticky stacked process cards). Photos are free Unsplash images served via a custom `next/image` loader (`src/lib/image-loader.ts`). Designed to be SEO, GEO (generative engine) and AEO (answer engine) friendly.
 
 ## Getting started
 

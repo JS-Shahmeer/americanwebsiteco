@@ -1,0 +1,62 @@
+"use client";
+
+import { useState } from "react";
+import { site } from "@/content/site";
+
+/**
+ * Front-end only for Module 1: validates input, then opens the visitor's
+ * email client with the details filled in. The Contact module will replace
+ * this with a server action + email/CRM delivery.
+ */
+export function ContactForm() {
+  const [sent, setSent] = useState(false);
+
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    if (!form.reportValidity()) return;
+    const d = new FormData(form);
+    const body = `Name: ${d.get("name")}\nEmail: ${d.get("email")}\nPhone: ${d.get("phone") || "-"}\nService: ${d.get("service")}\n\n${d.get("message")}`;
+    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("New project enquiry")}&body=${encodeURIComponent(body)}`;
+    setSent(true);
+  }
+
+  const input =
+    "w-full rounded-xl border border-hairline bg-white/[0.04] px-4 py-3 text-paper placeholder:text-paper/35 focus:border-brand focus:outline-none";
+
+  return (
+    <form onSubmit={onSubmit} noValidate aria-label="Project enquiry" className="rounded-[1.75rem] bg-ink p-6 text-paper shadow-2xl shadow-black/40 sm:p-8">
+      <p className="font-display text-2xl font-bold">Request a free proposal</p>
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <label className="grid gap-1.5 text-sm text-dim">
+          Full name
+          <input name="name" required autoComplete="name" className={input} placeholder="Jane Smith" />
+        </label>
+        <label className="grid gap-1.5 text-sm text-dim">
+          Email
+          <input name="email" type="email" required autoComplete="email" className={input} placeholder="jane@company.com" />
+        </label>
+        <label className="grid gap-1.5 text-sm text-dim">
+          Phone (optional)
+          <input name="phone" type="tel" autoComplete="tel" className={input} placeholder="(555) 123-4567" />
+        </label>
+        <label className="grid gap-1.5 text-sm text-dim">
+          Service
+          <select name="service" className={input} defaultValue="Website Design">
+            {["Website Design", "Web Development", "SEO, GEO & AEO", "Branding", "Digital Marketing", "AI Solutions", "Other"].map((s) => (
+              <option key={s} className="bg-ink">{s}</option>
+            ))}
+          </select>
+        </label>
+        <label className="grid gap-1.5 text-sm text-dim sm:col-span-2">
+          Project details
+          <textarea name="message" required rows={4} className={input} placeholder="Tell us about your business and what you need." />
+        </label>
+      </div>
+      <button type="submit" className="btn-primary mt-6 w-full">Send my enquiry</button>
+      <p role="status" className="mt-3 text-sm text-dim">
+        {sent ? "Thanks! Your email app should open with your message ready to send." : ""}
+      </p>
+    </form>
+  );
+}

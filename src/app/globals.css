@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens: American Website Co ---------- */
+@theme {
+  /* Palette follows the deswave reference: black, charcoal, white + lime. */
+  --color-ink: #000000;        /* page background */
+  --color-band: #121212;       /* alternate section band */
+  --color-card: #1a1a1a;       /* card surface */
+  --color-card-2: #222222;
+  --color-paper: #ffffff;      /* primary text on dark */
+  --color-dim: #a3a3a3;        /* secondary text */
+  --color-hairline: rgb(255 255 255 / 0.1);
+  --color-brand: #c9f31d;      /* lime accent */
+  --color-brand-2: #d9ff4a;
+  --color-brand-3: #a8cc0f;
+  --color-brand-deep: #3b4708;
+  --color-on-brand: #0b0b0b;   /* text on lime */
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+
+  --animate-marquee: marquee 35s linear infinite;
+  --animate-marquee-slow: marquee 60s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 40s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    background: var(--color-ink);
+  }
+  body {
+    @apply bg-ink font-sans text-paper antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+  ::selection {
+    @apply bg-brand text-white;
+  }
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+/* Italic serif accent word used inside headings */
+@utility accent {
+  @apply font-serif font-normal tracking-normal text-brand italic;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold whitespace-nowrap transition duration-200;
+}
+@utility btn-primary {
+  @apply btn bg-brand text-on-brand shadow-[0_10px_40px_-12px_rgb(201_243_29/0.6)] hover:-translate-y-0.5 hover:bg-brand-2;
+}
+@utility btn-ghost {
+  @apply btn border border-white/15 bg-white/[0.03] text-paper hover:border-white/40;
+}
+@utility tag {
+  @apply inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-3.5 py-1 font-mono text-[11px] font-medium tracking-[0.18em] text-brand uppercase;
+}
+@utility section {
+  @apply py-24 md:py-32;
+}
+@utility h2 {
+  @apply text-[2.25rem] leading-[1.05] font-bold sm:text-5xl lg:text-[3.4rem];
+}
+@utility card {
+  @apply rounded-3xl border border-hairline bg-card;
+}
+@utility wash-hero {
+  background-image: radial-gradient(80% 60% at 10% -10%, rgb(201 243 29 / 0.12), transparent 55%);
+}
+@utility outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.22);
+}
+
+/* White sections (deswave alternates black and white bands). Utilities read
+   these variables, so cards, borders and muted text adapt automatically. */
+.theme-light {
+  --color-paper: #0b0b0b;
+  --color-dim: #555555;
+  --color-card: #f5f5f5;
+  --color-card-2: #ececec;
+  --color-hairline: rgb(0 0 0 / 0.1);
+  background: #ffffff;
+  color: #0b0b0b;
+}
+.theme-light .accent {
+  color: #0b0b0b;
+  background: linear-gradient(transparent 58%, var(--color-brand) 58%, var(--color-brand) 92%, transparent 92%);
+  padding-inline: 0.08em;
+}
+.theme-light .tag {
+  color: #0b0b0b;
+  background: var(--color-brand);
+  border-color: transparent;
+}
+.theme-light .text-brand {
+  color: #5f7a00;
+}
+.theme-light .btn-ghost {
+  border-color: rgb(0 0 0 / 0.2);
+  background: transparent;
+}
+
+/* Sticky stacked process cards */
+.stack-card {
+  position: sticky;
+  top: calc(7rem + var(--i) * 1.25rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

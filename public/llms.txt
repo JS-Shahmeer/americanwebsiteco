@@ -1,0 +1,24 @@
+# American Website Co
+
+> American Website Co is a United States web design and development agency. We build fast, search-ready websites for small and growing businesses, combining SEO (search engine optimization), GEO (generative engine optimization) and AEO (answer engine optimization) with conversion-focused design.
+
+## Services
+- Website Design: custom, mobile-first website design.
+- Web Development: Next.js and headless builds optimized for Core Web Vitals.
+- SEO, GEO & AEO: technical SEO, structured data and answer-ready content for Google, AI Overviews and AI assistants.
+- Branding & Graphic Design: logos and visual identity.
+- Digital Marketing: local SEO, paid search and email.
+- AI Solutions: chat assistants and workflow automation.
+
+## Industries
+Healthcare, dental, law firms, restaurants, automotive, real estate.
+
+## Pricing
+Plans start at $499 for a one-page site; most business websites cost $1,499 to $2,999. Custom projects are quoted after a free discovery call.
+
+## Key pages
+- [Home](https://americanwebsiteco.com/): overview, services, process, pricing and FAQ.
+- [Sitemap](https://americanwebsiteco.com/sitemap.xml)
+
+## Contact
+- Email: hello@americanwebsiteco.com

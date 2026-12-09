@@ -1,0 +1,247 @@
+/**
+ * Single source of truth for brand + homepage content.
+ *
+ * Items marked `// PLACEHOLDER` are sample content to show the layout.
+ * Replace them with real, verifiable facts before launch: search engines and
+ * AI answer engines penalize (and quote) unverifiable claims.
+ *
+ * Photos are free-to-use Unsplash images (https://unsplash.com/license),
+ * referenced by photo id and served through the Unsplash CDN loader.
+ */
+
+export const site = {
+  name: "American Website Co",
+  legalName: "American Website Co", // PLACEHOLDER: registered company name
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://americanwebsiteco.com",
+  tagline: "We turn websites into measurable business growth.",
+  description:
+    "American Website Co is a US web design and development agency building fast, search-ready websites for small and growing businesses. We combine SEO, GEO and AEO with conversion-focused design.",
+  phone: "+1 (000) 000-0000", // PLACEHOLDER
+  phoneHref: "tel:+10000000000", // PLACEHOLDER
+  email: "hello@americanwebsiteco.com", // PLACEHOLDER
+  address: { locality: "United States", region: "", country: "US" }, // PLACEHOLDER
+  hours: "Mon to Fri, 9:00 AM to 6:00 PM ET", // PLACEHOLDER
+  social: {
+    // PLACEHOLDER: add real profile URLs, they feed schema.org `sameAs`
+    instagram: "",
+    linkedin: "",
+    facebook: "",
+  },
+} as const;
+
+/** Unsplash photo ids used across the page. */
+export const photos = {
+  teamLaptops: "1522071820081-009f0129c71c",
+  whiteboard: "1552664730-d307ca884978",
+  stickyPlanning: "1531403009284-440f080d1e12",
+  code: "1498050108023-c5249f4df085",
+  analytics: "1460925895917-afdab827c52f",
+  dashboardDark: "1551288049-bebda4e38f71",
+  officeTeam: "1559136555-9303baea8ebd",
+  meetingLaptop: "1517245386807-bb43f82c33c4",
+  presentation: "1542744173-8e7e53415bb0",
+  highFive: "1600880292203-757bb62b4baf",
+  sofaAnalytics: "1556155092-490a1ba16284",
+  darkDesk: "1467232004584-a241de8bcf5d",
+  webDesign: "1547658719-da2b51169166",
+  swatches: "1561070791-2526d30994b5",
+  wireframe: "1581291518857-4e27b48ff24e",
+  phoneApps: "1512941937669-90a1b58e7e9c",
+  brandingMockup: "1626785774573-4b799315345d",
+  ai: "1677442136019-21780ecad995",
+  laptopStats: "1504868584819-f8e8b4b6d7e3",
+  dental: "1606811841689-23dfddce3e95",
+  law: "1589829545856-d10d557cf95f",
+  restaurant: "1517248135467-4c7edcad34c4",
+  car: "1492144534655-ae79c964c9d7",
+  realEstate: "1560518883-ce09059eeffa",
+  teamTable: "1519389950473-47ba0277781c",
+  teamDiverse: "1531482615713-2afd69097998",
+  presenter: "1573164713988-8665fc963095",
+  dashboardScreen: "1559028012-481c04fa702d",
+  tablet: "1586717791821-3f44a563fa4c",
+} as const;
+
+export type NavItem = { label: string; href: string; children?: NavItem[] };
+
+/** Information architecture, modelled on the reference site's page set. */
+export const nav: NavItem[] = [
+  { label: "About Us", href: "/about" },
+  {
+    label: "Services",
+    href: "/services",
+    children: [
+      { label: "Website Design", href: "/services/web-design" },
+      { label: "Web Development", href: "/services/web-development" },
+      { label: "SEO, GEO & AEO", href: "/services/seo" },
+      { label: "Graphic Design & Branding", href: "/services/graphic-design" },
+      { label: "Digital Marketing", href: "/services/marketing" },
+      { label: "AI Solutions", href: "/services/ai-solutions" },
+      { label: "Packages & Pricing", href: "/plans" },
+    ],
+  },
+  {
+    label: "Industries",
+    href: "/industries",
+    children: [
+      { label: "Healthcare", href: "/industries/healthcare" },
+      { label: "Dental", href: "/industries/dental" },
+      { label: "Law Firms", href: "/industries/law-firms" },
+      { label: "Restaurants", href: "/industries/restaurants" },
+      { label: "Automotive", href: "/industries/automotive" },
+      { label: "Real Estate", href: "/industries/real-estate" },
+    ],
+  },
+  { label: "Plans", href: "/plans" },
+  { label: "Blogs", href: "/blog" },
+  { label: "Case Studies", href: "/case-studies" },
+  { label: "Contact Us", href: "/contact" },
+];
+
+export const hero = {
+  eyebrow: "Web design & growth agency, USA",
+  titleTop: "We build websites",
+  titleAccent: "that rank",
+  titleBottom: "& convert.",
+  lead: "A US web design and development company that grows businesses through design, development, SEO, GEO and AI, working as one team toward your goals.",
+  primary: { label: "Start a project", href: "#contact" },
+  secondary: { label: "View work", href: "#work" },
+};
+
+/** Honest "every build includes" chips (swap for review-platform badges once you have real ratings). */
+export const trustBadges = ["Google Search Console", "Schema.org", "Core Web Vitals", "Next.js", "AI-crawler ready"];
+
+// PLACEHOLDER numbers: replace with real, verifiable figures.
+export const heroStats = [
+  { value: "+300%", label: "Avg. organic traffic growth" },
+  { value: "150+", label: "Websites launched" },
+  { value: "<1s", label: "Target load time" },
+];
+
+/** Rolling word band (deswave-style). */
+export const rollWords = ["Web Design", "Development", "SEO", "GEO", "AEO", "Branding", "Strategy", "E-commerce", "UI / UX", "AI Automation"];
+
+export const services = [
+  { slug: "graphic-design", title: "Graphic Design", body: "High-impact visual communication, custom logo creation, branding guidelines and premium collateral that sets your business apart.", photo: photos.swatches, tag: "Design my brand" },
+  { slug: "web-design", title: "Website Design", body: "Custom, mobile-first website design shaped around your customers and the one action you want them to take.", photo: photos.webDesign, tag: "Design my site" },
+  { slug: "seo", title: "SEO, GEO & AEO", body: "Rank higher on Google, get cited by AI assistants, and turn search traffic into real enquiries.", photo: photos.analytics, tag: "Boost my rankings" },
+  { slug: "web-development", title: "Web Development", body: "Next.js and headless builds that load in under a second and score green on Core Web Vitals.", photo: photos.code, tag: "Build my site" },
+  { slug: "ai-solutions", title: "AI Solutions", body: "Chat assistants, lead qualification and workflow automation wired into your website and CRM.", photo: photos.ai, tag: "Automate my work" },
+  { slug: "marketing", title: "Digital Marketing", body: "Local SEO, paid search and email campaigns measured against leads and revenue.", photo: photos.laptopStats, tag: "Grow my leads" },
+] as const;
+
+export const values = [
+  { title: "Transparency & Innovation", value: 100 },
+  { title: "Flexibility & Adaptability", value: 100 },
+  { title: "Long-Term Partnerships", value: 100 },
+];
+
+export const whyUs = [
+  { title: "Customized Solutions", sub: "Built around your goals", icon: "puzzle" },
+  { title: "Senior Expertise", sub: "Design, code & SEO in-house", icon: "spark" },
+  { title: "Search-First Philosophy", sub: "SEO, GEO & AEO by default", icon: "search" },
+  { title: "Client Partnership", sub: "One team, weekly updates", icon: "hands" },
+];
+
+export const strategies = [
+  "Data-driven strategies",
+  "Tailored growth plans",
+  "SEO, GEO & AEO expertise",
+  "Dedicated client support",
+  "Clear performance reports",
+  "Continuous optimization",
+];
+
+export const steps = [
+  { title: "Discovery & Consultation", body: "We learn your business, goals, audience and technical requirements on a free call.", photo: photos.stickyPlanning },
+  { title: "Strategy & Planning", body: "Sitemap, keyword and question research, and a content plan for search and AI answers.", photo: photos.whiteboard },
+  { title: "Design & Development", body: "High-fidelity designs for every screen, then a fast, accessible build with structured data.", photo: photos.wireframe },
+  { title: "Testing & Optimization", body: "Speed, accessibility, SEO and cross-device QA before anything goes live.", photo: photos.dashboardScreen },
+  { title: "Launch & Support", body: "Launch, indexing and tracking, followed by monthly reporting and improvements.", photo: photos.highFive },
+];
+
+// PLACEHOLDER numbers.
+export const counters = [
+  { value: "150+", label: "Projects Completed" },
+  { value: "120+", label: "Clients Satisfied" },
+  { value: "6", label: "Industries Served" },
+];
+
+/** Capability tabs: doubles as a keyword map for SEO. */
+export const capabilityTabs = [
+  { tab: "Web Design", items: ["Custom Website Design", "Website Redesign", "Landing Page Design", "E-commerce Website Design", "CMS Website Design", "Mobile UI / UX"] },
+  { tab: "Web Development", items: ["Next.js Development", "WordPress Development", "Shopify Development", "Headless CMS", "Web Applications", "API Integrations"] },
+  { tab: "Graphic Design", items: ["Logo Design", "Brand Identity", "Brand Guidelines", "Social Media Graphics", "Print & Collateral", "Pitch Decks"] },
+  { tab: "SEO, GEO & AEO", items: ["Technical SEO", "Local SEO", "Schema Markup", "AI Overview Optimization", "Answer Engine Content", "Google Business Profile"] },
+  { tab: "AI Solutions", items: ["AI Chat Assistants", "Lead Qualification Bots", "Workflow Automation", "CRM Integrations", "AI Content Systems", "Analytics Dashboards"] },
+];
+
+// PLACEHOLDER: sample portfolio tiles. Replace with real client work.
+export const work = [
+  { title: "Dental Clinic Website", category: "Web Design", photo: photos.dental },
+  { title: "Law Firm Lead Engine", category: "Web Design", photo: photos.law },
+  { title: "Restaurant Ordering Site", category: "E-commerce", photo: photos.restaurant },
+  { title: "Dealership Inventory Site", category: "Web Development", photo: photos.car },
+  { title: "Real Estate Listings Portal", category: "Web Development", photo: photos.realEstate },
+  { title: "SaaS Analytics Dashboard", category: "UI / UX", photo: photos.dashboardDark },
+  { title: "Brand Identity System", category: "Branding", photo: photos.brandingMockup },
+  { title: "Mobile Booking App", category: "UI / UX", photo: photos.phoneApps },
+];
+export const workFilters = ["All", "Web Design", "Web Development", "E-commerce", "UI / UX", "Branding"];
+
+// PLACEHOLDER: sample case studies.
+export const caseStudies = [
+  { badge: "+180% Leads", sector: "Dental", title: "Filling a dental practice's calendar from local search.", photo: photos.dental },
+  { badge: "Top 3 Rankings", sector: "Legal", title: "Owning competitive legal search terms in the metro area.", photo: photos.law },
+  { badge: "2× Online Orders", sector: "Hospitality", title: "Launching direct online ordering for a family restaurant.", photo: photos.restaurant },
+];
+
+// PLACEHOLDER: sample prices. Confirm before launch.
+export const pricing = [
+  {
+    tab: "Web Design",
+    plans: [
+      { name: "Basic", price: "$299", note: "1-page website", features: ["Custom homepage (1 page)", "Mobile responsive", "Contact form", "Basic on-page SEO", "Google indexing"] },
+      { name: "Essential", price: "$549", note: "Up to 3 pages", features: ["Custom design (3 pages)", "Mobile responsive", "Contact / quote form", "On-page SEO + sitemap", "Google Analytics"] },
+      { name: "Advanced", price: "$999", note: "Up to 7 pages", featured: true, features: ["Custom design (5 to 7 pages)", "Schema markup + AEO FAQ", "Speed optimization", "Blog / CMS", "30 days support"] },
+      { name: "Ultimate", price: "$1,799", note: "Up to 15 pages", features: ["Custom design (15 pages)", "Local SEO + GEO setup", "CRM integration", "Conversion tracking", "90 days support"] },
+    ],
+  },
+  {
+    tab: "E-commerce",
+    plans: [
+      { name: "Starter Store", price: "$999", note: "Up to 25 products", features: ["Shopify or WooCommerce", "Payment setup", "Product SEO", "Mobile responsive", "Training session"] },
+      { name: "Growth Store", price: "$1,999", note: "Up to 100 products", featured: true, features: ["Custom theme", "Product schema", "Abandoned cart emails", "Reviews integration", "60 days support"] },
+      { name: "Pro Store", price: "$3,499", note: "Unlimited products", features: ["Headless storefront", "Advanced filters", "Integrations", "Speed optimization", "90 days support"] },
+      { name: "Enterprise", price: "Custom", note: "Quote-based", features: ["Custom scope", "Multi-store / B2B", "ERP integration", "Dedicated team", "SLA support"] },
+    ],
+  },
+  {
+    tab: "SEO, GEO & AEO",
+    plans: [
+      { name: "Local", price: "$399/mo", note: "One location", features: ["Google Business Profile", "Local citations", "On-page SEO", "Monthly report", "Review strategy"] },
+      { name: "Growth", price: "$799/mo", note: "Up to 3 locations", featured: true, features: ["Technical SEO", "Schema + AEO content", "4 articles / month", "Link building", "AI visibility tracking"] },
+      { name: "Authority", price: "$1,499/mo", note: "Competitive markets", features: ["Full technical audit", "8 articles / month", "Digital PR", "GEO optimization", "Bi-weekly calls"] },
+      { name: "Custom", price: "Custom", note: "Quote-based", features: ["National / multi-site", "Custom strategy", "Content team", "Dedicated strategist", "Executive reporting"] },
+    ],
+  },
+];
+
+// PLACEHOLDER: sample testimonials to show the layout. Replace with real,
+// attributable reviews before launch. Not emitted as Review schema.
+export const testimonials = [
+  { quote: "Our new site loads instantly and we started showing up for searches we never ranked for. Calls from the website doubled in the first quarter.", name: "Sample client", role: "Owner, dental practice" },
+  { quote: "They explained every step, hit every deadline, and the site finally looks like the business we are. Leads now come in while we sleep.", name: "Sample client", role: "Managing partner, law firm" },
+  { quote: "Clear pricing, no surprises, and real people answering the phone. The best agency experience we have had.", name: "Sample client", role: "Founder, home services" },
+  { quote: "Our online orders went up within weeks. The site is simple to update and looks great on phones.", name: "Sample client", role: "Owner, restaurant" },
+];
+
+/** Question-and-answer content: powers the visible FAQ and FAQPage schema (AEO). */
+export const faqs = [
+  { q: "How much does a website cost with American Website Co?", a: "Most small-business websites cost between $299 and $1,799 depending on the number of pages and features. E-commerce stores start at $999, and custom builds such as web apps are quoted after a free discovery call." },
+  { q: "How long does it take to build a website?", a: "A one-page site usually takes about one week. A typical 5 to 7 page business website takes 2 to 4 weeks from kickoff to launch, depending on how quickly content and feedback are ready." },
+  { q: "What are SEO, GEO and AEO?", a: "SEO (search engine optimization) helps your site rank in Google and Bing. GEO (generative engine optimization) helps AI tools like ChatGPT, Gemini and Perplexity understand and cite your business. AEO (answer engine optimization) structures your content so it can be used as a direct answer in featured snippets, AI Overviews and voice search." },
+  { q: "Will my website work on mobile phones?", a: "Yes. Every site we build is designed mobile-first and tested on phones, tablets and desktops before launch." },
+  { q: "Do you offer website maintenance after launch?", a: "Yes. Our care plans cover hosting, security updates, backups, content edits and monthly performance reports." },
+  { q: "Do I own my website?", a: "Yes. Once the project is paid, you own the design, the code, the content and the domain." },
+];
