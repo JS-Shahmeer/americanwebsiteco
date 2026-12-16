@@ -36,7 +36,17 @@ test("capture hero and work scroll frames", async ({ page }, info) => {
 });
 
 // Full-page JPEG of each inner page module, printed into the CI log for review.
-for (const [name, path] of [["about", "/about"]] as const) {
+const innerPages = [
+  ["about", "/about"],
+  ["services", "/services"],
+  ["svc-graphic-design", "/services/graphic-design"],
+  ["svc-ai-solutions", "/services/ai-solutions"],
+  ["svc-web-design", "/services/web-design"],
+  ["svc-web-development", "/services/web-development"],
+  ["svc-seo", "/services/seo"],
+  ["svc-marketing", "/services/marketing"],
+] as const;
+for (const [name, path] of innerPages) {
   test(`capture ${name} page`, async ({ page }, info) => {
     test.setTimeout(120_000);
     await page.goto(path);

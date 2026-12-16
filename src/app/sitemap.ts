@@ -1,10 +1,13 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
+import { servicePages } from "@/content/services";
 
 // Add each new module's routes here as it ships.
 const routes: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
   { path: "/about", priority: 0.8 },
+  { path: "/services", priority: 0.9 },
+  ...servicePages.map((s) => ({ path: `/services/${s.slug}`, priority: 0.9 })),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
