@@ -4,6 +4,7 @@ const slugs = [
   "wix-website-design", "squarespace-website-design", "shopify-development", "wordpress-development",
   "woocommerce-development", "magento-development", "bigcommerce-development", "webflow-development",
   "react-development", "nextjs-development", "vuejs-development", "nodejs-development", "laravel-development",
+  "ai-chatbots", "ai-voice-assistants", "ai-automation", "ai-integrations", "business-automation", "ai-agents",
   "seo", "social-media-marketing",
 ];
 const pages = ["/", "/about", "/services", "/website-calculator", ...slugs.map((s) => `/services/${s}`)];

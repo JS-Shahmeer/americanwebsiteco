@@ -45,6 +45,7 @@ const innerPages = [
   ["svc-nextjs", "/services/nextjs-development"],
   ["svc-seo", "/services/seo"],
   ["svc-social", "/services/social-media-marketing"],
+  ["svc-ai-chatbots", "/services/ai-chatbots"],
 ] as const;
 for (const [name, path] of innerPages) {
   test(`capture ${name} page`, async ({ page }, info) => {

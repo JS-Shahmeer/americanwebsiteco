@@ -14,6 +14,12 @@ const pages = [
   { path: "/services/vuejs-development", h1: "Vue.js", template: "a" },
   { path: "/services/nodejs-development", h1: "Node.js", template: "a" },
   { path: "/services/laravel-development", h1: "Laravel", template: "a" },
+  { path: "/services/ai-chatbots", h1: "Chatbots", template: "c" },
+  { path: "/services/ai-voice-assistants", h1: "Assistants", template: "c" },
+  { path: "/services/ai-automation", h1: "Automation", template: "c" },
+  { path: "/services/ai-integrations", h1: "Integrations", template: "c" },
+  { path: "/services/business-automation", h1: "Automation", template: "c" },
+  { path: "/services/ai-agents", h1: "Agents", template: "c" },
   { path: "/services/seo", h1: "& AEO", template: "c" },
   { path: "/services/social-media-marketing", h1: "Marketing", template: "c" },
 ] as const;
@@ -83,7 +89,7 @@ test.describe("Service pages", () => {
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/services$/);
     for (const p of pages) await expect(page.locator(`main a[href="${p.path}"]`)).toHaveCount(1);
-    for (const id of ["cms", "custom", "seo", "smm", "bundle"]) await expect(page.locator(`#${id}`)).toBeAttached();
+    for (const id of ["cms", "custom", "ai", "seo", "smm", "bundle"]) await expect(page.locator(`#${id}`)).toBeAttached();
     expect(await ldTypes(page)).toEqual(expect.arrayContaining(["BreadcrumbList", "CollectionPage"]));
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(1);
@@ -107,12 +113,12 @@ test("removed service pages redirect", async ({ request }) => {
   }
 });
 
-test("Services mega menu lists the four groups", async ({ page }) => {
+test("Services mega menu lists the service groups", async ({ page }) => {
   test.skip(page.viewportSize()!.width < 1280, "desktop header only");
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Main" });
   await nav.getByRole("link", { name: "Services", exact: true }).hover();
-  for (const name of ["CMS Websites", "Custom Websites", "SEO", "Social Media Marketing", "Shopify", "Next.js", "Website Calculator"]) {
+  for (const name of ["CMS Websites", "Custom Websites", "AI Solutions", "SEO", "Social Media Marketing", "Shopify", "Next.js", "AI Chatbots", "AI Agents", "Website Calculator"]) {
     await expect(nav.getByRole("link", { name, exact: true }).first()).toBeVisible();
   }
   await expect(nav.getByRole("link", { name: "Industries" })).toHaveCount(0);
@@ -126,4 +132,5 @@ test("mobile menu shows the service groups", async ({ page }) => {
   await menu.getByText("Services", { exact: true }).click();
   await expect(menu.getByRole("link", { name: "WordPress" })).toBeVisible();
   await expect(menu.getByRole("link", { name: "Laravel" })).toBeVisible();
+  await expect(menu.getByRole("link", { name: "AI Voice Assistants" })).toBeVisible();
 });
