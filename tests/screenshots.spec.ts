@@ -34,3 +34,19 @@ test("capture hero and work scroll frames", async ({ page }, info) => {
     await page.screenshot({ path: `screenshots/work-${info.project.name}-${i + 1}.jpg`, type: "jpeg", quality: 60, scale: "css" });
   }
 });
+
+// Full-page JPEG of each inner page module, printed into the CI log for review.
+for (const [name, path] of [["about", "/about"]] as const) {
+  test(`capture ${name} page`, async ({ page }, info) => {
+    test.setTimeout(120_000);
+    await page.goto(path);
+    const height = await page.evaluate(() => document.body.scrollHeight);
+    for (let y = 0; y < height; y += 600) {
+      await page.evaluate((top) => window.scrollTo(0, top), y);
+      await page.waitForTimeout(120);
+    }
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(1500);
+    await page.screenshot({ path: `screenshots/${name}-${info.project.name}.jpg`, fullPage: true, type: "jpeg", quality: 45, scale: "css" });
+  });
+}
