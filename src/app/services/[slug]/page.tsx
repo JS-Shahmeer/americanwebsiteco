@@ -12,12 +12,12 @@ export function generateStaticParams() {
   return servicePages.map((s) => ({ slug: s.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/services/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const svc = find((await params).slug);
   return svc ? serviceMetadata(svc) : {};
 }
 
-export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
+export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const svc = find((await params).slug);
   if (!svc) notFound();
   if (svc.template === "a") return <TemplateA svc={svc} />;
