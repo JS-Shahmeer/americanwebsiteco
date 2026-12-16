@@ -76,7 +76,7 @@ export function Calculator({ top }: { top?: React.ReactNode }) {
       aria-labelledby="calculator-title"
       className="relative isolate flex flex-col overflow-hidden bg-black py-24 lg:h-svh lg:min-h-[700px] lg:pt-[6.5rem] lg:pb-8"
     >
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(55%_45%_at_0%_0%,rgb(255_255_255/0.07),transparent_70%),radial-gradient(45%_45%_at_100%_100%,rgb(201_243_29/0.10),transparent_70%)]" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(55%_45%_at_0%_0%,rgb(255_255_255/0.07),transparent_70%),radial-gradient(45%_45%_at_100%_100%,rgb(var(--brand-rgb)/0.10),transparent_70%)]" />
       <div className="container-x flex min-h-0 flex-1 flex-col">
         {top}
         <div className="grid gap-4 lg:grid-cols-[1fr_1.1fr] lg:items-end lg:gap-10">
@@ -99,7 +99,7 @@ export function Calculator({ top }: { top?: React.ReactNode }) {
                   <label
                     key={t.id}
                     className={`cursor-pointer rounded-2xl border px-5 py-4 text-center transition has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand lg:py-[clamp(0.6rem,1.8vh,1rem)] ${
-                      type === t.id ? "border-brand/70 bg-white/[0.07] shadow-[0_0_40px_-18px_rgb(201_243_29/0.6)]" : "border-white/15 bg-white/[0.02] hover:border-white/40"
+                      type === t.id ? "border-brand/70 bg-white/[0.07] shadow-[0_0_40px_-18px_rgb(var(--brand-rgb)/0.6)]" : "border-white/15 bg-white/[0.02] hover:border-white/40"
                     }`}
                   >
                     <input type="radio" name={`${uid}-type`} value={t.id} checked={type === t.id} onChange={() => setType(t.id)} className="sr-only" />

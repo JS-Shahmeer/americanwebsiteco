@@ -12,7 +12,7 @@ export function TestimonialSlider({ before = "Everyone who's hired us has a", ac
 
   return (
     <section aria-labelledby="testimonials-title" aria-roledescription="carousel" className="relative isolate overflow-hidden bg-black py-24 md:py-32">
-      <div aria-hidden="true" className="absolute -right-40 -bottom-40 -z-10 size-[40rem] rounded-full bg-[radial-gradient(circle,rgb(201_243_29/0.12),transparent_65%)]" />
+      <div aria-hidden="true" className="absolute -right-40 -bottom-40 -z-10 size-[40rem] rounded-full bg-[radial-gradient(circle,rgb(var(--brand-rgb)/0.12),transparent_65%)]" />
       <div className="container-x">
         <h2 id="testimonials-title" className="max-w-2xl text-2xl font-bold text-paper/80 sm:text-3xl">
           {before} <span className="accent">{accent}</span>

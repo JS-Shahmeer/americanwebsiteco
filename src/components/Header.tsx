@@ -3,10 +3,14 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/content/site";
+import { toContact } from "@/lib/contact";
 import { Logo } from "./Logo";
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  // Dropdown that was just used to navigate: kept closed until the pointer leaves it,
+  // so it doesn't stay open (hover/focus) on top of the new page.
+  const [closed, setClosed] = useState<string | null>(null);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -23,7 +27,12 @@ export function Header() {
         <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center">
             {nav.map((item) => (
-              <li key={item.href} className="group relative">
+              <li
+                key={item.href}
+                data-closed={closed === item.href ? "" : undefined}
+                onMouseLeave={() => closed === item.href && setClosed(null)}
+                className="group relative"
+              >
                 <Link
                   href={item.href}
                   className="flex items-center gap-1 rounded-full px-2.5 py-2 text-sm font-medium whitespace-nowrap text-paper/80 transition hover:text-paper"
@@ -36,11 +45,17 @@ export function Header() {
                   )}
                 </Link>
                 {item.children && (
-                  <div className="invisible absolute top-full left-0 translate-y-1 pt-3 opacity-0 transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                  <div className="invisible absolute top-full left-0 translate-y-1 pt-3 opacity-0 transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-data-closed:invisible! group-data-closed:opacity-0!">
                     <ul className="w-64 rounded-2xl border border-hairline bg-card p-2 shadow-2xl shadow-black/60">
                       {item.children.map((c) => (
                         <li key={c.href}>
-                          <Link href={c.href} className="block rounded-xl px-4 py-2.5 text-sm text-paper/80 transition hover:bg-white/5 hover:text-brand">
+                          <Link
+                            href={c.href}
+                            onClick={(e) => {
+                              setClosed(item.href);
+                              e.currentTarget.blur();
+                            }}
+                            className="block rounded-xl px-4 py-2.5 text-sm text-paper/80 transition hover:bg-white/5 hover:text-brand">
                             {c.label}
                           </Link>
                         </li>
@@ -57,7 +72,7 @@ export function Header() {
           <a href={site.phoneHref} className="hidden items-center gap-2 rounded-full border border-hairline bg-white/[0.03] px-4 py-2 text-xs whitespace-nowrap text-paper/70 lg:flex xl:hidden 2xl:flex">
             <PhoneIcon /> Call Us Now: <span className="font-semibold text-paper">{site.phone}</span>
           </a>
-          <Link href="#contact" className="btn-primary hidden px-5! py-2.5! sm:inline-flex">
+          <Link href="/#contact" onClick={toContact} className="btn-primary hidden px-5! py-2.5! sm:inline-flex">
             Request Proposal
           </Link>
           <button
@@ -115,7 +130,14 @@ export function Header() {
             ))}
           </ul>
           <div className="mt-6 grid gap-3">
-            <Link href="#contact" onClick={() => setOpen(false)} className="btn-primary">Request Proposal</Link>
+            <Link
+              href="/#contact"
+              onClick={(e) => {
+                setOpen(false);
+                toContact(e);
+              }}
+              className="btn-primary"
+            >Request Proposal</Link>
             <a href={site.phoneHref} className="btn-ghost">Call {site.phone}</a>
           </div>
         </nav>

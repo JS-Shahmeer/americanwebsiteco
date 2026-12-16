@@ -5,6 +5,8 @@ import { site } from "@/content/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyCta } from "@/components/StickyCta";
+import { PaletteSwitcher } from "@/components/PaletteSwitcher";
+import { paletteSwitcher, palettePrePaintScript } from "@/content/palettes";
 import { JsonLd } from "@/components/JsonLd";
 import { siteSchema } from "@/lib/schema";
 
@@ -59,7 +61,17 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-US" data-scroll-behavior="smooth" className={`${inter.variable} ${grotesk.variable} ${serif.variable}`}>
+    <html
+      lang="en-US"
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${grotesk.variable} ${serif.variable}`}
+      suppressHydrationWarning={paletteSwitcher}
+    >
+      {paletteSwitcher && (
+        <head>
+          <script dangerouslySetInnerHTML={{ __html: palettePrePaintScript }} />
+        </head>
+      )}
       <body>
         <a
           href="#main"
@@ -71,6 +83,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main">{children}</main>
         <Footer />
         <StickyCta />
+        {paletteSwitcher && <PaletteSwitcher />}
         <JsonLd data={siteSchema()} />
       </body>
     </html>

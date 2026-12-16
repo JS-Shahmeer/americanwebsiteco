@@ -101,7 +101,9 @@ export function ServicesMarquee() {
       if (visible) raf = requestAnimationFrame(frame);
     };
 
-    const io = new IntersectionObserver(([e]) => {
+    const io = new IntersectionObserver((entries) => {
+      // Several entries can arrive in one batch (e.g. after a fast scroll); the last one is current.
+      const e = entries[entries.length - 1];
       visible = e.isIntersecting;
       cancelAnimationFrame(raf);
       if (visible) {

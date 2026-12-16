@@ -1,6 +1,39 @@
 @import "tailwindcss";
 
 /* ---------- Design tokens: American Website Co ---------- */
+/* Accent palettes. The default (lime) lives in @theme below; the others are
+   test palettes picked with the floating switcher (PaletteSwitcher.tsx).
+   --brand-rgb feeds glows and shadows, --brand-ink is the accent on white. */
+:root {
+  --brand-rgb: 201 243 29;
+  --brand-ink: #5f7a00;
+  --brand-tint: #1c2206;
+}
+html[data-palette="blue"] {
+  --color-brand: #4d7cff; --color-brand-2: #7a9dff; --color-brand-3: #2f5fe6; --color-brand-deep: #0f1f4d;
+  --color-on-brand: #ffffff; --brand-rgb: 77 124 255; --brand-ink: #2453d6; --brand-tint: #0b1430;
+}
+html[data-palette="orange"] {
+  --color-brand: #ff6a3d; --color-brand-2: #ff8a63; --color-brand-3: #e8501f; --color-brand-deep: #4a1607;
+  --color-on-brand: #0b0b0b; --brand-rgb: 255 106 61; --brand-ink: #c2410c; --brand-tint: #2a0f06;
+}
+html[data-palette="violet"] {
+  --color-brand: #9b6bff; --color-brand-2: #b691ff; --color-brand-3: #7c4dea; --color-brand-deep: #2a1452;
+  --color-on-brand: #ffffff; --brand-rgb: 155 107 255; --brand-ink: #6d28d9; --brand-tint: #170c2e;
+}
+html[data-palette="mint"] {
+  --color-brand: #2ee59d; --color-brand-2: #5cf0b4; --color-brand-3: #19c682; --color-brand-deep: #073d29;
+  --color-on-brand: #0b0b0b; --brand-rgb: 46 229 157; --brand-ink: #047857; --brand-tint: #06231a;
+}
+html[data-palette="gold"] {
+  --color-brand: #f5c518; --color-brand-2: #ffd84d; --color-brand-3: #d9a90a; --color-brand-deep: #4a3a05;
+  --color-on-brand: #0b0b0b; --brand-rgb: 245 197 24; --brand-ink: #a16207; --brand-tint: #251d04;
+}
+html[data-palette="red"] {
+  --color-brand: #ff3b4e; --color-brand-2: #ff6b7a; --color-brand-3: #e0202f; --color-brand-deep: #4d0a12;
+  --color-on-brand: #ffffff; --brand-rgb: 255 59 78; --brand-ink: #be123c; --brand-tint: #2a070b;
+}
+
 @theme {
   /* Palette follows the deswave reference: black, charcoal, white + lime. */
   --color-ink: #000000;        /* page background */
@@ -52,7 +85,7 @@
     @apply outline-2 outline-offset-2 outline-brand;
   }
   ::selection {
-    @apply bg-brand text-white;
+    @apply bg-brand text-on-brand;
   }
 }
 
@@ -67,7 +100,7 @@
   @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold whitespace-nowrap transition duration-200;
 }
 @utility btn-primary {
-  @apply btn bg-brand text-on-brand shadow-[0_10px_40px_-12px_rgb(201_243_29/0.6)] hover:-translate-y-0.5 hover:bg-brand-2;
+  @apply btn bg-brand text-on-brand shadow-[0_10px_40px_-12px_rgb(var(--brand-rgb)/0.6)] hover:-translate-y-0.5 hover:bg-brand-2;
 }
 @utility btn-ghost {
   @apply btn border border-white/15 bg-white/[0.03] text-paper hover:border-white/40;
@@ -82,7 +115,7 @@
   @apply rounded-3xl border border-hairline bg-card;
 }
 @utility wash-hero {
-  background-image: radial-gradient(80% 60% at 10% -10%, rgb(201 243 29 / 0.12), transparent 55%);
+  background-image: radial-gradient(80% 60% at 10% -10%, rgb(var(--brand-rgb) / 0.12), transparent 55%);
 }
 @utility outline-text {
   color: transparent;
@@ -106,7 +139,7 @@
   padding-inline: 0.08em;
 }
 .theme-light .text-brand {
-  color: #5f7a00;
+  color: var(--brand-ink);
 }
 .theme-light .btn-ghost {
   border-color: rgb(0 0 0 / 0.2);
@@ -165,7 +198,7 @@
   border-radius: 999px;
   background: #000;
   border: 3px solid var(--color-paper);
-  box-shadow: 0 0 0 4px rgb(201 243 29 / 0.25);
+  box-shadow: 0 0 0 4px rgb(var(--brand-rgb) / 0.25);
 }
 .calc-range::-moz-range-thumb {
   width: 14px;
