@@ -21,7 +21,7 @@ export function TemplateC({ svc }: { svc: ServiceC }) {
         </div>
         <div className="container-x flex flex-col items-center text-center">
           <Breadcrumbs items={[{ name: "Services", href: "/services" }, { name: svc.name, href: `/services/${svc.slug}` }]} />
-          <h1 id="svc-title" className="mt-8 font-display text-6xl leading-none font-bold tracking-tight sm:text-7xl lg:text-8xl">
+          <h1 id="svc-title" className="mt-8 font-display text-[clamp(2.5rem,13vw,3.75rem)] leading-none font-bold tracking-tight sm:text-7xl lg:text-8xl">
             {svc.h1.before} <span className="accent">{svc.h1.accent}</span>
           </h1>
           <p className="mt-8 max-w-2xl text-xl leading-relaxed text-dim">{svc.lead}</p>
