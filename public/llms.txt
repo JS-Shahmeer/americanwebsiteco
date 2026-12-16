@@ -18,6 +18,7 @@ Use the website cost calculator on the homepage for an instant estimate. Custom 
 
 ## Key pages
 - [Home](https://americanwebsiteco.com/): overview, services, process, website cost calculator and FAQ.
+- [About Us](https://americanwebsiteco.com/about): who we are, our mission, values and how we work.
 - [Sitemap](https://americanwebsiteco.com/sitemap.xml)
 
 ## Contact

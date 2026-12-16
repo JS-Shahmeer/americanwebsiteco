@@ -340,3 +340,41 @@ export const calculator = {
   } as Record<CalcTypeId, string[]>,
 };
 
+
+/* ------------------------------------------------------------------ */
+/* About Us page (Module 2)                                            */
+/* ------------------------------------------------------------------ */
+export const about = {
+  metaTitle: "About Us | US Web Design & Growth Agency",
+  metaDescription:
+    "Meet American Website Co: a US web design and growth agency building fast, search-ready websites that bring small and growing businesses more calls, bookings and sales.",
+  titleBefore: "Helping American businesses",
+  titleAccent: "stand out",
+  titleAfter: "online.",
+  lead: "American Website Co is a US web design and growth agency. We believe a website should do more for your business: more calls, more bookings and more sales.",
+  photo: photos.teamLaptops,
+  statement:
+    "We started American Website Co for one reason: too many good businesses were losing customers to slow, forgettable websites. We fix that with fast, search-ready sites built around the one action you want every visitor to take.",
+  pillars: [
+    {
+      title: "Our mission",
+      body: "Give every small and growing business a website that works as hard as they do: easy to find on Google and AI assistants, fast on every phone, and clear about why customers should pick them.",
+    },
+    {
+      title: "Our vision",
+      body: "A web where local and independent businesses compete on equal footing with big brands, because great design, clean code and smart search strategy are no longer out of reach.",
+    },
+    {
+      title: "Our approach",
+      body: "One senior team covering strategy, design, development and SEO. We agree goals upfront, share progress every week and measure success in leads and revenue, not page views.",
+    },
+  ],
+  storyPhoto: photos.whiteboard,
+  story: [
+    "Every project starts with your customers, not a template. We learn who you serve, what they search for and what makes them pick up the phone, then design the shortest path from first click to booked job.",
+    "Behind the design sits a modern, fast codebase with structured data, clean URLs and content written to answer real questions. That is what helps your site rank in Google, appear in AI Overviews and get cited by assistants like ChatGPT and Perplexity.",
+    "After launch we stay on: monitoring speed, rankings and conversions, and improving the site as your business and the search landscape change.",
+  ],
+  tools: ["Next.js", "React", "WordPress", "Shopify", "Webflow", "Figma", "Google Analytics", "Search Console", "HubSpot", "Vercel", "Cloudflare", "Schema.org"],
+  cta: { before: "Do you have a project", accent: "you'd like to discuss?", link: "Let's talk" },
+};
