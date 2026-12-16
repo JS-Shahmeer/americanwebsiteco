@@ -70,7 +70,7 @@ export default function ServicesPage() {
             </h2>
             <p className="mt-4 text-lg text-dim">Pick your pages and features in our website calculator and get an instant estimate in your currency.</p>
           </div>
-          <Link href="/#calculator" className="btn-primary">
+          <Link href="/website-calculator" className="btn-primary">
             Open the calculator <ArrowUpRight className="size-4" />
           </Link>
         </div>

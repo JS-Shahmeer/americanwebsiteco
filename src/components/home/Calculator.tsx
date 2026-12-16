@@ -30,8 +30,8 @@ function Toggle({ label, checked, onChange }: { label: string; checked: boolean;
   );
 }
 
-/** Website cost calculator (layout inspired by Odoo's web design calculator). Fits one screen on desktop. */
-export function Calculator() {
+/** Website cost calculator page section (layout inspired by Odoo's web design calculator). Fits one screen on desktop. */
+export function Calculator({ top }: { top?: React.ReactNode }) {
   const uid = useId();
   const [type, setType] = useState<CalcTypeId>("custom");
   const [features, setFeatures] = useState<string[]>([]);
@@ -78,10 +78,11 @@ export function Calculator() {
     >
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(55%_45%_at_0%_0%,rgb(255_255_255/0.07),transparent_70%),radial-gradient(45%_45%_at_100%_100%,rgb(201_243_29/0.10),transparent_70%)]" />
       <div className="container-x flex min-h-0 flex-1 flex-col">
+        {top}
         <div className="grid gap-4 lg:grid-cols-[1fr_1.1fr] lg:items-end lg:gap-10">
-          <h2 id="calculator-title" className="text-5xl leading-none font-bold sm:text-6xl lg:text-[clamp(2.75rem,7vh,4rem)]">
+          <h1 id="calculator-title" className="text-5xl leading-none font-bold sm:text-6xl lg:text-[clamp(2.75rem,7vh,4rem)]">
             Website <span className="accent">calculator</span>
-          </h2>
+          </h1>
           <p className="text-sm leading-relaxed text-dim lg:text-[13px]">
             Get an instant estimate for your web design project. Pick what you need and the price updates as you go.{" "}
             <strong className="font-semibold text-paper">Results are estimates only, not a binding offer or final quote.</strong>

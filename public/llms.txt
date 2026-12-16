@@ -14,12 +14,13 @@
 Healthcare, dental, law firms, restaurants, automotive, real estate.
 
 ## Pricing
-Use the website cost calculator on the homepage for an instant estimate. Custom projects are quoted after a free discovery call.
+Use the [website cost calculator](https://americanwebsiteco.com/website-calculator) for an instant estimate. Custom projects are quoted after a free discovery call.
 
 ## Key pages
-- [Home](https://americanwebsiteco.com/): overview, services, process, website cost calculator and FAQ.
+- [Home](https://americanwebsiteco.com/): overview, services, process, work and FAQ.
 - [About Us](https://americanwebsiteco.com/about): who we are, our mission, values and how we work.
 - [Services](https://americanwebsiteco.com/services): all services with links to each service page.
+- [Website Calculator](https://americanwebsiteco.com/website-calculator): instant website cost estimate by pages, features and currency.
 - [Sitemap](https://americanwebsiteco.com/sitemap.xml)
 
 ## Contact
