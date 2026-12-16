@@ -5,6 +5,7 @@ import { site } from "@/content/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyCta } from "@/components/StickyCta";
+import { ProposalModal } from "@/components/ProposalModal";
 import { PaletteSwitcher } from "@/components/PaletteSwitcher";
 import { paletteSwitcher, palettePrePaintScript } from "@/content/palettes";
 import { JsonLd } from "@/components/JsonLd";
@@ -83,6 +84,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main">{children}</main>
         <Footer />
         <StickyCta />
+        <ProposalModal />
         {paletteSwitcher && <PaletteSwitcher />}
         <JsonLd data={siteSchema()} />
       </body>
