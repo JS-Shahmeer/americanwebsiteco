@@ -80,6 +80,12 @@ html[data-palette="red"] {
   }
   h1, h2, h3, h4 {
     @apply font-display tracking-tight;
+    overflow-wrap: break-word;
+  }
+  /* Grid and flex children may shrink below their longest word, so big headings
+     can't push a column wider than the phone screen. */
+  :where(.grid) > * {
+    min-width: 0;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-brand;

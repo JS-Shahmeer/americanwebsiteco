@@ -20,7 +20,7 @@ export function TemplateA({ svc }: { svc: ServiceA }) {
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/20" />
         </div>
         <div className="container-x">
-          <div className="max-w-4xl rounded-[2rem] bg-black/85 p-7 backdrop-blur-sm sm:p-12">
+          <div className="max-w-4xl rounded-3xl bg-black/85 p-5 backdrop-blur-sm sm:rounded-[2rem] sm:p-12">
             <Breadcrumbs items={[{ name: "Services", href: "/services" }, { name: svc.name, href: `/services/${svc.slug}` }]} />
             <h1 id="svc-title" className="mt-6 text-4xl leading-[1.04] font-bold sm:text-6xl lg:text-7xl">
               {svc.h1.before} <span className="accent">{svc.h1.accent}</span> {svc.h1.after}

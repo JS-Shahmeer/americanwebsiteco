@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { nav, site, type MenuGroup } from "@/content/site";
 import { openProposal } from "@/lib/proposal";
 import { Logo } from "./Logo";
@@ -9,9 +9,29 @@ import { Logo } from "./Logo";
 /** `menu` holds the Services mega menu columns (built on the server from the service pages). */
 export function Header({ menu }: { menu: MenuGroup[] }) {
   const [open, setOpen] = useState(false);
-  // Dropdown that was just used to navigate: kept closed until the pointer leaves it,
-  // so it doesn't stay open (hover/focus) on top of the new page.
-  const [closed, setClosed] = useState<string | null>(null);
+  // Desktop dropdown opened by hover. Closing waits a moment so the pointer can travel
+  // from the nav item to the panel (even diagonally) without the panel disappearing.
+  const [hovered, setHovered] = useState<string | null>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cancelClose = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+  };
+  const enter = (href: string) => {
+    cancelClose();
+    setHovered(href);
+  };
+  const leave = () => {
+    cancelClose();
+    closeTimer.current = setTimeout(() => setHovered(null), 300);
+  };
+  // After choosing a page the dropdown closes and stays closed until the pointer re-enters.
+  const choose = (e: MouseEvent<HTMLAnchorElement>) => {
+    cancelClose();
+    setHovered(null);
+    e.currentTarget.blur();
+  };
+  useEffect(() => cancelClose, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -25,14 +45,15 @@ export function Header({ menu }: { menu: MenuGroup[] }) {
       <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 rounded-2xl border border-hairline bg-ink/75 px-4 backdrop-blur-xl sm:px-5">
         <Logo />
 
-        <nav aria-label="Main" className="hidden xl:block">
-          <ul className="flex items-center">
+        <nav aria-label="Main" className="hidden self-stretch xl:block">
+          <ul className="flex h-full items-stretch">
             {nav.map((item) => (
               <li
                 key={item.href}
-                data-closed={closed === item.href ? "" : undefined}
-                onMouseLeave={() => closed === item.href && setClosed(null)}
-                className={`group ${item.mega ? "" : "relative"}`}
+                data-open={hovered === item.href ? "" : undefined}
+                onMouseEnter={() => (item.mega || item.children) && enter(item.href)}
+                onMouseLeave={() => (item.mega || item.children) && leave()}
+                className={`group flex items-center ${item.mega ? "" : "relative"}`}
               >
                 <Link
                   href={item.href}
@@ -46,17 +67,14 @@ export function Header({ menu }: { menu: MenuGroup[] }) {
                   )}
                 </Link>
                 {item.mega && (
-                  <div className="invisible absolute inset-x-0 top-full translate-y-1 pt-3 opacity-0 transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-data-closed:invisible! group-data-closed:opacity-0!">
+                  <div className="invisible absolute inset-x-0 top-full translate-y-1 pt-3 opacity-0 transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-data-open:visible group-data-open:translate-y-0 group-data-open:opacity-100">
                     <div className="rounded-3xl border border-hairline bg-card p-6 shadow-2xl shadow-black/60">
                       <div className="grid grid-cols-4 gap-6">
                         {menu.map((g) => (
                           <div key={g.title}>
                             <Link
                               href={g.href}
-                              onClick={(e) => {
-                                setClosed(item.href);
-                                e.currentTarget.blur();
-                              }}
+                              onClick={choose}
                               className="block border-b border-hairline pb-3 font-display text-sm font-bold tracking-wide text-paper uppercase transition hover:text-brand"
                             >
                               {g.title}
@@ -66,10 +84,7 @@ export function Header({ menu }: { menu: MenuGroup[] }) {
                                 <li key={c.href}>
                                   <Link
                                     href={c.href}
-                                    onClick={(e) => {
-                                      setClosed(item.href);
-                                      e.currentTarget.blur();
-                                    }}
+                                    onClick={choose}
                                     className="block rounded-lg py-1.5 text-sm text-paper/75 transition hover:text-brand"
                                   >
                                     {c.label}
@@ -86,10 +101,10 @@ export function Header({ menu }: { menu: MenuGroup[] }) {
                           <span className="font-semibold text-paper">Website + SEO + Social Media</span> in one plan, from one team.
                         </p>
                         <div className="flex gap-5 font-semibold">
-                          <Link href="/services#bundle" onClick={(e) => { setClosed(item.href); e.currentTarget.blur(); }} className="text-brand hover:underline">
+                          <Link href="/services#bundle" onClick={choose} className="text-brand hover:underline">
                             See the bundle
                           </Link>
-                          <Link href="/website-calculator" onClick={(e) => { setClosed(item.href); e.currentTarget.blur(); }} className="hover:text-brand">
+                          <Link href="/website-calculator" onClick={choose} className="hover:text-brand">
                             Website Calculator
                           </Link>
                         </div>
@@ -98,16 +113,13 @@ export function Header({ menu }: { menu: MenuGroup[] }) {
                   </div>
                 )}
                 {item.children && (
-                  <div className="invisible absolute top-full left-0 translate-y-1 pt-3 opacity-0 transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-data-closed:invisible! group-data-closed:opacity-0!">
+                  <div className="invisible absolute top-full left-0 translate-y-1 pt-3 opacity-0 transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-data-open:visible group-data-open:translate-y-0 group-data-open:opacity-100">
                     <ul className="w-64 rounded-2xl border border-hairline bg-card p-2 shadow-2xl shadow-black/60">
                       {item.children.map((c) => (
                         <li key={c.href}>
                           <Link
                             href={c.href}
-                            onClick={(e) => {
-                              setClosed(item.href);
-                              e.currentTarget.blur();
-                            }}
+                            onClick={choose}
                             className="block rounded-xl px-4 py-2.5 text-sm text-paper/80 transition hover:bg-white/5 hover:text-brand">
                             {c.label}
                           </Link>

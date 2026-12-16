@@ -10,7 +10,7 @@ export function CtaBand({ before, accent, link, href = "/#contact" }: { before: 
         </h2>
         <Link
           href={href}
-          className="group mt-10 inline-flex items-center gap-4 font-display text-6xl font-bold tracking-tight sm:text-8xl lg:text-9xl"
+          className="group mt-10 inline-flex items-center gap-4 font-display text-[clamp(2.75rem,14vw,3.75rem)] font-bold tracking-tight sm:text-8xl lg:text-9xl"
         >
           <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_6px] bg-left-bottom bg-no-repeat pb-2 transition-[background-size] duration-500 group-hover:bg-[length:100%_6px]">
             {link}
