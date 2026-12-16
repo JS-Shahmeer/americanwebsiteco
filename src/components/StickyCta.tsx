@@ -10,7 +10,7 @@ const HIDDEN_ON = ["/contact", "/privacy-policy", "/terms", "/refund-policy"];
 /**
  * Floating "Request Proposal" pill on every page except Contact and the legal pages.
  * Opens the proposal popup. Steps aside while the homepage hero, the calculator,
- * an on-page enquiry form or the footer is on screen, so it never covers them.
+ * an on-page enquiry form, the lime bundle band or the footer is on screen, so it never covers them.
  */
 export function StickyCta() {
   const pathname = usePathname();
@@ -24,6 +24,7 @@ export function StickyCta() {
       document.getElementById("hero"),
       document.getElementById("calculator"),
       document.getElementById("contact"),
+      document.getElementById("bundle"),
       document.querySelector("footer"),
     ].filter(Boolean) as Element[];
     const visible = new Set<Element>();

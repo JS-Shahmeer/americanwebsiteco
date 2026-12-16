@@ -1,13 +1,14 @@
-import Link from "next/link";
 import type { ServiceC } from "@/content/services";
 import { Photo } from "@/components/Photo";
 import { Breadcrumbs } from "@/components/inner/Breadcrumbs";
 import { CtaBand } from "@/components/inner/CtaBand";
 import { Icon } from "./Icon";
 import { BlueprintTabs } from "./BlueprintTabs";
+import { BundleBand } from "./BundleBand";
+import { ProposalButton } from "@/components/ProposalButton";
 import { ArrowUpRight, FaqList, ServiceSchema } from "./shared";
 
-/** Design C (HashOne service page): centred photo hero, intro split, bento facts, 6 feature cards, CTA card, tabbed blueprint, FAQ card, why-us cards, industries pills. */
+/** Template 3: centred photo hero, intro split, bento facts, 6 feature cards, CTA card, tabbed blueprint, bundle band, FAQ card, why-us cards. */
 export function TemplateC({ svc }: { svc: ServiceC }) {
   return (
     <>
@@ -25,9 +26,9 @@ export function TemplateC({ svc }: { svc: ServiceC }) {
           </h1>
           <p className="mt-8 max-w-2xl text-xl leading-relaxed text-dim">{svc.lead}</p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <Link href="/#contact" className="btn-primary">
+            <ProposalButton>
               Get a free consultation <ArrowUpRight className="size-4" />
-            </Link>
+            </ProposalButton>
             <a href="#features" className="btn-ghost">What&apos;s included</a>
           </div>
         </div>
@@ -81,9 +82,9 @@ export function TemplateC({ svc }: { svc: ServiceC }) {
             ))}
           </ul>
           <div className="mt-12 text-center">
-            <Link href="/#contact" className="btn-primary">
+            <ProposalButton>
               Hire our team <ArrowUpRight className="size-4" />
-            </Link>
+            </ProposalButton>
           </div>
         </div>
       </section>
@@ -99,9 +100,9 @@ export function TemplateC({ svc }: { svc: ServiceC }) {
             <div className="max-w-2xl">
               <h2 id="cta-card-title" className="font-display text-3xl leading-tight font-bold sm:text-5xl">{svc.ctaCard.title}</h2>
               <p className="mt-5 text-lg leading-relaxed text-dim">{svc.ctaCard.body}</p>
-              <Link href="/#contact" className="btn-primary mt-8">
+              <ProposalButton className="btn-primary mt-8">
                 Get my free check <ArrowUpRight className="size-4" />
-              </Link>
+              </ProposalButton>
             </div>
           </div>
         </div>
@@ -121,6 +122,8 @@ export function TemplateC({ svc }: { svc: ServiceC }) {
           </div>
         </div>
       </section>
+
+      <BundleBand />
 
       {/* FAQ card */}
       <section aria-labelledby="faq-title" className="section theme-light">
@@ -152,22 +155,6 @@ export function TemplateC({ svc }: { svc: ServiceC }) {
                   {w.title} <span className="text-brand">{w.accent}</span>
                 </h3>
                 <p className="mt-5 leading-relaxed text-dim">{w.body}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Industries */}
-      <section aria-labelledby="industries-title" className="bg-band py-20 md:py-24">
-        <div className="container-x text-center">
-          <h2 id="industries-title" className="font-display text-3xl font-bold sm:text-4xl">
-            Industries we <span className="accent">serve</span>
-          </h2>
-          <ul className="mx-auto mt-10 flex max-w-5xl flex-wrap justify-center gap-3">
-            {svc.industries.map((name) => (
-              <li key={name} className="rounded-full border border-hairline px-5 py-3 font-semibold transition hover:border-brand hover:text-brand">
-                {name}
               </li>
             ))}
           </ul>

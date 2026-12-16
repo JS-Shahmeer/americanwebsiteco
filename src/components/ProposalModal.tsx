@@ -3,27 +3,18 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
-import { ContactForm } from "@/components/home/ContactForm";
+import { ContactForm, serviceOptions } from "@/components/home/ContactForm";
 import { PROPOSAL_EVENT } from "@/lib/proposal";
-
-/** Service pages preselect their own service in the form. */
-const serviceBySlug: Record<string, string> = {
-  "web-design": "Website Design",
-  "web-development": "Web Development",
-  seo: "SEO, GEO & AEO",
-  "graphic-design": "Branding",
-  marketing: "Digital Marketing",
-  "ai-solutions": "AI Solutions",
-};
 
 const promises = ["Reply within one business day", "Fixed quote, no obligation", "Senior team from start to launch"];
 
 /** "Request a free proposal" popup, opened by any Request Proposal button (see lib/proposal). */
-export function ProposalModal() {
+/** `serviceBySlug` maps service page slugs to the form option to preselect. */
+export function ProposalModal({ serviceBySlug }: { serviceBySlug: Record<string, string> }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const service = serviceBySlug[pathname.split("/")[2] ?? ""] ?? "Website Design";
+  const service = serviceBySlug[pathname.split("/")[2] ?? ""] ?? serviceOptions[0];
 
   useEffect(() => {
     const show = () => {

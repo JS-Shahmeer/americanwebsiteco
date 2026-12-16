@@ -9,7 +9,9 @@ import { site } from "@/content/site";
  * this with a server action + email/CRM delivery.
  */
 /** `bare` drops the card styling and title, for use inside the proposal popup. */
-export function ContactForm({ bare = false, service = "Website Design" }: { bare?: boolean; service?: string }) {
+export const serviceOptions = ["Website + SEO + Social bundle", "CMS website", "Custom website", "SEO, GEO & AEO", "Social media marketing", "Other"];
+
+export function ContactForm({ bare = false, service = serviceOptions[0] }: { bare?: boolean; service?: string }) {
   const [sent, setSent] = useState(false);
   const message = useRef<HTMLTextAreaElement>(null);
 
@@ -61,7 +63,7 @@ export function ContactForm({ bare = false, service = "Website Design" }: { bare
         <label className="grid gap-1.5 text-sm text-dim">
           Service
           <select name="service" className={input} defaultValue={service}>
-            {["Website Design", "Web Development", "SEO, GEO & AEO", "Branding", "Digital Marketing", "AI Solutions", "Other"].map((s) => (
+            {serviceOptions.map((s) => (
               <option key={s} className="bg-ink">{s}</option>
             ))}
           </select>

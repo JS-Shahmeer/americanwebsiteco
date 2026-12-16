@@ -5,9 +5,11 @@ import { Photo } from "@/components/Photo";
 import { Breadcrumbs } from "@/components/inner/Breadcrumbs";
 import { CtaBand } from "@/components/inner/CtaBand";
 import { Icon } from "./Icon";
+import { BundleBand } from "./BundleBand";
+import { ProposalButton } from "@/components/ProposalButton";
 import { ArrowUpRight, FaqList, ServiceSchema } from "./shared";
 
-/** Design A (deswave service page): photo hero with a dark title box, sticky intro + 2x2 sub-services, photo band, solutions, circle facts, dark FAQ. */
+/** Template 1: photo hero with a dark title box, sticky intro + 2x2 sub-services, photo band, solutions, circle facts, bundle band, dark FAQ. */
 export function TemplateA({ svc }: { svc: ServiceA }) {
   return (
     <>
@@ -25,9 +27,9 @@ export function TemplateA({ svc }: { svc: ServiceA }) {
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-dim sm:text-xl">{svc.lead}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/#contact" className="btn-primary">
+              <ProposalButton>
                 Get a free quote <ArrowUpRight className="size-4" />
-              </Link>
+              </ProposalButton>
               <Link href="/website-calculator" className="btn-ghost">Estimate my cost</Link>
             </div>
           </div>
@@ -51,9 +53,9 @@ export function TemplateA({ svc }: { svc: ServiceA }) {
                 </span>
                 <h3 className="mt-8 text-2xl font-bold">{s.title}</h3>
                 <p className="mt-4 flex-1 leading-relaxed text-dim">{s.body}</p>
-                <Link href="/#contact" className="mt-8 inline-flex items-center gap-2 font-semibold" aria-label={`Ask about ${s.title}`}>
-                  Ask about this <ArrowUpRight className="size-4 transition group-hover:rotate-45" />
-                </Link>
+                <ProposalButton className="mt-8 inline-flex items-center gap-2 self-start font-semibold">
+                  Ask about this<span className="sr-only">: {s.title}</span> <ArrowUpRight className="size-4 transition group-hover:rotate-45" />
+                </ProposalButton>
               </li>
             ))}
           </ul>
@@ -113,6 +115,8 @@ export function TemplateA({ svc }: { svc: ServiceA }) {
         </dl>
       </section>
 
+      <BundleBand />
+
       {/* Dark FAQ with a call-to-action column */}
       <section aria-labelledby="faq-title" className="section bg-band">
         <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
@@ -124,7 +128,7 @@ export function TemplateA({ svc }: { svc: ServiceA }) {
               <p className="font-display text-2xl font-bold">Still have a question?</p>
               <p className="mt-3 leading-relaxed text-dim">Talk to a senior designer, not a salesperson. We reply within one business day.</p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/#contact" className="btn-primary">Contact us</Link>
+                <ProposalButton>Contact us</ProposalButton>
                 <a href={`mailto:${site.email}`} className="btn-ghost">Email us</a>
               </div>
             </div>

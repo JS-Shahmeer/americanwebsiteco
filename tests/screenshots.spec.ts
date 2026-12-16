@@ -40,12 +40,11 @@ const innerPages = [
   ["about", "/about"],
   ["services", "/services"],
   ["website-calculator", "/website-calculator"],
-  ["svc-graphic-design", "/services/graphic-design"],
-  ["svc-ai-solutions", "/services/ai-solutions"],
-  ["svc-web-design", "/services/web-design"],
-  ["svc-web-development", "/services/web-development"],
+  ["svc-shopify", "/services/shopify-development"],
+  ["svc-wix", "/services/wix-website-design"],
+  ["svc-nextjs", "/services/nextjs-development"],
   ["svc-seo", "/services/seo"],
-  ["svc-marketing", "/services/marketing"],
+  ["svc-social", "/services/social-media-marketing"],
 ] as const;
 for (const [name, path] of innerPages) {
   test(`capture ${name} page`, async ({ page }, info) => {

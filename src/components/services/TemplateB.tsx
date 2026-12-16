@@ -6,9 +6,11 @@ import { Breadcrumbs } from "@/components/inner/Breadcrumbs";
 import { CtaBand } from "@/components/inner/CtaBand";
 import { ContactForm } from "@/components/home/ContactForm";
 import { Icon } from "./Icon";
+import { BundleBand } from "./BundleBand";
+import { ProposalButton } from "@/components/ProposalButton";
 import { ArrowUpRight, FaqList, ServiceSchema } from "./shared";
 
-/** Design B (Highnote service page): photo hero with an inline enquiry form, 3 platform cards, approach list, process strip over a photo, tall portfolio grid, expertise, FAQ with image. */
+/** Template 2: photo hero with an inline enquiry form, 3 service cards, approach list, process strip over a photo, portfolio grid, expertise, bundle band, FAQ with image. */
 export function TemplateB({ svc }: { svc: ServiceB }) {
   const work = portfolio.slice(0, 6);
   return (
@@ -38,7 +40,7 @@ export function TemplateB({ svc }: { svc: ServiceB }) {
               </Link>
             </div>
           </div>
-          <ContactForm />
+          <ContactForm service="CMS website" />
         </div>
       </section>
 
@@ -162,12 +164,14 @@ export function TemplateB({ svc }: { svc: ServiceB }) {
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}
             </div>
-            <Link href="/#contact" className="btn-primary mt-10">
+            <ProposalButton className="btn-primary mt-10">
               Start your project <ArrowUpRight className="size-4" />
-            </Link>
+            </ProposalButton>
           </div>
         </div>
       </section>
+
+      <BundleBand />
 
       {/* FAQ with image */}
       <section aria-labelledby="faq-title" className="section bg-black">

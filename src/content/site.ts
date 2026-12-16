@@ -62,36 +62,14 @@ export const photos = {
   tablet: "1586717791821-3f44a563fa4c",
 } as const;
 
-export type NavItem = { label: string; href: string; children?: NavItem[] };
+export type NavItem = { label: string; href: string; children?: NavItem[]; mega?: boolean };
+/** Column of the Services mega menu (built from serviceGroups in the layout). */
+export type MenuGroup = { title: string; href: string; blurb?: string; items: { label: string; href: string }[] };
 
-/** Information architecture, modelled on the reference site's page set. */
+/** Information architecture. The Services entry opens the mega menu of service groups. */
 export const nav: NavItem[] = [
   { label: "About Us", href: "/about" },
-  {
-    label: "Services",
-    href: "/services",
-    children: [
-      { label: "Website Design", href: "/services/web-design" },
-      { label: "Web Development", href: "/services/web-development" },
-      { label: "SEO, GEO & AEO", href: "/services/seo" },
-      { label: "Graphic Design & Branding", href: "/services/graphic-design" },
-      { label: "Digital Marketing", href: "/services/marketing" },
-      { label: "AI Solutions", href: "/services/ai-solutions" },
-      { label: "Website Calculator", href: "/website-calculator" },
-    ],
-  },
-  {
-    label: "Industries",
-    href: "/industries",
-    children: [
-      { label: "Healthcare", href: "/industries/healthcare" },
-      { label: "Dental", href: "/industries/dental" },
-      { label: "Law Firms", href: "/industries/law-firms" },
-      { label: "Restaurants", href: "/industries/restaurants" },
-      { label: "Automotive", href: "/industries/automotive" },
-      { label: "Real Estate", href: "/industries/real-estate" },
-    ],
-  },
+  { label: "Services", href: "/services", mega: true },
   { label: "Calculator", href: "/website-calculator" },
   { label: "Blogs", href: "/blog" },
   { label: "Case Studies", href: "/case-studies" },
@@ -138,15 +116,15 @@ export const heroStats = [
 ];
 
 /** Rolling word band (deswave-style). */
-export const rollWords = ["Web Design", "Development", "SEO", "GEO", "AEO", "Branding", "Strategy", "E-commerce", "UI / UX", "AI Automation"];
+export const rollWords = ["Web Design", "Development", "SEO", "GEO", "AEO", "Social Media", "Shopify", "WordPress", "Next.js", "E-commerce"];
 
 export const services = [
-  { slug: "graphic-design", title: "Graphic Design", body: "High-impact visual communication, custom logo creation, branding guidelines and premium collateral that sets your business apart.", photo: photos.swatches, tag: "Design my brand" },
-  { slug: "web-design", title: "Website Design", body: "Custom, mobile-first website design shaped around your customers and the one action you want them to take.", photo: photos.webDesign, tag: "Design my site" },
-  { slug: "seo", title: "SEO, GEO & AEO", body: "Rank higher on Google, get cited by AI assistants, and turn search traffic into real enquiries.", photo: photos.analytics, tag: "Boost my rankings" },
-  { slug: "web-development", title: "Web Development", body: "Next.js and headless builds that load in under a second and score green on Core Web Vitals.", photo: photos.code, tag: "Build my site" },
-  { slug: "ai-solutions", title: "AI Solutions", body: "Chat assistants, lead qualification and workflow automation wired into your website and CRM.", photo: photos.ai, tag: "Automate my work" },
-  { slug: "marketing", title: "Digital Marketing", body: "Local SEO, paid search and email campaigns measured against leads and revenue.", photo: photos.laptopStats, tag: "Grow my leads" },
+  { slug: "cms", href: "/services#cms", title: "CMS Websites", body: "Wix, Squarespace, WordPress, Webflow and more: easy-to-edit websites built to rank and convert.", photo: photos.webDesign, tag: "Build on a CMS" },
+  { slug: "custom", href: "/services#custom", title: "Custom Websites", body: "React, Next.js, Vue, Node.js and Laravel builds for speed, custom features and web apps.", photo: photos.code, tag: "Build it custom" },
+  { slug: "ecommerce", href: "/services/shopify-development", title: "E-commerce Stores", body: "Shopify, WooCommerce, BigCommerce and Magento stores with fast product pages and smooth checkout.", photo: photos.phoneApps, tag: "Sell online" },
+  { slug: "seo", href: "/services/seo", title: "SEO, GEO & AEO", body: "Rank higher on Google, get cited by AI assistants, and turn search traffic into real enquiries.", photo: photos.analytics, tag: "Boost my rankings" },
+  { slug: "social", href: "/services/social-media-marketing", title: "Social Media Marketing", body: "Content, community management and paid social that send ready-to-buy visitors to your site.", photo: photos.presentation, tag: "Grow my audience" },
+  { slug: "bundle", href: "/services#bundle", title: "Website + SEO + SMM", body: "One plan and one team for your website, search rankings and social media, working together.", photo: photos.teamLaptops, tag: "Bundle and save time" },
 ] as const;
 
 export const valuesIntro =
@@ -207,7 +185,7 @@ export const steps = [
 export const counters = [
   { value: "150+", label: "Projects Completed" },
   { value: "120+", label: "Clients Satisfied" },
-  { value: "6", label: "Industries Served" },
+  { value: "13", label: "Platforms We Build On" },
 ];
 
 /** Capability tabs: doubles as a keyword map for SEO. */

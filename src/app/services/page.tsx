@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/content/site";
-import { servicePages, servicesIndex } from "@/content/services";
+import { menuLabel, serviceGroups, servicePages, servicesIndex } from "@/content/services";
+import { BundleBand } from "@/components/services/BundleBand";
 import { Photo } from "@/components/Photo";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs } from "@/components/inner/Breadcrumbs";
@@ -31,38 +32,44 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Service list */}
-      <section aria-labelledby="list-title" className="section bg-black">
-        <div className="container-x">
-          <h2 id="list-title" className="h2">
-            Our <span className="accent">services</span>
-          </h2>
-          <ol className="mt-14 border-t border-hairline">
-            {servicePages.map((s, i) => (
-              <li key={s.slug} className="border-b border-hairline">
-                <Link
-                  href={`/services/${s.slug}`}
-                  className="group grid items-center gap-6 py-8 transition sm:grid-cols-[4rem_1fr_auto] md:grid-cols-[4rem_1.1fr_1fr_10rem_auto] md:py-10"
-                >
-                  <span className="font-display text-lg font-semibold text-dim">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="font-display text-3xl font-bold transition group-hover:text-brand sm:text-4xl lg:text-5xl">{s.name}</h3>
-                  <p className="hidden leading-relaxed text-dim md:block">{s.lead}</p>
-                  <span className="relative hidden aspect-[4/3] overflow-hidden rounded-2xl md:block">
-                    <Photo id={s.heroPhoto} alt="" sizes="160px" className="transition duration-500 group-hover:scale-110" />
-                  </span>
-                  <span className="grid size-14 place-items-center rounded-full border border-hairline transition group-hover:rotate-45 group-hover:border-brand group-hover:bg-brand group-hover:text-on-brand">
-                    <ArrowUpRight />
-                    <span className="sr-only">View {s.name}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <BundleBand />
+
+      {/* Service groups */}
+      {serviceGroups.map((g, gi) => (
+        <section key={g.id} id={g.id} aria-labelledby={`${g.id}-title`} className={`section scroll-mt-24 ${gi % 2 ? "bg-band" : "bg-black"}`}>
+          <div className="container-x">
+            <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
+              <div>
+                <p className="font-display text-lg font-semibold text-dim">{String(gi + 1).padStart(2, "0")}</p>
+                <h2 id={`${g.id}-title`} className="h2 mt-2">{g.title}</h2>
+              </div>
+              <p className="text-lg text-dim lg:text-right">{g.blurb}</p>
+            </div>
+            <ul className={`mt-12 grid gap-4 sm:grid-cols-2 ${g.pages.length > 2 ? "lg:grid-cols-4" : ""}`}>
+              {g.pages.map((s) => (
+                <li key={s.slug}>
+                  <Link
+                    href={`/services/${s.slug}`}
+                    className="group flex h-full flex-col rounded-3xl border border-hairline bg-card p-6 transition hover:-translate-y-1 hover:border-brand/50"
+                  >
+                    <span className="relative mb-6 block aspect-[16/10] overflow-hidden rounded-2xl">
+                      <Photo id={s.heroPhoto} alt="" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw" className="transition duration-500 group-hover:scale-105" />
+                    </span>
+                    <h3 className="font-display text-2xl font-bold transition group-hover:text-brand">{menuLabel(s)}</h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-dim">{s.lead}</p>
+                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand">
+                      View {menuLabel(s)} <ArrowUpRight className="size-4 transition group-hover:rotate-45" />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))}
 
       {/* Calculator promo */}
-      <section aria-labelledby="calc-title" className="bg-band py-20">
+      <section aria-labelledby="calc-title" className="bg-black py-20">
         <div className="container-x flex flex-col items-start justify-between gap-8 rounded-[2rem] border border-hairline p-8 sm:p-12 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
             <h2 id="calc-title" className="font-display text-3xl font-bold sm:text-4xl">
@@ -77,7 +84,7 @@ export default function ServicesPage() {
       </section>
 
       <TestimonialSlider />
-      <CtaBand before="Have a project" accent="in mind?" link="Let's talk" />
+      <CtaBand before="Ready for a website that" accent="brings customers?" link="Let's talk" />
 
       <JsonLd
         data={{

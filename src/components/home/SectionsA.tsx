@@ -105,7 +105,7 @@ export function Services() {
 
       <div className="container-x mt-10 text-center">
         <Link href="/services" className="btn-primary">Explore all services <Arrow /></Link>
-        <p className="mt-4 text-xs text-dim">Also offering: logo design · social media design · video & animation</p>
+        <p className="mt-4 text-xs text-dim">Every website can be bundled with SEO and social media marketing.</p>
       </div>
     </section>
   );

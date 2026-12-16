@@ -11,7 +11,7 @@ const SPEED = 0.045; // px per ms (~45px/s)
 function Card({ s, i, copy }: { s: (typeof services)[number]; i: number; copy: boolean }) {
   return (
     <Link
-      href={`/services/${s.slug}`}
+      href={s.href}
       tabIndex={copy ? -1 : undefined}
       draggable={false}
       className="group block h-full overflow-hidden rounded-[1.75rem] border border-hairline bg-card/90 backdrop-blur transition duration-500 hover:-translate-y-1.5 hover:border-brand/40"

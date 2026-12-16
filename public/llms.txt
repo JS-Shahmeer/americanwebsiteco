@@ -3,15 +3,28 @@
 > American Website Co is a United States web design and development agency. We build fast, search-ready websites for small and growing businesses, combining SEO (search engine optimization), GEO (generative engine optimization) and AEO (answer engine optimization) with conversion-focused design.
 
 ## Services
-- [Website Design](https://americanwebsiteco.com/services/web-design): custom, mobile-first website design and redesigns.
-- [Web Development](https://americanwebsiteco.com/services/web-development): WordPress, Shopify and Next.js builds optimized for Core Web Vitals.
-- [SEO, GEO & AEO](https://americanwebsiteco.com/services/seo): technical SEO, local SEO, structured data and answer-ready content for Google, AI Overviews and AI assistants.
-- [Graphic Design & Branding](https://americanwebsiteco.com/services/graphic-design): logos, brand identity and marketing graphics.
-- [Digital Marketing](https://americanwebsiteco.com/services/marketing): Google Ads, social ads, email and conversion tracking.
-- [AI Solutions](https://americanwebsiteco.com/services/ai-solutions): chat assistants, lead qualification and workflow automation.
+We focus on Website + SEO + Social Media bundles: one plan and one team for your website, search rankings and social channels.
 
-## Industries
-Healthcare, dental, law firms, restaurants, automotive, real estate.
+### CMS websites
+- [Wix Website Design](https://americanwebsiteco.com/services/wix-website-design)
+- [Squarespace Website Design](https://americanwebsiteco.com/services/squarespace-website-design)
+- [Shopify Development](https://americanwebsiteco.com/services/shopify-development)
+- [WordPress Development](https://americanwebsiteco.com/services/wordpress-development)
+- [WooCommerce Development](https://americanwebsiteco.com/services/woocommerce-development)
+- [Magento Development](https://americanwebsiteco.com/services/magento-development)
+- [BigCommerce Development](https://americanwebsiteco.com/services/bigcommerce-development)
+- [Webflow Development](https://americanwebsiteco.com/services/webflow-development)
+
+### Custom websites
+- [React Development](https://americanwebsiteco.com/services/react-development)
+- [Next.js Development](https://americanwebsiteco.com/services/nextjs-development)
+- [Vue.js Development](https://americanwebsiteco.com/services/vuejs-development)
+- [Node.js Development](https://americanwebsiteco.com/services/nodejs-development)
+- [Laravel Development](https://americanwebsiteco.com/services/laravel-development)
+
+### Marketing
+- [SEO, GEO & AEO](https://americanwebsiteco.com/services/seo): technical SEO, local SEO, structured data and answer-ready content for Google, AI Overviews and AI assistants.
+- [Social Media Marketing](https://americanwebsiteco.com/services/social-media-marketing): strategy, content, community management and paid social.
 
 ## Pricing
 Use the [website cost calculator](https://americanwebsiteco.com/website-calculator) for an instant estimate. Custom projects are quoted after a free discovery call.
