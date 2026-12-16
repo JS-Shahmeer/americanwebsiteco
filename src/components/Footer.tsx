@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { nav, services, site } from "@/content/site";
+import { site } from "@/content/site";
+import { serviceMenu } from "@/content/services";
 import { Logo } from "./Logo";
 
-const industries = nav.find((n) => n.label === "Industries")?.children ?? [];
+const [cmsMenu, ...otherMenus] = serviceMenu;
 
 export function Footer() {
   return (
@@ -24,26 +25,26 @@ export function Footer() {
           </address>
         </div>
 
-        <FooterCol title="Services">
-          {services.map((s) => (
-            <FooterLink key={s.slug} href={`/services/${s.slug}`}>{s.title}</FooterLink>
+        <FooterCol title={cmsMenu.title}>
+          {cmsMenu.items.map((i) => (
+            <FooterLink key={i.href} href={i.href}>{i.label}</FooterLink>
+          ))}
+        </FooterCol>
+
+        <FooterCol title="Custom & Marketing">
+          {otherMenus.flatMap((g) => g.items).map((i) => (
+            <FooterLink key={i.href} href={i.href}>{i.label}</FooterLink>
           ))}
           <FooterLink href="/website-calculator">Website Calculator</FooterLink>
         </FooterCol>
 
         <FooterCol title="Company">
           <FooterLink href="/about">About Us</FooterLink>
+          <FooterLink href="/services">All Services</FooterLink>
           <FooterLink href="/case-studies">Case Studies</FooterLink>
           <FooterLink href="/blog">Blogs</FooterLink>
           <FooterLink href="/reviews">Reviews</FooterLink>
           <FooterLink href="/contact">Contact Us</FooterLink>
-          <FooterLink href="/industries">Industries We Serve</FooterLink>
-        </FooterCol>
-
-        <FooterCol title="Top Industries">
-          {industries.map((i) => (
-            <FooterLink key={i.href} href={i.href}>{i.label}</FooterLink>
-          ))}
         </FooterCol>
       </div>
 

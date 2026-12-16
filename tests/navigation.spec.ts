@@ -24,14 +24,14 @@ test("services dropdown closes after choosing a page", async ({ page }) => {
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Main" });
   await nav.getByRole("link", { name: "Services", exact: true }).hover();
-  const item = nav.getByRole("link", { name: "Web Development" });
+  const item = nav.getByRole("link", { name: "WordPress", exact: true });
   await expect(item).toBeVisible();
   await item.click();
-  await page.waitForURL("**/services/web-development");
-  await expect(nav.getByRole("link", { name: "Website Design" })).toBeHidden();
+  await page.waitForURL("**/services/wordpress-development");
+  await expect(nav.getByRole("link", { name: "Shopify", exact: true })).toBeHidden();
 
   // It opens again once the pointer leaves and comes back.
   await page.mouse.move(700, 600);
   await nav.getByRole("link", { name: "Services", exact: true }).hover();
-  await expect(nav.getByRole("link", { name: "Website Design" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Shopify", exact: true })).toBeVisible();
 });

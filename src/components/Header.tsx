@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { nav, site } from "@/content/site";
+import { nav, site, type MenuGroup } from "@/content/site";
 import { openProposal } from "@/lib/proposal";
 import { Logo } from "./Logo";
 
-export function Header() {
+/** `menu` holds the Services mega menu columns (built on the server from the service pages). */
+export function Header({ menu }: { menu: MenuGroup[] }) {
   const [open, setOpen] = useState(false);
   // Dropdown that was just used to navigate: kept closed until the pointer leaves it,
   // so it doesn't stay open (hover/focus) on top of the new page.
@@ -21,7 +22,7 @@ export function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 rounded-2xl border border-hairline bg-ink/75 px-4 backdrop-blur-xl sm:px-5">
+      <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 rounded-2xl border border-hairline bg-ink/75 px-4 backdrop-blur-xl sm:px-5">
         <Logo />
 
         <nav aria-label="Main" className="hidden xl:block">
@@ -31,19 +32,71 @@ export function Header() {
                 key={item.href}
                 data-closed={closed === item.href ? "" : undefined}
                 onMouseLeave={() => closed === item.href && setClosed(null)}
-                className="group relative"
+                className={`group ${item.mega ? "" : "relative"}`}
               >
                 <Link
                   href={item.href}
                   className="flex items-center gap-1 rounded-full px-2.5 py-2 text-sm font-medium whitespace-nowrap text-paper/80 transition hover:text-paper"
                 >
                   {item.label}
-                  {item.children && (
+                  {(item.children || item.mega) && (
                     <svg viewBox="0 0 20 20" className="size-3.5 opacity-60" aria-hidden="true">
                       <path d="m5 7 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" />
                     </svg>
                   )}
                 </Link>
+                {item.mega && (
+                  <div className="invisible absolute inset-x-0 top-full translate-y-1 pt-3 opacity-0 transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-data-closed:invisible! group-data-closed:opacity-0!">
+                    <div className="rounded-3xl border border-hairline bg-card p-6 shadow-2xl shadow-black/60">
+                      <div className="grid grid-cols-4 gap-6">
+                        {menu.map((g) => (
+                          <div key={g.title}>
+                            <Link
+                              href={g.href}
+                              onClick={(e) => {
+                                setClosed(item.href);
+                                e.currentTarget.blur();
+                              }}
+                              className="block border-b border-hairline pb-3 font-display text-sm font-bold tracking-wide text-paper uppercase transition hover:text-brand"
+                            >
+                              {g.title}
+                            </Link>
+                            <ul className={`mt-3 grid gap-x-4 ${g.items.length > 5 ? "grid-cols-2" : ""}`}>
+                              {g.items.map((c) => (
+                                <li key={c.href}>
+                                  <Link
+                                    href={c.href}
+                                    onClick={(e) => {
+                                      setClosed(item.href);
+                                      e.currentTarget.blur();
+                                    }}
+                                    className="block rounded-lg py-1.5 text-sm text-paper/75 transition hover:text-brand"
+                                  >
+                                    {c.label}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                            {g.items.length === 1 && g.blurb && <p className="mt-2 text-sm leading-relaxed text-dim">{g.blurb}</p>}
+                          </div>
+                        ))}
+                      </div>
+                      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-white/[0.04] px-5 py-4 text-sm">
+                        <p className="text-dim">
+                          <span className="font-semibold text-paper">Website + SEO + Social Media</span> in one plan, from one team.
+                        </p>
+                        <div className="flex gap-5 font-semibold">
+                          <Link href="/services#bundle" onClick={(e) => { setClosed(item.href); e.currentTarget.blur(); }} className="text-brand hover:underline">
+                            See the bundle
+                          </Link>
+                          <Link href="/website-calculator" onClick={(e) => { setClosed(item.href); e.currentTarget.blur(); }} className="hover:text-brand">
+                            Website Calculator
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
                 {item.children && (
                   <div className="invisible absolute top-full left-0 translate-y-1 pt-3 opacity-0 transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-data-closed:invisible! group-data-closed:opacity-0!">
                     <ul className="w-64 rounded-2xl border border-hairline bg-card p-2 shadow-2xl shadow-black/60">
@@ -103,7 +156,37 @@ export function Header() {
           <ul className="space-y-1">
             {nav.map((item) => (
               <li key={item.href}>
-                {item.children ? (
+                {item.mega ? (
+                  <details className="group">
+                    <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl px-3 py-3 text-lg font-medium">
+                      {item.label}
+                      <svg viewBox="0 0 20 20" className="size-5 transition group-open:rotate-180" aria-hidden="true">
+                        <path d="m5 7 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" />
+                      </svg>
+                    </summary>
+                    <div className="mb-2 ml-3 space-y-4 border-l border-hairline pl-3">
+                      {menu.map((g) => (
+                        <div key={g.title}>
+                          <Link href={g.href} onClick={() => setOpen(false)} className="block py-1 text-xs font-bold tracking-wider text-dim uppercase">
+                            {g.title}
+                          </Link>
+                          <ul className="grid grid-cols-2 gap-x-3">
+                            {g.items.map((c) => (
+                              <li key={c.href}>
+                                <Link href={c.href} onClick={() => setOpen(false)} className="block py-1.5 text-paper/75 hover:text-brand">
+                                  {c.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                      <Link href="/services" onClick={() => setOpen(false)} className="block py-1 font-semibold text-brand">
+                        All services
+                      </Link>
+                    </div>
+                  </details>
+                ) : item.children ? (
                   <details className="group">
                     <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl px-3 py-3 text-lg font-medium">
                       {item.label}
