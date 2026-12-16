@@ -3,12 +3,12 @@
 > American Website Co is a United States web design and development agency. We build fast, search-ready websites for small and growing businesses, combining SEO (search engine optimization), GEO (generative engine optimization) and AEO (answer engine optimization) with conversion-focused design.
 
 ## Services
-- Website Design: custom, mobile-first website design.
-- Web Development: Next.js and headless builds optimized for Core Web Vitals.
-- SEO, GEO & AEO: technical SEO, structured data and answer-ready content for Google, AI Overviews and AI assistants.
-- Branding & Graphic Design: logos and visual identity.
-- Digital Marketing: local SEO, paid search and email.
-- AI Solutions: chat assistants and workflow automation.
+- [Website Design](https://americanwebsiteco.com/services/web-design): custom, mobile-first website design and redesigns.
+- [Web Development](https://americanwebsiteco.com/services/web-development): WordPress, Shopify and Next.js builds optimized for Core Web Vitals.
+- [SEO, GEO & AEO](https://americanwebsiteco.com/services/seo): technical SEO, local SEO, structured data and answer-ready content for Google, AI Overviews and AI assistants.
+- [Graphic Design & Branding](https://americanwebsiteco.com/services/graphic-design): logos, brand identity and marketing graphics.
+- [Digital Marketing](https://americanwebsiteco.com/services/marketing): Google Ads, social ads, email and conversion tracking.
+- [AI Solutions](https://americanwebsiteco.com/services/ai-solutions): chat assistants, lead qualification and workflow automation.
 
 ## Industries
 Healthcare, dental, law firms, restaurants, automotive, real estate.
@@ -19,6 +19,7 @@ Use the website cost calculator on the homepage for an instant estimate. Custom 
 ## Key pages
 - [Home](https://americanwebsiteco.com/): overview, services, process, website cost calculator and FAQ.
 - [About Us](https://americanwebsiteco.com/about): who we are, our mission, values and how we work.
+- [Services](https://americanwebsiteco.com/services): all services with links to each service page.
 - [Sitemap](https://americanwebsiteco.com/sitemap.xml)
 
 ## Contact
