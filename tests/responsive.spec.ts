@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const slugs = [
   "wix-website-design", "squarespace-website-design", "shopify-development", "wordpress-development",
@@ -9,11 +9,17 @@ const slugs = [
 ];
 const pages = ["/", "/about", "/services", "/website-calculator", ...slugs.map((s) => `/services/${s}`)];
 
+/** The mobile project is 412px wide; also check a small 360px phone. */
+async function phoneWidth(page: Page) {
+  if (page.viewportSize()!.width < 768) await page.setViewportSize({ width: 360, height: 800 });
+}
+
 // body uses overflow-x: clip, so scrollWidth can't catch content that is cut off.
 // Instead look for in-flow elements that stick out of the screen (decorations, marquees
 // and horizontal scrollers are allowed to).
 for (const path of pages) {
   test(`nothing is cut off at the screen edge: ${path}`, async ({ page }) => {
+    await phoneWidth(page);
     await page.goto(path);
     const offenders = await page.evaluate(() => {
       const w = window.innerWidth;
@@ -35,6 +41,33 @@ for (const path of pages) {
       return out.slice(0, 5);
     });
     expect(offenders).toEqual([]);
+  });
+}
+
+// A heading word that doesn't fit gets split across two lines ("WooCommerc / e"). Catch it.
+for (const path of pages) {
+  test(`no heading word is split across lines: ${path}`, async ({ page }) => {
+    await phoneWidth(page);
+    await page.goto(path);
+    const split = await page.evaluate(() => {
+      const out: string[] = [];
+      for (const h of document.querySelectorAll("h1, h2, h3")) {
+        if (!(h as HTMLElement).offsetParent) continue;
+        const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+          const text = n.textContent ?? "";
+          for (const m of text.matchAll(/[^\s-]+/g)) {
+            const r = document.createRange();
+            r.setStart(n, m.index!);
+            r.setEnd(n, m.index! + m[0].length);
+            const tops = new Set([...r.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top)));
+            if (tops.size > 1) out.push(m[0]);
+          }
+        }
+      }
+      return out;
+    });
+    expect(split).toEqual([]);
   });
 }
 

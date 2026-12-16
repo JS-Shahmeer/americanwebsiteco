@@ -25,7 +25,13 @@ export function TemplateB({ svc }: { svc: ServiceB }) {
         <div className="container-x grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
           <div>
             <Breadcrumbs items={[{ name: "Services", href: "/services" }, { name: svc.name, href: `/services/${svc.slug}` }]} />
-            <h1 id="svc-title" className="mt-8 font-display text-[clamp(2.5rem,13vw,3.75rem)] leading-[0.95] font-bold tracking-tight sm:text-7xl lg:text-8xl">
+            <h1
+              id="svc-title"
+              className={`mt-8 font-display text-[clamp(2.25rem,11vw,3.75rem)] leading-[0.95] font-bold tracking-tight sm:text-7xl ${
+                // Long platform names (WooCommerce, BigCommerce) don't fit the half-width column at 8xl.
+                svc.h1.before.length >= 11 ? "lg:text-7xl" : "lg:text-8xl"
+              }`}
+            >
               {svc.h1.before}
               <br />
               <span className="text-brand">{svc.h1.accent}</span>
