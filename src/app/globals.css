@@ -248,3 +248,16 @@ html[data-palette="red"] {
   background-image: linear-gradient(to right, var(--color-hairline) 1px, transparent 1px);
   background-size: 25% 100%;
 }
+
+/* Proposal popup entrance */
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

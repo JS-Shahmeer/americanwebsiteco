@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/content/site";
-import { toContact } from "@/lib/contact";
+import { openProposal } from "@/lib/proposal";
 import { Logo } from "./Logo";
 
 export function Header() {
@@ -72,9 +72,9 @@ export function Header() {
           <a href={site.phoneHref} className="hidden items-center gap-2 rounded-full border border-hairline bg-white/[0.03] px-4 py-2 text-xs whitespace-nowrap text-paper/70 lg:flex xl:hidden 2xl:flex">
             <PhoneIcon /> Call Us Now: <span className="font-semibold text-paper">{site.phone}</span>
           </a>
-          <Link href="/#contact" onClick={toContact} className="btn-primary hidden px-5! py-2.5! sm:inline-flex">
+          <button type="button" onClick={openProposal} aria-haspopup="dialog" className="btn-primary hidden px-5! py-2.5! sm:inline-flex">
             Request Proposal
-          </Link>
+          </button>
           <button
             type="button"
             className="grid size-11 place-items-center rounded-full border border-hairline text-paper xl:hidden"
@@ -130,14 +130,17 @@ export function Header() {
             ))}
           </ul>
           <div className="mt-6 grid gap-3">
-            <Link
-              href="/#contact"
-              onClick={(e) => {
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => {
                 setOpen(false);
-                toContact(e);
+                openProposal();
               }}
               className="btn-primary"
-            >Request Proposal</Link>
+            >
+              Request Proposal
+            </button>
             <a href={site.phoneHref} className="btn-ghost">Call {site.phone}</a>
           </div>
         </nav>

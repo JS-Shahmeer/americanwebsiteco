@@ -8,7 +8,8 @@ import { site } from "@/content/site";
  * email client with the details filled in. The Contact module will replace
  * this with a server action + email/CRM delivery.
  */
-export function ContactForm() {
+/** `bare` drops the card styling and title, for use inside the proposal popup. */
+export function ContactForm({ bare = false, service = "Website Design" }: { bare?: boolean; service?: string }) {
   const [sent, setSent] = useState(false);
   const message = useRef<HTMLTextAreaElement>(null);
 
@@ -37,9 +38,14 @@ export function ContactForm() {
     "w-full rounded-xl border border-hairline bg-white/[0.04] px-4 py-3 text-paper placeholder:text-paper/35 focus:border-brand focus:outline-none";
 
   return (
-    <form onSubmit={onSubmit} noValidate aria-label="Project enquiry" className="rounded-[1.75rem] bg-ink p-6 text-paper shadow-2xl shadow-black/40 sm:p-8">
-      <p className="font-display text-2xl font-bold">Request a free proposal</p>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      aria-label="Project enquiry"
+      className={bare ? "text-paper" : "rounded-[1.75rem] bg-ink p-6 text-paper shadow-2xl shadow-black/40 sm:p-8"}
+    >
+      {!bare && <p className="font-display text-2xl font-bold">Request a free proposal</p>}
+      <div className={`grid gap-4 sm:grid-cols-2 ${bare ? "" : "mt-6"}`}>
         <label className="grid gap-1.5 text-sm text-dim">
           Full name
           <input name="name" required autoComplete="name" className={input} placeholder="Jane Smith" />
@@ -54,7 +60,7 @@ export function ContactForm() {
         </label>
         <label className="grid gap-1.5 text-sm text-dim">
           Service
-          <select name="service" className={input} defaultValue="Website Design">
+          <select name="service" className={input} defaultValue={service}>
             {["Website Design", "Web Development", "SEO, GEO & AEO", "Branding", "Digital Marketing", "AI Solutions", "Other"].map((s) => (
               <option key={s} className="bg-ink">{s}</option>
             ))}
