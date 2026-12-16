@@ -39,6 +39,7 @@ test("capture hero and work scroll frames", async ({ page }, info) => {
 const innerPages = [
   ["about", "/about"],
   ["services", "/services"],
+  ["website-calculator", "/website-calculator"],
   ["svc-graphic-design", "/services/graphic-design"],
   ["svc-ai-solutions", "/services/ai-solutions"],
   ["svc-web-design", "/services/web-design"],

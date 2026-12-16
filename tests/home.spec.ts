@@ -5,7 +5,7 @@ test.describe("Home page", () => {
     await page.goto("/");
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("We build websites");
-    for (const id of ["services-title", "why-title", "process-title", "work-title", "calculator-title", "values-title", "faq-title", "contact-title"]) {
+    for (const id of ["services-title", "why-title", "process-title", "work-title", "values-title", "faq-title", "contact-title"]) {
       await expect(page.locator(`#${id}`)).toBeVisible();
     }
   });
@@ -141,27 +141,9 @@ test("hero fits in one screen", async ({ page }) => {
   expect(badges!.y + badges!.height).toBeLessThanOrEqual(vh);
 });
 
-test("website calculator updates the estimate", async ({ page }) => {
+test("home page no longer includes the calculator", async ({ page }) => {
   await page.goto("/");
-  const calc = page.locator("#calculator");
-  const hours = calc.getByText(/^\d+ Hours$/);
-  const before = Number((await hours.textContent())!.split(" ")[0]);
-  await calc.getByRole("switch", { name: "E-commerce" }).check({ force: true });
-  await expect(calc.getByText("E-commerce", { exact: true }).last()).toBeVisible();
-  const after = Number((await hours.textContent())!.split(" ")[0]);
-  expect(after).toBeGreaterThan(before);
-  await calc.getByRole("radio", { name: /Standard Website/ }).check({ force: true });
-  expect(Number((await hours.textContent())!.split(" ")[0])).toBeLessThan(after);
-  await calc.getByLabel("Currency").selectOption("EUR");
-  await expect(calc.getByText(/€/).first()).toBeVisible();
-});
-
-test("calculator fits one screen on desktop", async ({ page, isMobile }) => {
-  const vp = page.viewportSize()!;
-  test.skip(isMobile || vp.width < 1024, "desktop only");
-  await page.goto("/");
-  const box = await page.locator("#calculator").boundingBox();
-  expect(box!.height).toBeLessThanOrEqual(vp.height + 1);
+  await expect(page.locator("#calculator")).toHaveCount(0);
 });
 
 test("services marquee has working navigation dots", async ({ page }) => {

@@ -77,7 +77,7 @@ export const nav: NavItem[] = [
       { label: "Graphic Design & Branding", href: "/services/graphic-design" },
       { label: "Digital Marketing", href: "/services/marketing" },
       { label: "AI Solutions", href: "/services/ai-solutions" },
-      { label: "Website Calculator", href: "/#calculator" },
+      { label: "Website Calculator", href: "/website-calculator" },
     ],
   },
   {
@@ -92,7 +92,7 @@ export const nav: NavItem[] = [
       { label: "Real Estate", href: "/industries/real-estate" },
     ],
   },
-  { label: "Calculator", href: "/#calculator" },
+  { label: "Calculator", href: "/website-calculator" },
   { label: "Blogs", href: "/blog" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "Contact Us", href: "/contact" },
@@ -292,8 +292,8 @@ export const faqs = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* Website cost calculator (homepage). Every figure below is a         */
-/* PLACEHOLDER: set your real hourly rate, hours and offer before      */
+/* Website cost calculator (/website-calculator). Every figure below  */
+/* is a PLACEHOLDER: set your real hourly rate, hours and offer before */
 /* launch. Results are shown as estimates, never as a binding quote.   */
 /* ------------------------------------------------------------------ */
 export type CalcTypeId = "custom" | "standard";

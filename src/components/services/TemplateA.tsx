@@ -28,7 +28,7 @@ export function TemplateA({ svc }: { svc: ServiceA }) {
               <Link href="/#contact" className="btn-primary">
                 Get a free quote <ArrowUpRight className="size-4" />
               </Link>
-              <Link href="/#calculator" className="btn-ghost">Estimate my cost</Link>
+              <Link href="/website-calculator" className="btn-ghost">Estimate my cost</Link>
             </div>
           </div>
         </div>

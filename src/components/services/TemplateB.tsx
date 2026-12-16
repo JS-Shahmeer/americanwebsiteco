@@ -33,7 +33,7 @@ export function TemplateB({ svc }: { svc: ServiceB }) {
               <a href="#portfolio" className="btn-primary">
                 View portfolio <ArrowUpRight className="size-4" />
               </a>
-              <Link href="/#calculator" className="font-semibold underline decoration-brand decoration-2 underline-offset-8 transition hover:text-brand">
+              <Link href="/website-calculator" className="font-semibold underline decoration-brand decoration-2 underline-offset-8 transition hover:text-brand">
                 Estimate my cost
               </Link>
             </div>
