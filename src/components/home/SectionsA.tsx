@@ -28,7 +28,7 @@ export function Intro() {
   return (
     <section aria-labelledby="intro-title" className="section relative overflow-hidden">
       <div className="container-x">
-        <div className="relative overflow-hidden rounded-[2rem] border border-brand/20 bg-gradient-to-br from-[#1c2206] via-[#101203] to-black p-8 sm:p-14 lg:p-20">
+        <div className="relative overflow-hidden rounded-[2rem] border border-brand/20 bg-gradient-to-br from-[var(--brand-tint)] via-[#0a0a0a] to-black p-8 sm:p-14 lg:p-20">
           <div aria-hidden="true" className="absolute -top-16 -right-16 size-36 rotate-12 sm:-top-10 sm:-right-10 rounded-[2rem] bg-gradient-to-br from-brand-2 to-brand-3 opacity-80 sm:size-64" />
           <div aria-hidden="true" className="absolute -bottom-16 left-1/3 hidden size-40 sm:block -rotate-12 rounded-[2rem] bg-gradient-to-br from-brand-2 to-brand-3 opacity-50" />
           <div className="relative max-w-2xl">
@@ -236,7 +236,7 @@ export function Strategies() {
           <div className="absolute -right-2 -bottom-8 w-52 rounded-2xl border border-hairline bg-card p-4 shadow-2xl sm:-right-8">
             <p className="text-xs text-dim">Organic sessions</p>
             <svg viewBox="0 0 120 40" className="mt-2 h-10 w-full" aria-hidden="true">
-              <path d="M0 36 L20 30 L40 32 L60 20 L80 22 L100 10 L120 4" fill="none" stroke="#c9f31d" strokeWidth="3" strokeLinecap="round" />
+              <path d="M0 36 L20 30 L40 32 L60 20 L80 22 L100 10 L120 4" fill="none" stroke="var(--color-brand)" strokeWidth="3" strokeLinecap="round" />
             </svg>
             <p className="mt-1 font-display text-lg font-bold">Trending up</p>
           </div>

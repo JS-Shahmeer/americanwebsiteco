@@ -19,7 +19,7 @@ export function Hero() {
       </div>
       <div aria-hidden="true" className="absolute top-[38%] left-1/2 -z-10 aspect-square w-[90vw] -translate-x-1/2 rounded-full border border-white/[0.06] sm:w-[46vw]" />
       <Rings className="animate-spin-slow pointer-events-none absolute -top-40 -right-56 -z-10 size-[56rem] opacity-30 sm:-right-40" />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-[radial-gradient(60%_60%_at_50%_100%,rgb(201_243_29/0.16),transparent_70%)]" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-[radial-gradient(60%_60%_at_50%_100%,rgb(var(--brand-rgb)/0.16),transparent_70%)]" />
 
       <div className="container-x flex flex-1 flex-col">
         <div className="grid flex-1 content-center items-end gap-6 [@media(max-height:700px)]:gap-4 sm:gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-12">

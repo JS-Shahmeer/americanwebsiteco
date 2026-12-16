@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { toContact } from "@/lib/contact";
 
 /** Floating "Request Proposal" pill. Hides while the hero, the calculator, the contact section or the footer is on screen. */
 export function StickyCta() {
@@ -29,7 +30,8 @@ export function StickyCta() {
       }`}
     >
       <Link
-        href="#contact"
+        href="/#contact"
+        onClick={toContact}
         tabIndex={hidden ? -1 : 0}
         aria-hidden={hidden}
         className={`btn-primary px-7! text-xs! tracking-[0.15em] uppercase ${hidden ? "" : "pointer-events-auto"}`}

@@ -26,6 +26,13 @@ export function HeroCanvas({ className = "" }: { className?: string }) {
     let t = 0;
     let mx = 0.5;
     let tmx = 0.5;
+    // Dot colour follows the active accent palette (--brand-rgb).
+    let brand = [201, 243, 29];
+    const readBrand = () => {
+      const v = getComputedStyle(document.documentElement).getPropertyValue("--brand-rgb").trim().split(/\s+/).map(Number);
+      if (v.length === 3 && v.every((n) => !Number.isNaN(n))) brand = v;
+    };
+    readBrand();
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -68,7 +75,8 @@ export function HeroCanvas({ className = "" }: { className?: string }) {
           const center = Math.max(0, 1 - Math.abs(px - w / 2) / (w * 0.62));
           const alpha = Math.min(1, (0.12 + near * 0.9) * (0.25 + crest * 0.75) * (0.4 + center * 0.7));
           const r = Math.min(2.2, Math.max(0.55, (2.6 / zz) * (mobile ? 1.1 : 1.3)));
-          ctx.fillStyle = `rgba(${Math.round(170 + crest * 70)}, ${Math.round(220 + crest * 35)}, ${Math.round(29 + crest * 80)}, ${alpha})`;
+          const [br, bg, bb] = brand.map((c) => Math.round(c * 0.85 + crest * (255 - c * 0.85) * 0.4));
+          ctx.fillStyle = `rgba(${br}, ${bg}, ${bb}, ${alpha})`;
           if (r < 1.1) {
             ctx.fillRect(px - r, py - r, r * 2, r * 2);
           } else {
@@ -97,7 +105,9 @@ export function HeroCanvas({ className = "" }: { className?: string }) {
       draw();
     });
     ro.observe(canvas);
-    const io = new IntersectionObserver(([e]) => {
+    const io = new IntersectionObserver((entries) => {
+      // Several entries can arrive in one batch (e.g. after a fast scroll); the last one is current.
+      const e = entries[entries.length - 1];
       visible = e.isIntersecting;
       start();
     });
@@ -108,6 +118,11 @@ export function HeroCanvas({ className = "" }: { className?: string }) {
       tmx = e.clientX / window.innerWidth;
     };
     window.addEventListener("pointermove", onMove, { passive: true });
+    const onPalette = () => {
+      readBrand();
+      if (reduce) draw();
+    };
+    window.addEventListener("awc:palette", onPalette);
 
     resize();
     start();
@@ -117,6 +132,7 @@ export function HeroCanvas({ className = "" }: { className?: string }) {
       io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("awc:palette", onPalette);
     };
   }, []);
 
