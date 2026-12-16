@@ -57,7 +57,7 @@ export function TemplateC({ svc }: { svc: ServiceC }) {
             ))}
           </dl>
           <div className="relative min-h-80 overflow-hidden rounded-3xl">
-            <Photo id={svc.intro.photo} alt={`${svc.name} reporting dashboard`} sizes="(min-width: 1024px) 45vw, 100vw" />
+            <Photo id={svc.intro.photo} alt={`${svc.name} overview`} sizes="(min-width: 1024px) 45vw, 100vw" />
           </div>
         </div>
       </section>

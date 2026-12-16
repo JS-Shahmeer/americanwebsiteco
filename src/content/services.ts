@@ -1,12 +1,14 @@
 import { photos, work, type MenuGroup } from "./site";
 import { cmsPages } from "./services-cms";
 import { customPages } from "./services-custom";
+import { aiPages } from "./services-ai";
 
 /* ------------------------------------------------------------------ */
 /* Service pages. The site sells Website + SEO + SMM bundles.           */
 /*   Template 1 (a) -> Custom websites (services-custom.ts)              */
 /*   Template 2 (b) -> CMS websites (services-cms.ts)                    */
-/*   Template 3 (c) -> SEO, GEO & AEO and Social Media Marketing         */
+/*   Template 3 (c) -> SEO, GEO & AEO, Social Media Marketing and        */
+/*                     AI Solutions (services-ai.ts)                     */
 /* Numbers on these pages describe deliverables, not client results.   */
 /* ------------------------------------------------------------------ */
 
@@ -202,12 +204,13 @@ export const socialMedia: ServiceC = {
   cta: { before: "Ready to grow on", accent: "social media?" },
 };
 
-export const servicePages: ServicePage[] = [...cmsPages, ...customPages, seo, socialMedia];
+export const servicePages: ServicePage[] = [...cmsPages, ...customPages, ...aiPages, seo, socialMedia];
 
 /** Services menu, footer and overview are built from these groups. */
 export const serviceGroups = [
   { id: "cms", title: "CMS Websites", form: "CMS website", blurb: "Easy-to-manage websites and online stores on the platform that suits your business.", pages: cmsPages },
   { id: "custom", title: "Custom Websites", form: "Custom website", blurb: "Fast, fully custom websites and web apps built with modern frameworks.", pages: customPages },
+  { id: "ai", title: "AI Solutions", form: "AI solutions", blurb: "Chatbots, voice assistants, automation and AI agents that save time and win customers.", pages: aiPages },
   { id: "seo", title: "SEO", form: "SEO, GEO & AEO", blurb: "Rank on Google, Google Maps and AI assistants like ChatGPT.", pages: [seo] },
   { id: "smm", title: "Social Media Marketing", form: "Social media marketing", blurb: "Content, community and paid social that sends buyers to your website.", pages: [socialMedia] },
 ] as const;

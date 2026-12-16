@@ -3,12 +3,15 @@ import { site } from "@/content/site";
 import { serviceMenu } from "@/content/services";
 import { Logo } from "./Logo";
 
-const [cmsMenu, ...otherMenus] = serviceMenu;
+const group = (title: string) => serviceMenu.find((g) => g.title === title);
+const cmsMenu = group("CMS Websites")!;
+const aiMenu = group("AI Solutions")!;
+const otherMenus = serviceMenu.filter((g) => g !== cmsMenu && g !== aiMenu);
 
 export function Footer() {
   return (
     <footer className="border-t border-hairline bg-band pb-24 text-paper">
-      <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+      <div className="container-x grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
         <div className="space-y-5">
           <Logo />
           <p className="max-w-xs text-sm leading-relaxed text-dim">{site.tagline}</p>
@@ -36,6 +39,12 @@ export function Footer() {
             <FooterLink key={i.href} href={i.href}>{i.label}</FooterLink>
           ))}
           <FooterLink href="/website-calculator">Website Calculator</FooterLink>
+        </FooterCol>
+
+        <FooterCol title={aiMenu.title}>
+          {aiMenu.items.map((i) => (
+            <FooterLink key={i.href} href={i.href}>{i.label}</FooterLink>
+          ))}
         </FooterCol>
 
         <FooterCol title="Company">

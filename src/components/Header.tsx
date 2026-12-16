@@ -8,6 +8,9 @@ import { Logo } from "./Logo";
 
 /** `menu` holds the Services mega menu columns (built on the server from the service pages). */
 export function Header({ menu }: { menu: MenuGroup[] }) {
+  // Mega menu columns: one per group with several pages, single-page groups stacked in the last column.
+  const singles = menu.filter((g) => g.items.length === 1);
+  const columns = [...menu.filter((g) => g.items.length > 1).map((g) => [g]), ...(singles.length ? [singles] : [])];
   const [open, setOpen] = useState(false);
   // Desktop dropdown opened by hover. Closing waits a moment so the pointer can travel
   // from the nav item to the panel (even diagonally) without the panel disappearing.
@@ -69,30 +72,34 @@ export function Header({ menu }: { menu: MenuGroup[] }) {
                 {item.mega && (
                   <div className="invisible absolute inset-x-0 top-full translate-y-1 pt-3 opacity-0 transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-data-open:visible group-data-open:translate-y-0 group-data-open:opacity-100">
                     <div className="rounded-3xl border border-hairline bg-card p-6 shadow-2xl shadow-black/60">
-                      <div className="grid grid-cols-4 gap-6">
-                        {menu.map((g) => (
-                          <div key={g.title}>
-                            <Link
-                              href={g.href}
-                              onClick={choose}
-                              className="block border-b border-hairline pb-3 font-display text-sm font-bold tracking-wide text-paper uppercase transition hover:text-brand"
-                            >
-                              {g.title}
-                            </Link>
-                            <ul className={`mt-3 grid gap-x-4 ${g.items.length > 5 ? "grid-cols-2" : ""}`}>
-                              {g.items.map((c) => (
-                                <li key={c.href}>
-                                  <Link
-                                    href={c.href}
-                                    onClick={choose}
-                                    className="block rounded-lg py-1.5 text-sm text-paper/75 transition hover:text-brand"
-                                  >
-                                    {c.label}
-                                  </Link>
-                                </li>
-                              ))}
-                            </ul>
-                            {g.items.length === 1 && g.blurb && <p className="mt-2 text-sm leading-relaxed text-dim">{g.blurb}</p>}
+                      <div className="grid grid-cols-[1.45fr_1fr_1.1fr_1.1fr] gap-6">
+                        {columns.map((col) => (
+                          <div key={col[0].title} className="space-y-6">
+                            {col.map((g) => (
+                              <div key={g.title}>
+                                <Link
+                                  href={g.href}
+                                  onClick={choose}
+                                  className="block border-b border-hairline pb-3 font-display text-sm font-bold tracking-wide text-paper uppercase transition hover:text-brand"
+                                >
+                                  {g.title}
+                                </Link>
+                                <ul className={`mt-3 grid gap-x-4 ${g.items.length > 6 ? "grid-cols-2" : ""}`}>
+                                  {g.items.map((c) => (
+                                    <li key={c.href}>
+                                      <Link
+                                        href={c.href}
+                                        onClick={choose}
+                                        className="block rounded-lg py-1.5 text-sm text-paper/75 transition hover:text-brand"
+                                      >
+                                        {c.label}
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                                {g.items.length === 1 && g.blurb && <p className="mt-1 text-sm leading-relaxed text-dim">{g.blurb}</p>}
+                              </div>
+                            ))}
                           </div>
                         ))}
                       </div>

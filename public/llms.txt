@@ -22,6 +22,14 @@ We focus on Website + SEO + Social Media bundles: one plan and one team for your
 - [Node.js Development](https://americanwebsiteco.com/services/nodejs-development)
 - [Laravel Development](https://americanwebsiteco.com/services/laravel-development)
 
+### AI solutions
+- [AI Chatbots](https://americanwebsiteco.com/services/ai-chatbots): website and messaging chatbots trained on your business that answer questions, capture leads and book appointments.
+- [AI Voice Assistants](https://americanwebsiteco.com/services/ai-voice-assistants): AI receptionists that answer calls, book appointments and route callers.
+- [AI Automation](https://americanwebsiteco.com/services/ai-automation): email triage, document processing, data entry, content drafting and reporting handled by AI.
+- [AI Integrations](https://americanwebsiteco.com/services/ai-integrations): OpenAI, Claude and Gemini connected securely to websites, CRMs, help desks and stores.
+- [Business Automation](https://americanwebsiteco.com/services/business-automation): end-to-end workflow automation with Zapier, Make, n8n or custom code.
+- [AI Agents](https://americanwebsiteco.com/services/ai-agents): supervised AI agents that complete multi-step tasks across your tools.
+
 ### Marketing
 - [SEO, GEO & AEO](https://americanwebsiteco.com/services/seo): technical SEO, local SEO, structured data and answer-ready content for Google, AI Overviews and AI assistants.
 - [Social Media Marketing](https://americanwebsiteco.com/services/social-media-marketing): strategy, content, community management and paid social.
