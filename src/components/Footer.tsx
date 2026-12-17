@@ -6,13 +6,14 @@ import { Logo } from "./Logo";
 const group = (title: string) => serviceMenu.find((g) => g.title === title);
 const cmsMenu = group("CMS Websites")!;
 const aiMenu = group("AI Solutions")!;
-const otherMenus = serviceMenu.filter((g) => g !== cmsMenu && g !== aiMenu);
+const crmMenu = group("CRM & ERP Integrations")!;
+const otherMenus = serviceMenu.filter((g) => g !== cmsMenu && g !== aiMenu && g !== crmMenu);
 
 export function Footer() {
   return (
     <footer className="border-t border-hairline bg-band pb-24 text-paper">
-      <div className="container-x grid grid-cols-2 gap-x-6 gap-y-12 py-16 md:grid-cols-4 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
-        <div className="col-span-2 space-y-5 md:col-span-4 lg:col-span-1">
+      <div className="container-x grid grid-cols-2 gap-x-6 gap-y-12 py-16 md:grid-cols-5 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr_0.8fr]">
+        <div className="col-span-2 space-y-5 md:col-span-5 lg:col-span-1">
           <Logo />
           <p className="max-w-xs text-sm leading-relaxed text-dim">{site.tagline}</p>
           <address className="space-y-2 text-sm not-italic">
@@ -43,6 +44,12 @@ export function Footer() {
 
         <FooterCol title={aiMenu.title}>
           {aiMenu.items.map((i) => (
+            <FooterLink key={i.href} href={i.href}>{i.label}</FooterLink>
+          ))}
+        </FooterCol>
+
+        <FooterCol title="CRM & ERP">
+          {crmMenu.items.map((i) => (
             <FooterLink key={i.href} href={i.href}>{i.label}</FooterLink>
           ))}
         </FooterCol>

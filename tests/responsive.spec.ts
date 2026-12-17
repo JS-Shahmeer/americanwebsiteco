@@ -2,9 +2,10 @@ import { expect, test, type Page } from "@playwright/test";
 
 const slugs = [
   "wix-website-design", "squarespace-website-design", "shopify-development", "wordpress-development",
-  "woocommerce-development", "magento-development", "bigcommerce-development", "webflow-development",
+  "woocommerce-development", "magento-development", "bigcommerce-development", "webflow-development", "odoo-website-development",
   "react-development", "nextjs-development", "vuejs-development", "nodejs-development", "laravel-development",
-  "ai-chatbots", "ai-voice-assistants", "ai-automation", "ai-integrations", "business-automation", "ai-agents",
+  "ai-chatbots", "ai-voice-assistants", "whatsapp-ai-agents", "ai-automation", "ai-integrations", "business-automation", "ai-agents",
+  "odoo-erp-integration", "hubspot-integration", "zoho-crm-integration", "salesforce-integration",
   "seo", "social-media-marketing",
 ];
 const pages = [

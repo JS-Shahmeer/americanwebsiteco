@@ -9,7 +9,7 @@ import { site } from "@/content/site";
  * this with a server action + email/CRM delivery.
  */
 /** `bare` drops the card styling and title, for use inside the proposal popup. */
-export const serviceOptions = ["Website + SEO + Social bundle", "CMS website", "Custom website", "SEO, GEO & AEO", "Social media marketing", "AI solutions", "Other"];
+export const serviceOptions = ["Website + SEO + Social bundle", "CMS website", "Custom website", "SEO, GEO & AEO", "Social media marketing", "AI solutions", "CRM / ERP integration", "Other"];
 
 export function ContactForm({ bare = false, service = serviceOptions[0] }: { bare?: boolean; service?: string }) {
   const [sent, setSent] = useState(false);

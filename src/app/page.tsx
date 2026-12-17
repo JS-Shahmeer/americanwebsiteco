@@ -3,6 +3,7 @@ import { About, CoreValues, Intro, RollBand, Services, Strategies, WhyUs } from 
 import { CaseStudies, Contact, Counters, Faq, Process, Testimonials } from "@/components/home/SectionsB";
 import { Capabilities } from "@/components/home/Interactive";
 import { Work } from "@/components/home/WorkScroll";
+import { Partners } from "@/components/home/Partners";
 import { JsonLd } from "@/components/JsonLd";
 import { faqSchema } from "@/lib/schema";
 
@@ -12,6 +13,7 @@ export default function HomePage() {
       <Hero />
       <RollBand />
       <Intro />
+      <Partners />
       <About />
       <Services />
       <CoreValues />

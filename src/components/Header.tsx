@@ -72,7 +72,7 @@ export function Header({ menu }: { menu: MenuGroup[] }) {
                 {item.mega && (
                   <div className="invisible absolute inset-x-0 top-full translate-y-1 pt-3 opacity-0 transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-data-open:visible group-data-open:translate-y-0 group-data-open:opacity-100">
                     <div className="rounded-3xl border border-hairline bg-card p-6 shadow-2xl shadow-black/60">
-                      <div className="grid grid-cols-[1.45fr_1fr_1.1fr_1.1fr] gap-6">
+                      <div className="grid grid-cols-[1.5fr_1fr_1.1fr_1fr_1.1fr] gap-6">
                         {columns.map((col) => (
                           <div key={col[0].title} className="space-y-6">
                             {col.map((g) => (
@@ -84,7 +84,7 @@ export function Header({ menu }: { menu: MenuGroup[] }) {
                                 >
                                   {g.title}
                                 </Link>
-                                <ul className={`mt-3 grid gap-x-4 ${g.items.length > 6 ? "grid-cols-2" : ""}`}>
+                                <ul className={`mt-3 grid gap-x-4 ${g.items.length > 7 ? "grid-cols-2" : ""}`}>
                                   {g.items.map((c) => (
                                     <li key={c.href}>
                                       <Link

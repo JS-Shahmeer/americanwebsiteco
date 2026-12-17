@@ -10,6 +10,7 @@ import { TestimonialSlider } from "@/components/inner/TestimonialSlider";
 import { TextReveal } from "@/components/inner/TextReveal";
 import { CoreValues } from "@/components/home/SectionsA";
 import { Counters } from "@/components/home/SectionsB";
+import { Partners } from "@/components/home/Partners";
 
 export const metadata: Metadata = {
   title: about.metaTitle,
@@ -89,6 +90,7 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <Partners className="bg-band" />
       <CoreValues />
 
       {/* Tools */}
