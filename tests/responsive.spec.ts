@@ -7,7 +7,7 @@ const slugs = [
   "ai-chatbots", "ai-voice-assistants", "ai-automation", "ai-integrations", "business-automation", "ai-agents",
   "seo", "social-media-marketing",
 ];
-const pages = ["/", "/about", "/services", "/website-calculator", ...slugs.map((s) => `/services/${s}`)];
+const pages = ["/", "/about", "/services", "/website-calculator", "/privacy-policy", "/terms", "/refund-policy", ...slugs.map((s) => `/services/${s}`)];
 
 /** The mobile project is 412px wide; also check a small 360px phone. */
 async function phoneWidth(page: Page) {
