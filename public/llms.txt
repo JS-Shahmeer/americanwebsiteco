@@ -42,6 +42,7 @@ Use the [website cost calculator](https://americanwebsiteco.com/website-calculat
 - [About Us](https://americanwebsiteco.com/about): who we are, our mission, values and how we work.
 - [Services](https://americanwebsiteco.com/services): all services with links to each service page.
 - [Website Calculator](https://americanwebsiteco.com/website-calculator): instant website cost estimate by pages, features and currency.
+- [Blog](https://americanwebsiteco.com/blog): plain-English guides, including [What are SEO, GEO and AEO?](https://americanwebsiteco.com/blog/what-are-seo-geo-and-aeo) and [How much does a small business website cost?](https://americanwebsiteco.com/blog/how-much-does-a-small-business-website-cost)
 - [Sitemap](https://americanwebsiteco.com/sitemap.xml)
 
 ## Contact
