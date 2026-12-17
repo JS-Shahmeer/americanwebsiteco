@@ -74,7 +74,7 @@ export function Calculator() {
     <section
       id="calculator"
       aria-labelledby="calculator-title"
-      className="relative isolate flex flex-col overflow-hidden bg-black py-16 lg:py-20"
+      className="relative isolate flex flex-col overflow-hidden bg-black py-13 md:py-16"
     >
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(45%_45%_at_100%_100%,rgb(var(--brand-rgb)/0.10),transparent_70%)]" />
       <div className="container-x">

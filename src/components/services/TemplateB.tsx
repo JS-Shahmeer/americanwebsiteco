@@ -99,7 +99,7 @@ export function TemplateB({ svc }: { svc: ServiceB }) {
       </section>
 
       {/* Process strip over a photo */}
-      <section aria-labelledby="process-title" className="relative isolate overflow-hidden py-24 md:py-32">
+      <section aria-labelledby="process-title" className="relative isolate overflow-hidden py-13 md:py-16">
         <div className="absolute inset-0 -z-10">
           <Photo id={svc.processPhoto} alt="" sizes="100vw" />
           <div className="absolute inset-0 bg-black/55" />
@@ -195,7 +195,7 @@ export function TemplateB({ svc }: { svc: ServiceB }) {
       </section>
 
       {/* Platforms we build with */}
-      <section aria-labelledby="stack-title" className="bg-band py-20">
+      <section aria-labelledby="stack-title" className="bg-band py-13 md:py-16">
         <div className="container-x">
           <h2 id="stack-title" className="text-center font-display text-2xl font-bold sm:text-3xl">
             Platforms &amp; tools we <span className="accent">work with</span>

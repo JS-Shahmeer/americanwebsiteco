@@ -11,7 +11,7 @@ export function TestimonialSlider({ before = "Everyone who's hired us has a", ac
   const go = (d: number) => setI((v) => (v + d + n) % n);
 
   return (
-    <section aria-labelledby="testimonials-title" aria-roledescription="carousel" className="relative isolate overflow-hidden bg-black py-24 md:py-32">
+    <section aria-labelledby="testimonials-title" aria-roledescription="carousel" className="relative isolate overflow-hidden bg-black py-13 md:py-16">
       <div aria-hidden="true" className="absolute -right-40 -bottom-40 -z-10 size-[40rem] rounded-full bg-[radial-gradient(circle,rgb(var(--brand-rgb)/0.12),transparent_65%)]" />
       <div className="container-x">
         <h2 id="testimonials-title" className="max-w-2xl text-2xl font-bold text-paper/80 sm:text-3xl">

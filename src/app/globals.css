@@ -112,7 +112,7 @@ html[data-palette="red"] {
   @apply btn border border-white/15 bg-white/[0.03] text-paper hover:border-white/40;
 }
 @utility section {
-  @apply py-24 md:py-32;
+  @apply py-13 md:py-16;
 }
 @utility h2 {
   @apply text-[2.25rem] leading-[1.05] font-bold sm:text-5xl lg:text-[3.4rem];

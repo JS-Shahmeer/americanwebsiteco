@@ -3,7 +3,7 @@ import Link from "next/link";
 /** Closing call to action used on inner pages: big question with a giant "Let's talk" link. */
 export function CtaBand({ before, accent, link, href = "/contact" }: { before: string; accent: string; link: string; href?: string }) {
   return (
-    <section aria-labelledby="cta-title" className="theme-light relative overflow-hidden py-24 md:py-32">
+    <section aria-labelledby="cta-title" className="theme-light relative overflow-hidden py-13 md:py-16">
       <div className="container-x text-center">
         <h2 id="cta-title" className="mx-auto max-w-4xl text-4xl leading-tight font-bold sm:text-5xl lg:text-6xl">
           {before} <span className="accent">{accent}</span>
