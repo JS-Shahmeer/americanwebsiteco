@@ -101,7 +101,7 @@ export function TemplateA({ svc }: { svc: ServiceA }) {
       </section>
 
       {/* Facts in circles */}
-      <section aria-label={`${svc.name} at a glance`} className="theme-light py-20">
+      <section aria-label={`${svc.name} at a glance`} className="theme-light py-13 md:py-16">
         <dl className="container-x grid gap-6 sm:grid-cols-3">
           {svc.facts.map((f) => (
             <div key={f.label} className="relative mx-auto grid aspect-square w-full max-w-72 place-items-center rounded-full border border-hairline text-center">

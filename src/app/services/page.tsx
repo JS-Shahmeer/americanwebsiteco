@@ -69,7 +69,7 @@ export default function ServicesPage() {
       ))}
 
       {/* Calculator promo */}
-      <section aria-labelledby="calc-title" className="bg-black py-20">
+      <section aria-labelledby="calc-title" className="bg-black py-13 md:py-16">
         <div className="container-x flex flex-col items-start justify-between gap-8 rounded-[2rem] border border-hairline p-8 sm:p-12 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
             <h2 id="calc-title" className="font-display text-3xl font-bold sm:text-4xl">

@@ -55,7 +55,7 @@ export function Process() {
 /** Big outlined-circle counters (deswave). */
 export function Counters() {
   return (
-    <section aria-label="Results in numbers" className="theme-light py-20">
+    <section aria-label="Results in numbers" className="theme-light py-13 md:py-16">
       <dl className="container-x grid gap-6 sm:grid-cols-3">
         {counters.map((c) => (
           <div key={c.label} className="relative mx-auto grid aspect-square w-full max-w-72 place-items-center rounded-full border border-hairline text-center">

@@ -7,7 +7,7 @@ import { ArrowUpRight } from "./shared";
 /** Website + SEO + Social Media bundle pitch, shown on every service page and the Services overview. */
 export function BundleBand({ id = "bundle" }: { id?: string }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="relative isolate scroll-mt-24 overflow-hidden bg-brand py-20 text-on-brand md:py-24">
+    <section id={id} aria-labelledby={`${id}-title`} className="relative isolate scroll-mt-24 overflow-hidden bg-brand py-13 text-on-brand md:py-16">
       <svg viewBox="0 0 24 24" aria-hidden="true" className="animate-spin-slow absolute -top-24 -right-24 -z-10 size-[30rem] opacity-10">
         <path fill="currentColor" d="M10.5 0h3v8.4l6-6 2.1 2.1-6 6H24v3h-8.4l6 6-2.1 2.1-6-6V24h-3v-8.4l-6 6-2.1-2.1 6-6H0v-3h8.4l-6-6 2.1-2.1 6 6z" />
       </svg>

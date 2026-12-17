@@ -95,7 +95,7 @@ export default async function ArticlePage({ params }: Props) {
           </div>
         </div>
 
-        <div className="container-x grid gap-12 py-16 md:py-20 lg:grid-cols-[16rem_1fr] lg:gap-20">
+        <div className="container-x grid gap-12 py-13 md:py-16 lg:grid-cols-[16rem_1fr] lg:gap-20">
           <aside className="lg:sticky lg:top-28 lg:self-start">
             <nav aria-label="In this article">
               <p className="text-sm font-bold tracking-wide uppercase">In this article</p>
