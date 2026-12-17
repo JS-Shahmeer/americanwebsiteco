@@ -28,7 +28,9 @@ export function siteSchema() {
           "Search engine optimization",
           "Generative engine optimization",
           "Answer engine optimization",
-          "Branding",
+          "Social media marketing",
+          "AI chatbots",
+          "Business automation",
           "Digital marketing",
         ],
         hasOfferCatalog: {

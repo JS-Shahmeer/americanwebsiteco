@@ -1,6 +1,6 @@
 # American Website Co
 
-> American Website Co is a United States web design and development agency. We build fast, search-ready websites for small and growing businesses, combining SEO (search engine optimization), GEO (generative engine optimization) and AEO (answer engine optimization) with conversion-focused design.
+> American Website Co is a United States agency that bundles website design and development, SEO (search engine optimization, including GEO for AI assistants and AEO for answer engines) and social media marketing in one plan for small and growing businesses. We also build AI chatbots, AI voice assistants, automations and AI agents.
 
 ## Services
 We focus on Website + SEO + Social Media bundles: one plan and one team for your website, search rankings and social channels.
@@ -44,6 +44,8 @@ Use the [website cost calculator](https://americanwebsiteco.com/website-calculat
 - [Website Calculator](https://americanwebsiteco.com/website-calculator): instant website cost estimate by pages, features and currency.
 - [Privacy Policy](https://americanwebsiteco.com/privacy-policy), [Terms & Conditions](https://americanwebsiteco.com/terms) and [Refund Policy](https://americanwebsiteco.com/refund-policy)
 - [Case Studies](https://americanwebsiteco.com/case-studies): examples of website, SEO, social media and AI projects.
+- [Blog](https://americanwebsiteco.com/blog): plain-English guides, including [What are SEO, GEO and AEO?](https://americanwebsiteco.com/blog/what-are-seo-geo-and-aeo) and [How much does a small business website cost?](https://americanwebsiteco.com/blog/how-much-does-a-small-business-website-cost)
+- [Reviews](https://americanwebsiteco.com/reviews): client feedback and review platform profiles.
 - [Sitemap](https://americanwebsiteco.com/sitemap.xml)
 
 ## Contact

@@ -17,6 +17,10 @@ const pages = [
   "/terms",
   "/refund-policy",
   "/case-studies",
+  "/blog",
+  "/blog/what-are-seo-geo-and-aeo",
+  "/blog/how-much-does-a-small-business-website-cost",
+  "/reviews",
   ...slugs.map((s) => `/services/${s}`),
 ];
 

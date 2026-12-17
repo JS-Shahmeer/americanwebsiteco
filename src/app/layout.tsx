@@ -19,7 +19,7 @@ const serif = Instrument_Serif({ variable: "--font-instrument", subsets: ["latin
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Web Design, SEO & AEO Agency in the USA`,
+    default: `${site.name} | Website, SEO, Social Media & AI Agency in the USA`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -39,12 +39,12 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     siteName: site.name,
-    title: `${site.name} | Web Design, SEO & AEO Agency`,
+    title: `${site.name} | Website, SEO, Social Media & AI Agency`,
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | Web Design, SEO & AEO Agency`,
+    title: `${site.name} | Website, SEO, Social Media & AI Agency`,
     description: site.description,
   },
   robots: {
