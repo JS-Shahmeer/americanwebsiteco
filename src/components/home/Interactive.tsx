@@ -49,13 +49,15 @@ export function Capabilities() {
             </Link>
           </div>
           {capabilityTabs.map((c, i) => (
-            <ul key={c.tab} role="tabpanel" aria-label={c.tab} hidden={active !== i} className="grid content-start gap-3 sm:grid-cols-2">
-              {c.items.map((item) => (
-                <li key={item} className="card flex items-center gap-3 px-5 py-4 text-sm font-medium">
-                  <span className="size-1.5 rounded-full bg-brand" aria-hidden="true" /> {item}
-                </li>
-              ))}
-            </ul>
+            <div key={c.tab} role="tabpanel" aria-label={c.tab} hidden={active !== i}>
+              <ul className="grid content-start gap-3 sm:grid-cols-2">
+                {c.items.map((item) => (
+                  <li key={item} className="card flex items-center gap-3 px-5 py-4 text-sm font-medium">
+                    <span className="size-1.5 rounded-full bg-brand" aria-hidden="true" /> {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
       </div>

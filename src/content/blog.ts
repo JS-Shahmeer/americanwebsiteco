@@ -16,7 +16,7 @@ export type Article = {
   slug: string;
   title: string;
   description: string;
-  category: "SEO" | "Websites" | "Strategy" | "AI";
+  category: "SEO" | "Websites" | "Strategy" | "AI" | "CRM";
   published: string; // ISO date
   readMinutes: number;
   photo: string;
@@ -243,6 +243,202 @@ export const articles: Article[] = [
     services: [
       { label: "AI Chatbots", href: "/services/ai-chatbots" },
       { label: "AI Agents", href: "/services/ai-agents" },
+    ],
+  },
+  {
+    slug: "odoo-vs-shopify",
+    title: "Odoo vs. Shopify: which is better for your online store?",
+    description: "Odoo vs. Shopify compared for growing businesses: how each platform handles your store, inventory, accounting and CRM, and how to choose the right one.",
+    category: "Websites",
+    published: "2026-12-18",
+    readMinutes: 7,
+    photo: photos.phoneApps,
+    photoAlt: "Online store open on a phone and laptop",
+    summary:
+      "Choose Shopify if selling online is the heart of your business and you want the fastest, simplest way to run a polished store. Choose Odoo if you also need inventory, purchasing, accounting, CRM or manufacturing in one system and want your website to run on the same data. Many businesses also combine them, running the store on Shopify and the back office on Odoo.",
+    body: [
+      { type: "h2", id: "the-short-difference", text: "What is the main difference between Odoo and Shopify?" },
+      { type: "p", text: "Shopify is an ecommerce platform first. Everything is built around selling online: themes, checkout, payments, apps and sales channels. Odoo is a business management suite (an ERP) that includes a website and ecommerce app alongside CRM, sales, inventory, accounting, purchasing and many more apps, all sharing one database." },
+      { type: "p", text: "So the real question is not which store builder is better. It is whether you mainly need a great online store, or a system that runs most of your business with the store as one part of it." },
+      { type: "h2", id: "when-shopify", text: "When is Shopify the better choice?" },
+      { type: "ul", items: [
+        "Online sales are your main channel and you want to launch quickly.",
+        "You want a polished checkout, many payment options and a huge app ecosystem.",
+        "Your team is small and wants a platform that is easy to manage without technical help.",
+        "You sell on several channels, such as Instagram, TikTok, Google Shopping and marketplaces.",
+      ] },
+      { type: "h2", id: "when-odoo", text: "When is Odoo the better choice?" },
+      { type: "ul", items: [
+        "You manage stock across warehouses, buy from suppliers or manufacture products.",
+        "You want quotes, orders, invoices, deliveries and accounting to update automatically from website orders.",
+        "You sell both online and to business customers with custom price lists.",
+        "You are tired of connecting many separate apps and want one system and one login.",
+      ] },
+      { type: "h2", id: "seo-and-design", text: "Which is better for design and SEO?" },
+      { type: "p", text: "Both can rank well when they are built properly. Shopify has a larger choice of themes and design talent, and its stores are easy to make fast. Odoo websites give you control over titles, descriptions, URLs and redirects, and benefit from live product and stock data. In both cases, speed, clear product pages, structured data and helpful content matter far more than the platform." },
+      { type: "h2", id: "using-both", text: "Can you use Odoo and Shopify together?" },
+      { type: "p", text: "Yes. A common setup keeps the customer-facing store on Shopify and connects it to Odoo for inventory, purchasing and accounting. Orders flow from Shopify into Odoo, and stock levels flow back to the store. This gives you Shopify's selling tools with Odoo's back-office strength, at the cost of maintaining an integration." },
+      { type: "callout", text: "Quick rule: if most of your daily work happens after the order is placed (picking, purchasing, invoicing), look closely at Odoo. If most of it happens before (marketing, merchandising, conversion), start with Shopify." },
+      { type: "h2", id: "how-to-decide", text: "How should you decide?" },
+      { type: "ul", items: [
+        "List the tools you use today and the manual work between them.",
+        "Decide which matters more right now: selling online or running operations.",
+        "Check how each platform handles your products, price lists and fulfillment.",
+        "Plan your SEO, URLs and redirects before you migrate, so you keep your rankings.",
+      ] },
+    ],
+    faqs: [
+      { q: "Is Odoo cheaper than Shopify?", a: "It depends on how many apps and users you need. Shopify pricing is mainly per store plus apps, while Odoo pricing depends on users and apps. Compare the total cost of the tools each one would replace, not just the subscription." },
+      { q: "Can I move from Shopify to Odoo later?", a: "Yes. Products, customers and orders can be migrated, and old URLs can be redirected to protect your search rankings. Planning the move carefully is what keeps traffic and sales steady." },
+    ],
+    services: [
+      { label: "Odoo website development", href: "/services/odoo-website-development" },
+      { label: "Shopify development", href: "/services/shopify-development" },
+      { label: "Odoo ERP integration", href: "/services/odoo-erp-integration" },
+    ],
+  },
+  {
+    slug: "whatsapp-ai-agents-for-business",
+    title: "WhatsApp AI agents: how they qualify leads and book appointments",
+    description: "How WhatsApp AI agents work for small businesses: answering messages instantly, qualifying leads, booking appointments and passing conversations to your team and CRM.",
+    category: "AI",
+    published: "2026-12-18",
+    readMinutes: 6,
+    photo: photos.teamDiverse,
+    photoAlt: "Team reviewing customer messages on laptops",
+    summary:
+      "A WhatsApp AI agent is an assistant on your official WhatsApp Business number that replies to customers instantly, trained on your services, prices and policies. It asks your qualifying questions, books appointments into your calendar, sends reminders and hands the chat to a person whenever needed, saving every lead to your CRM.",
+    body: [
+      { type: "h2", id: "what-it-is", text: "What is a WhatsApp AI agent?" },
+      { type: "p", text: "It is an AI assistant connected to your business number through the official WhatsApp Business Platform. Instead of a person reading and answering every message, the agent understands what the customer wants and replies in seconds, in your brand voice, using only the information you approve." },
+      { type: "h2", id: "why-whatsapp", text: "Why use WhatsApp for leads?" },
+      { type: "p", text: "Many customers prefer messaging to calling or filling in a form. They can ask a quick question, share a photo and continue the conversation later. If replies are slow, they message a competitor. An AI agent makes sure every message gets a fast, accurate answer, day or night." },
+      { type: "h2", id: "how-it-qualifies", text: "How does the agent qualify leads?" },
+      { type: "ul", items: [
+        "It asks the same questions your best salesperson would, such as service needed, budget, location and timing.",
+        "It scores each lead based on your rules and alerts your team about the hottest ones.",
+        "It answers common objections and questions using your approved information.",
+        "It records everything in your CRM, so your team has the full context before they reply.",
+      ] },
+      { type: "h2", id: "how-it-books", text: "How does it book appointments?" },
+      { type: "p", text: "The agent connects to your calendar or booking system, offers available times, confirms the booking and sends a confirmation on WhatsApp. It can also send reminders before the appointment and help customers reschedule, which reduces no-shows." },
+      { type: "callout", text: "Good first use case: answering after-hours messages and booking consultations, so no lead waits until the next morning." },
+      { type: "h2", id: "human-handoff", text: "What happens when a customer needs a person?" },
+      { type: "p", text: "You decide the rules. The agent hands over the conversation, with the full history, when a customer asks for a person, when a question is outside its knowledge or when a lead is ready to buy. Your team continues in the same chat, so the customer never repeats themselves." },
+      { type: "h2", id: "getting-started", text: "What do you need to get started?" },
+      { type: "ul", items: [
+        "A WhatsApp Business Platform account on your business number, set up and verified.",
+        "Your services, prices, policies and FAQs, which the agent is trained on.",
+        "Your qualifying questions and booking rules.",
+        "A CRM or calendar to connect, such as HubSpot, Zoho, Salesforce, Odoo or Google Calendar.",
+      ] },
+    ],
+    faqs: [
+      { q: "Is a WhatsApp AI agent allowed by WhatsApp?", a: "Yes, when it runs on the official WhatsApp Business Platform and follows its messaging policies, including approved templates for messages you start." },
+      { q: "Can the same agent work on my website and Instagram?", a: "Yes. The same trained assistant can answer on your website chat, WhatsApp, Facebook Messenger and Instagram, with every conversation saved in one place." },
+    ],
+    services: [
+      { label: "WhatsApp AI agents", href: "/services/whatsapp-ai-agents" },
+      { label: "AI chatbots", href: "/services/ai-chatbots" },
+      { label: "AI voice assistants", href: "/services/ai-voice-assistants" },
+    ],
+  },
+  {
+    slug: "hubspot-vs-zoho-crm",
+    title: "HubSpot vs. Zoho CRM: which is right for your small business?",
+    description: "HubSpot vs. Zoho CRM compared for small businesses: ease of use, marketing tools, customization, the wider app suites and how to choose.",
+    category: "CRM",
+    published: "2026-12-18",
+    readMinutes: 7,
+    photo: photos.meetingLaptop,
+    photoAlt: "Sales team reviewing a CRM pipeline on a laptop",
+    summary:
+      "HubSpot is usually the better fit if you want the easiest CRM to adopt with strong built-in marketing tools, and you value simplicity over deep customization. Zoho CRM is usually the better fit if you want a highly customizable CRM and a wide suite of business apps (Zoho One) at a lower overall cost. Both connect well to your website.",
+    body: [
+      { type: "h2", id: "quick-comparison", text: "What is the main difference between HubSpot and Zoho CRM?" },
+      { type: "p", text: "HubSpot is known for being easy to use and for combining CRM with marketing, sales and service tools in one clean interface. Zoho CRM is known for flexibility and value: it can be customized deeply, and it is part of a large family of Zoho apps for accounting, help desk, email marketing and more." },
+      { type: "h2", id: "ease-of-use", text: "Which is easier for my team to use?" },
+      { type: "p", text: "HubSpot is generally faster to adopt. Its interface is simple and most teams can start working with little training. Zoho CRM has more settings and options, which is powerful but takes more setup and training to get right. Either way, a CRM succeeds when it is set up around how your team actually sells." },
+      { type: "h2", id: "marketing", text: "Which has better marketing tools?" },
+      { type: "p", text: "HubSpot's marketing tools are a major strength: forms, email, landing pages, lead scoring and reporting work closely with the CRM. Zoho offers marketing through separate apps such as Zoho Campaigns and Zoho Marketing Automation, which integrate with Zoho CRM and are often more affordable." },
+      { type: "h2", id: "customization", text: "Which is more customizable?" },
+      { type: "ul", items: [
+        "Zoho CRM: custom modules, layouts, blueprints (step-by-step sales processes) and scripting for complex workflows.",
+        "HubSpot: custom properties, pipelines and workflows, with deeper customization on higher tiers.",
+        "Both offer APIs and integrations with popular website platforms, ecommerce and accounting tools.",
+      ] },
+      { type: "h2", id: "cost", text: "Which costs less?" },
+      { type: "p", text: "Both have free or entry-level plans. Costs grow differently: HubSpot can become expensive as you add contacts, seats and advanced marketing features, while Zoho tends to stay lower, especially with the Zoho One bundle. Compare the plans you would actually need in a year, not just the starting price." },
+      { type: "callout", text: "Rule of thumb: marketing-led businesses that want simplicity often pick HubSpot. Operations-heavy businesses that want one affordable suite often pick Zoho." },
+      { type: "h2", id: "website", text: "How do they connect to my website?" },
+      { type: "p", text: "Both connect to WordPress, Shopify, WooCommerce and custom websites. Website forms, live chat and AI chatbots can create contacts and deals automatically, with the source of each lead tracked, so you can see which pages, posts and ads bring customers." },
+    ],
+    faqs: [
+      { q: "Can I switch from Zoho to HubSpot, or the other way?", a: "Yes. Contacts, companies, deals and notes can be migrated. The key is mapping fields and pipelines carefully and cleaning duplicates before the move." },
+      { q: "Do I need a CRM if I am a small business?", a: "If leads come from several places, or more than one person follows up, a CRM helps you respond faster and stop losing enquiries. Many small businesses start on a free plan." },
+    ],
+    services: [
+      { label: "HubSpot integration", href: "/services/hubspot-integration" },
+      { label: "Zoho CRM integration", href: "/services/zoho-crm-integration" },
+      { label: "Salesforce integration", href: "/services/salesforce-integration" },
+    ],
+  },
+  {
+    slug: "connect-website-to-crm",
+    title: "How to connect your website to your CRM (and why it matters)",
+    description: "A practical guide to connecting your website forms, chat, store and AI agents to your CRM, so every lead is captured, tracked and followed up automatically.",
+    category: "CRM",
+    published: "2026-12-18",
+    readMinutes: 6,
+    photo: photos.dashboardScreen,
+    photoAlt: "CRM dashboard showing leads from a website",
+    summary:
+      "Connecting your website to your CRM means every form, chat, booking and order automatically creates or updates a record, with its source tracked. You stop copying leads by hand, follow up faster and finally see which pages and campaigns bring customers. It works with HubSpot, Zoho, Salesforce, Odoo and most other CRMs.",
+    body: [
+      { type: "h2", id: "why-connect", text: "Why connect your website to your CRM?" },
+      { type: "ul", items: [
+        "No lost leads: every enquiry lands in the CRM, even at night and on weekends.",
+        "Faster follow-up: the right person is notified instantly with the full details.",
+        "Clear attribution: see which pages, posts, ads and keywords bring real customers.",
+        "Less admin: no copying details from emails into spreadsheets.",
+      ] },
+      { type: "h2", id: "what-to-connect", text: "What should you connect?" },
+      { type: "ul", items: [
+        "Contact and quote forms on every page.",
+        "Live chat, AI chatbots, and voice and WhatsApp agents.",
+        "Online bookings and appointment requests.",
+        "Store orders and customer accounts, if you sell online.",
+        "Newsletter sign-ups and downloads.",
+      ] },
+      { type: "h2", id: "how-it-works", text: "How does the connection work?" },
+      { type: "p", text: "There are three common ways. Many CRMs offer native forms or plugins for WordPress and Shopify. Integration platforms like Zapier, Make or n8n can pass data between tools without code. For custom websites, a direct API integration gives the most control and reliability. The right choice depends on your website platform, your CRM and how much data you need to sync." },
+      { type: "h2", id: "track-source", text: "How do you track where each lead came from?" },
+      { type: "p", text: "Capture the page the lead came from and any campaign tags (UTM parameters) with every form submission, and store them in CRM fields. Over time this shows which services, articles and campaigns produce enquiries and sales, not just traffic." },
+      { type: "callout", text: "Start simple: connect your main contact form, tag the lead source and set up an instant notification. Then add chat, bookings and automations." },
+      { type: "h2", id: "automations", text: "What automations should you add first?" },
+      { type: "ul", items: [
+        "Assign new leads to the right person by service or location.",
+        "Send an instant confirmation email or WhatsApp message to the customer.",
+        "Create a follow-up task if a lead has not been contacted within a set time.",
+        "Move deals through your pipeline automatically when bookings or orders happen.",
+      ] },
+      { type: "h2", id: "common-mistakes", text: "What are the common mistakes?" },
+      { type: "ul", items: [
+        "Creating duplicate contacts because emails are not matched.",
+        "Sending every lead to one shared inbox with no owner.",
+        "Not testing forms after website updates.",
+        "Collecting more fields than you need, which lowers form completion.",
+      ] },
+    ],
+    faqs: [
+      { q: "Which CRMs can my website connect to?", a: "Almost all of them, including HubSpot, Zoho, Salesforce, Odoo, Pipedrive and Microsoft Dynamics, through native plugins, integration platforms or APIs." },
+      { q: "Is it safe to send website data to my CRM?", a: "Yes, when it is done over secure connections, with only the fields you need and access limited to your team. Your privacy policy should explain how enquiry data is used." },
+    ],
+    services: [
+      { label: "HubSpot integration", href: "/services/hubspot-integration" },
+      { label: "Zoho CRM integration", href: "/services/zoho-crm-integration" },
+      { label: "Salesforce integration", href: "/services/salesforce-integration" },
+      { label: "Odoo ERP integration", href: "/services/odoo-erp-integration" },
     ],
   },
 ];

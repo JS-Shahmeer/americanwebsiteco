@@ -171,11 +171,9 @@ html[data-palette="red"] {
 @keyframes work-tilt-in {
   from {
     transform: perspective(1400px) rotateX(32deg) rotateZ(var(--tilt-z, -6deg)) scale(0.7);
-    opacity: 0.35;
   }
   to {
     transform: none;
-    opacity: 1;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

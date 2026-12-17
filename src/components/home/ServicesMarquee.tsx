@@ -186,7 +186,7 @@ export function ServicesMarquee() {
               onClick={() => goTo(i)}
               aria-label={`Show ${s.title}`}
               aria-current={active === i ? "true" : undefined}
-              className="grid h-6 place-items-center px-0.5"
+              className="grid h-6 min-w-6 place-items-center px-0.5"
             >
               <span className={`block h-2 rounded-full transition-all duration-300 ${active === i ? "w-7 bg-brand" : "w-2 bg-white/30 hover:bg-white/60"}`} />
             </button>

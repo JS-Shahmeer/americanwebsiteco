@@ -54,7 +54,7 @@ Use the [website cost calculator](https://americanwebsiteco.com/website-calculat
 - [Website Calculator](https://americanwebsiteco.com/website-calculator): instant website cost estimate by pages, features and currency.
 - [Privacy Policy](https://americanwebsiteco.com/privacy-policy), [Terms & Conditions](https://americanwebsiteco.com/terms) and [Refund Policy](https://americanwebsiteco.com/refund-policy)
 - [Case Studies](https://americanwebsiteco.com/case-studies): examples of website, SEO, social media and AI projects.
-- [Blog](https://americanwebsiteco.com/blog): plain-English guides, including [What are SEO, GEO and AEO?](https://americanwebsiteco.com/blog/what-are-seo-geo-and-aeo) and [How much does a small business website cost?](https://americanwebsiteco.com/blog/how-much-does-a-small-business-website-cost)
+- [Blog](https://americanwebsiteco.com/blog): plain-English guides, including [What are SEO, GEO and AEO?](https://americanwebsiteco.com/blog/what-are-seo-geo-and-aeo) [How much does a small business website cost?](https://americanwebsiteco.com/blog/how-much-does-a-small-business-website-cost), [Odoo vs. Shopify](https://americanwebsiteco.com/blog/odoo-vs-shopify), [WhatsApp AI agents for business](https://americanwebsiteco.com/blog/whatsapp-ai-agents-for-business), [HubSpot vs. Zoho CRM](https://americanwebsiteco.com/blog/hubspot-vs-zoho-crm) and [How to connect your website to your CRM](https://americanwebsiteco.com/blog/connect-website-to-crm)
 - [Reviews](https://americanwebsiteco.com/reviews): client feedback and review platform profiles.
 - [Sitemap](https://americanwebsiteco.com/sitemap.xml)
 

@@ -1,6 +1,15 @@
 import { expect, test } from "@playwright/test";
 
-const slugs = ["what-are-seo-geo-and-aeo", "how-much-does-a-small-business-website-cost", "website-seo-social-media-bundle", "ai-chatbots-for-small-business"];
+const slugs = [
+  "what-are-seo-geo-and-aeo",
+  "how-much-does-a-small-business-website-cost",
+  "website-seo-social-media-bundle",
+  "ai-chatbots-for-small-business",
+  "odoo-vs-shopify",
+  "whatsapp-ai-agents-for-business",
+  "hubspot-vs-zoho-crm",
+  "connect-website-to-crm",
+];
 
 async function ldTypes(page: import("@playwright/test").Page) {
   return page.locator('script[type="application/ld+json"]').evaluateAll((els) =>
@@ -53,4 +62,20 @@ test("clicking a card opens the article", async ({ page }) => {
 test("blog pages are in the sitemap", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
   for (const p of ["/blog", ...slugs.map((s) => `/blog/${s}`)]) expect(xml).toContain(`${p}<`);
+});
+
+test("service pages link to related articles", async ({ page }) => {
+  await page.goto("/services/hubspot-integration");
+  const related = page.getByRole("region", { name: "Related reading" });
+  await expect(related.locator('a[href="/blog/hubspot-vs-zoho-crm"]')).toHaveCount(1);
+  await expect(related.locator('a[href="/blog/connect-website-to-crm"]')).toHaveCount(1);
+});
+
+test("every article has its own share image", async ({ page, request }) => {
+  await page.goto("/blog/odoo-vs-shopify");
+  const og = await page.locator('meta[property="og:image"]').getAttribute("content");
+  expect(og).toContain("/blog/odoo-vs-shopify/opengraph-image");
+  const res = await request.get(new URL(og!).pathname);
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("image/png");
 });
