@@ -68,7 +68,8 @@ export default async function ArticlePage({ params }: Props) {
   if (!a) notFound();
   const url = `${site.url}/blog/${a.slug}`;
   const toc = a.body.filter((b): b is Extract<Block, { type: "h2" }> => b.type === "h2");
-  const related = articles.filter((x) => x.slug !== a.slug).slice(0, 3);
+  const others = articles.filter((x) => x.slug !== a.slug);
+  const related = [...others.filter((x) => x.category === a.category), ...others.filter((x) => x.category !== a.category)].slice(0, 3);
 
   return (
     <>

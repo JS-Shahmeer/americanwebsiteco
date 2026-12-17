@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
-  const [featured, ...rest] = articles;
+  const [featured, ...rest] = [...articles].sort((a, b) => b.published.localeCompare(a.published));
   return (
     <>
       <section aria-labelledby="blog-title" className="relative isolate overflow-hidden pt-32 pb-14 sm:pt-40 md:pb-20">
@@ -31,7 +31,7 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <section aria-label="Latest articles" className="pb-24 md:pb-32">
+      <section aria-label="Latest articles" className="pb-13 md:pb-16">
         <div className="container-x">
           <ArticleCard article={featured} featured />
           <ul className="mt-20 grid gap-x-8 gap-y-16 border-t border-hairline pt-16 md:grid-cols-2 lg:grid-cols-3">

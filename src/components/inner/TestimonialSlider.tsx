@@ -38,7 +38,7 @@ export function TestimonialSlider({ before = "Everyone who's hired us has a", ac
                 onClick={() => setI(k)}
                 aria-label={`Show testimonial ${k + 1} of ${n}`}
                 aria-current={k === i ? "true" : undefined}
-                className="grid h-6 place-items-center px-0.5"
+                className="grid h-6 min-w-6 place-items-center px-0.5"
               >
                 <span className={`block h-2 rounded-full transition-all ${k === i ? "w-7 bg-brand" : "w-2 bg-white/30 hover:bg-white/60"}`} />
               </button>

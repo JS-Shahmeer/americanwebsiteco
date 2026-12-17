@@ -5,6 +5,7 @@ import { serviceMetadata } from "@/components/services/meta";
 import { TemplateA } from "@/components/services/TemplateA";
 import { TemplateB } from "@/components/services/TemplateB";
 import { TemplateC } from "@/components/services/TemplateC";
+import { RelatedArticles } from "@/components/inner/RelatedArticles";
 
 const find = (slug: string) => servicePages.find((s) => s.slug === slug);
 
@@ -20,7 +21,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const svc = find((await params).slug);
   if (!svc) notFound();
-  if (svc.template === "a") return <TemplateA svc={svc} />;
-  if (svc.template === "b") return <TemplateB svc={svc} />;
-  return <TemplateC svc={svc} />;
+  return (
+    <>
+      {svc.template === "a" ? <TemplateA svc={svc} /> : svc.template === "b" ? <TemplateB svc={svc} /> : <TemplateC svc={svc} />}
+      <RelatedArticles href={`/services/${svc.slug}`} />
+    </>
+  );
 }

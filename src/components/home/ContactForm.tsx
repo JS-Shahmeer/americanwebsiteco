@@ -4,15 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 
 /**
- * Front-end only for Module 1: validates input, then opens the visitor's
- * email client with the details filled in. The Contact module will replace
- * this with a server action + email/CRM delivery.
+ * Project enquiry form. Validates in the browser, then posts to /api/enquiry,
+ * which emails the enquiry to the agency inbox over SMTP (see src/lib/mailer.ts).
  */
 /** `bare` drops the card styling and title, for use inside the proposal popup. */
 export const serviceOptions = ["Website + SEO + Social bundle", "CMS website", "Custom website", "SEO, GEO & AEO", "Social media marketing", "AI solutions", "CRM / ERP integration", "Other"];
 
 export function ContactForm({ bare = false, service = serviceOptions[0] }: { bare?: boolean; service?: string }) {
-  const [sent, setSent] = useState(false);
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const message = useRef<HTMLTextAreaElement>(null);
 
   // Prefill the message with the website calculator estimate when the visitor clicks "Discuss your project".
@@ -26,14 +25,20 @@ export function ContactForm({ bare = false, service = serviceOptions[0] }: { bar
     return () => window.removeEventListener("awc:estimate", onEstimate);
   }, []);
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    if (!form.reportValidity()) return;
-    const d = new FormData(form);
-    const body = `Name: ${d.get("name")}\nEmail: ${d.get("email")}\nPhone: ${d.get("phone") || "-"}\nService: ${d.get("service")}\n\n${d.get("message")}`;
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("New project enquiry")}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    if (!form.reportValidity() || state === "sending") return;
+    const payload = { ...Object.fromEntries(new FormData(form)), page: window.location.pathname };
+    setState("sending");
+    try {
+      const res = await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      setState("sent");
+    } catch {
+      setState("error");
+    }
   }
 
   const input =
@@ -44,7 +49,7 @@ export function ContactForm({ bare = false, service = serviceOptions[0] }: { bar
       onSubmit={onSubmit}
       noValidate
       aria-label="Project enquiry"
-      className={bare ? "text-paper" : "rounded-[1.75rem] bg-ink p-6 text-paper shadow-2xl shadow-black/40 sm:p-8"}
+      className={bare ? "relative text-paper" : "relative rounded-[1.75rem] bg-ink p-6 text-paper shadow-2xl shadow-black/40 sm:p-8"}
     >
       {!bare && <p className="font-display text-2xl font-bold">Request a free proposal</p>}
       <div className={`grid gap-4 sm:grid-cols-2 ${bare ? "" : "mt-6"}`}>
@@ -73,9 +78,19 @@ export function ContactForm({ bare = false, service = serviceOptions[0] }: { bar
           <textarea ref={message} name="message" required rows={4} className={input} placeholder="Tell us about your business and what you need." />
         </label>
       </div>
-      <button type="submit" className="btn-primary mt-6 w-full">Send my enquiry</button>
+      {/* Honeypot for bots: hidden from people and assistive tech. */}
+      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px opacity-0" />
+      <button type="submit" disabled={state === "sending"} className="btn-primary mt-6 w-full disabled:opacity-60">
+        {state === "sending" ? "Sending..." : "Send my enquiry"}
+      </button>
       <p role="status" className="mt-3 text-sm text-dim">
-        {sent ? "Thanks! Your email app should open with your message ready to send." : ""}
+        {state === "sent" && "Thanks! Your enquiry has been sent. We reply within one business day."}
+        {state === "error" && (
+          <>
+            Sorry, your enquiry could not be sent. Please email us at{" "}
+            <a href={`mailto:${site.email}`} className="font-semibold text-paper underline">{site.email}</a>.
+          </>
+        )}
       </p>
     </form>
   );

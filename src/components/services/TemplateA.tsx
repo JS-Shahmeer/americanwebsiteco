@@ -104,12 +104,9 @@ export function TemplateA({ svc }: { svc: ServiceA }) {
       <section aria-label={`${svc.name} at a glance`} className="theme-light py-13 md:py-16">
         <dl className="container-x grid gap-6 sm:grid-cols-3">
           {svc.facts.map((f) => (
-            <div key={f.label} className="relative mx-auto grid aspect-square w-full max-w-72 place-items-center rounded-full border border-hairline text-center">
-              <div className="flex flex-col-reverse px-8">
-                <dt className="mt-2 text-sm text-dim">{f.label}</dt>
-                <dd className="font-display text-6xl font-bold sm:text-7xl">{f.value}</dd>
-              </div>
-              <span aria-hidden="true" className="absolute top-6 right-10 size-3 rounded-full bg-brand" />
+            <div key={f.label} className="relative mx-auto flex aspect-square w-full max-w-72 flex-col-reverse items-center justify-center rounded-full border border-hairline px-8 text-center after:absolute after:top-6 after:right-10 after:size-3 after:rounded-full after:bg-brand after:content-['']">
+              <dt className="mt-2 text-sm text-dim">{f.label}</dt>
+              <dd className="font-display text-6xl font-bold sm:text-7xl">{f.value}</dd>
             </div>
           ))}
         </dl>

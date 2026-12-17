@@ -11,6 +11,7 @@ import { PaletteSwitcher } from "@/components/PaletteSwitcher";
 import { paletteSwitcher, palettePrePaintScript } from "@/content/palettes";
 import { JsonLd } from "@/components/JsonLd";
 import { siteSchema } from "@/lib/schema";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"], display: "swap" });
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } } : {}),
   keywords: [
     "web design agency",
     "website design USA",
@@ -88,6 +90,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ProposalModal serviceBySlug={formOptionBySlug} />
         {paletteSwitcher && <PaletteSwitcher />}
         <JsonLd data={siteSchema()} />
+        <SiteAnalytics />
       </body>
     </html>
   );

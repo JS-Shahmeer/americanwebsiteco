@@ -8,6 +8,8 @@ import { useEffect, useRef } from "react";
  * - Pauses when off screen or when the tab is hidden.
  * - Draws a single still frame when the visitor prefers reduced motion.
  * - Pointer movement gently bends the wave.
+ * - Shows a still frame first and starts animating once the page is idle,
+ *   so the animation never competes with loading (keeps Total Blocking Time low).
  */
 export function HeroCanvas({ className = "" }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -23,6 +25,7 @@ export function HeroCanvas({ className = "" }: { className?: string }) {
     let h = 0;
     let raf = 0;
     let visible = true;
+    let ready = false;
     let t = 0;
     let mx = 0.5;
     let tmx = 0.5;
@@ -50,8 +53,8 @@ export function HeroCanvas({ className = "" }: { className?: string }) {
       const f = h * (mobile ? 0.9 : 1.15); // focal length
       const camY = 0.9; // camera height above the surface
       const horizon = h * 0.42;
-      const rows = mobile ? 40 : 54;
-      const gap = mobile ? 8 : 9; // px between dots along a row
+      const rows = mobile ? 32 : 54;
+      const gap = mobile ? 10 : 9; // px between dots along a row
       const zNear = 2.4;
       const zFar = 24;
       mx += (tmx - mx) * 0.05;
@@ -96,9 +99,22 @@ export function HeroCanvas({ className = "" }: { className?: string }) {
     };
     const start = () => {
       cancelAnimationFrame(raf);
-      if (reduce) draw();
+      if (reduce || !ready) draw();
       else if (visible && !document.hidden) raf = requestAnimationFrame(loop);
     };
+    // Start the animation after the page has loaded and the main thread is idle.
+    let idle = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const begin = () => {
+      const go = () => {
+        ready = true;
+        start();
+      };
+      if (typeof window.requestIdleCallback === "function") idle = window.requestIdleCallback(go, { timeout: 4000 });
+      else timer = setTimeout(go, 2500);
+    };
+    if (document.readyState === "complete") begin();
+    else window.addEventListener("load", begin, { once: true });
 
     const ro = new ResizeObserver(() => {
       resize();
@@ -128,6 +144,9 @@ export function HeroCanvas({ className = "" }: { className?: string }) {
     start();
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener("load", begin);
+      if (idle) window.cancelIdleCallback(idle);
+      clearTimeout(timer);
       ro.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
