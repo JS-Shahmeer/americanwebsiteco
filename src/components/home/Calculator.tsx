@@ -31,7 +31,7 @@ function Toggle({ label, checked, onChange }: { label: string; checked: boolean;
 }
 
 /** Website cost calculator page section (layout inspired by Odoo's web design calculator). Fits one screen on desktop. */
-export function Calculator({ top }: { top?: React.ReactNode }) {
+export function Calculator() {
   const uid = useId();
   const [type, setType] = useState<CalcTypeId>("custom");
   const [features, setFeatures] = useState<string[]>([]);
@@ -74,24 +74,14 @@ export function Calculator({ top }: { top?: React.ReactNode }) {
     <section
       id="calculator"
       aria-labelledby="calculator-title"
-      className="relative isolate flex flex-col overflow-hidden bg-black py-24 lg:h-svh lg:min-h-[700px] lg:pt-[6.5rem] lg:pb-8"
+      className="relative isolate flex flex-col overflow-hidden bg-black py-16 lg:py-20"
     >
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(55%_45%_at_0%_0%,rgb(255_255_255/0.07),transparent_70%),radial-gradient(45%_45%_at_100%_100%,rgb(var(--brand-rgb)/0.10),transparent_70%)]" />
-      <div className="container-x flex min-h-0 flex-1 flex-col">
-        {top}
-        <div className="grid gap-4 lg:grid-cols-[1fr_1.1fr] lg:items-end lg:gap-10">
-          <h1 id="calculator-title" className="text-5xl leading-none font-bold sm:text-6xl lg:text-[clamp(2.75rem,7vh,4rem)]">
-            Website <span className="accent">calculator</span>
-          </h1>
-          <p className="text-sm leading-relaxed text-dim lg:text-[13px]">
-            Get an instant estimate for your web design project. Pick what you need and the price updates as you go.{" "}
-            <strong className="font-semibold text-paper">Results are estimates only, not a binding offer or final quote.</strong>
-          </p>
-        </div>
-
-        <div className="mt-8 grid min-h-0 flex-1 gap-8 lg:mt-[clamp(1rem,3vh,2rem)] lg:grid-cols-[1fr_24rem] lg:gap-10">
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(45%_45%_at_100%_100%,rgb(var(--brand-rgb)/0.10),transparent_70%)]" />
+      <div className="container-x">
+        <h2 id="calculator-title" className="sr-only">Estimate your website</h2>
+        <div className="grid gap-8 lg:grid-cols-[1fr_24rem] lg:gap-10">
           {/* Options */}
-          <div className="flex flex-col justify-between gap-6 lg:gap-[clamp(0.75rem,2.2vh,1.5rem)]">
+          <div className="flex flex-col gap-8 lg:gap-10">
             <fieldset>
               <legend className="sr-only">Website type</legend>
               <div className="grid gap-3 sm:grid-cols-2">
