@@ -157,7 +157,7 @@ export function Calculator() {
             )}
             <div
               aria-live="polite"
-              className="flex min-h-0 flex-1 flex-col rounded-[1.75rem] border border-white/15 bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-brand/[0.08] p-6 backdrop-blur-md lg:p-[clamp(1rem,2.6vh,1.5rem)]"
+              className="flex min-h-0 flex-1 flex-col rounded-[1.75rem] border border-white/15 bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-brand/45 p-6 backdrop-blur-md lg:p-[clamp(1rem,2.6vh,1.5rem)]"
             >
               <p className="font-mono text-[11px] tracking-[0.2em] text-dim uppercase">Estimated total</p>
               <p className="mt-1 font-display text-5xl leading-none font-bold lg:text-[clamp(2.5rem,6.5vh,3.25rem)]">{est.hours} Hours</p>
