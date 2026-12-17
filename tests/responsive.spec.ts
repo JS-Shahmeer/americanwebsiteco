@@ -16,6 +16,7 @@ const pages = [
   "/privacy-policy",
   "/terms",
   "/refund-policy",
+  "/case-studies",
   ...slugs.map((s) => `/services/${s}`),
 ];
 

@@ -43,6 +43,7 @@ Use the [website cost calculator](https://americanwebsiteco.com/website-calculat
 - [Services](https://americanwebsiteco.com/services): all services with links to each service page.
 - [Website Calculator](https://americanwebsiteco.com/website-calculator): instant website cost estimate by pages, features and currency.
 - [Privacy Policy](https://americanwebsiteco.com/privacy-policy), [Terms & Conditions](https://americanwebsiteco.com/terms) and [Refund Policy](https://americanwebsiteco.com/refund-policy)
+- [Case Studies](https://americanwebsiteco.com/case-studies): examples of website, SEO, social media and AI projects.
 - [Sitemap](https://americanwebsiteco.com/sitemap.xml)
 
 ## Contact
