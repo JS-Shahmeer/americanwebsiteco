@@ -15,7 +15,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://americanwebsiteco.com",
   tagline: "We turn websites into measurable business growth.",
   description:
-    "American Website Co is a US web design and development agency building fast, search-ready websites for small and growing businesses. We combine SEO, GEO and AEO with conversion-focused design.",
+    "American Website Co is a US agency that bundles website design, SEO (with GEO and AEO) and social media marketing in one plan for small and growing businesses, plus AI chatbots, voice assistants and automation.",
   phone: "+1 (000) 000-0000", // PLACEHOLDER
   phoneHref: "tel:+10000000000", // PLACEHOLDER
   email: "hello@americanwebsiteco.com", // PLACEHOLDER
@@ -77,10 +77,10 @@ export const nav: NavItem[] = [
 ];
 
 export const hero = {
-  titleTop: "We build websites",
-  titleAccent: "that rank",
-  titleBottom: "& convert.",
-  lead: "A US web design and development company that grows businesses through design, development, SEO, GEO and AI, working as one team toward your goals.",
+  titleTop: "Website, SEO",
+  titleAccent: "& social",
+  titleBottom: "in one plan.",
+  lead: "We build fast websites, get them found on Google and AI assistants, and keep your social media working, with AI chatbots and automation when you need them. One US team, one plan, more enquiries.",
   primary: { label: "Start a project", href: "#contact" },
   secondary: { label: "View work", href: "#work" },
 };
@@ -116,7 +116,7 @@ export const heroStats = [
 ];
 
 /** Rolling word band (deswave-style). */
-export const rollWords = ["Web Design", "Development", "SEO", "GEO", "AEO", "Social Media", "Shopify", "WordPress", "Next.js", "E-commerce"];
+export const rollWords = ["Websites", "SEO", "GEO", "AEO", "Social Media", "AI Chatbots", "Automation", "Shopify", "WordPress", "Next.js"];
 
 export const services = [
   { slug: "cms", href: "/services#cms", title: "CMS Websites", body: "Wix, Squarespace, WordPress, Webflow and more: easy-to-edit websites built to rank and convert.", photo: photos.webDesign, tag: "Build on a CMS" },
@@ -124,6 +124,7 @@ export const services = [
   { slug: "ecommerce", href: "/services/shopify-development", title: "E-commerce Stores", body: "Shopify, WooCommerce, BigCommerce and Magento stores with fast product pages and smooth checkout.", photo: photos.phoneApps, tag: "Sell online" },
   { slug: "seo", href: "/services/seo", title: "SEO, GEO & AEO", body: "Rank higher on Google, get cited by AI assistants, and turn search traffic into real enquiries.", photo: photos.analytics, tag: "Boost my rankings" },
   { slug: "social", href: "/services/social-media-marketing", title: "Social Media Marketing", body: "Content, community management and paid social that send ready-to-buy visitors to your site.", photo: photos.presentation, tag: "Grow my audience" },
+  { slug: "ai", href: "/services#ai", title: "AI Solutions", body: "AI chatbots, voice assistants, automation and agents that answer customers and save your team hours every week.", photo: photos.ai, tag: "Automate with AI" },
   { slug: "bundle", href: "/services#bundle", title: "Website + SEO + SMM", body: "One plan and one team for your website, search rankings and social media, working together.", photo: photos.teamLaptops, tag: "Bundle and save time" },
 ] as const;
 

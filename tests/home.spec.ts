@@ -4,7 +4,7 @@ test.describe("Home page", () => {
   test("renders key sections with one h1", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("We build websites");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Website, SEO");
     for (const id of ["services-title", "why-title", "process-title", "work-title", "values-title", "faq-title", "contact-title"]) {
       await expect(page.locator(`#${id}`)).toBeVisible();
     }
@@ -33,7 +33,7 @@ test.describe("Home page", () => {
   test("SEO metadata is present", async ({ page }) => {
     await page.goto("/");
     await expect(page).toHaveTitle(/American Website Co/);
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /web design/i);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /website design/i);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /americanwebsiteco\.com\/?$/);
     await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
     await expect(page.locator("html")).toHaveAttribute("lang", "en-US");
@@ -149,7 +149,7 @@ test("home page no longer includes the calculator", async ({ page }) => {
 test("services marquee has working navigation dots", async ({ page }) => {
   await page.goto("/");
   const dots = page.getByRole("group", { name: "Choose a service" }).getByRole("button");
-  await expect(dots).toHaveCount(6);
+  await expect(dots).toHaveCount(7);
   await dots.nth(3).click();
   await expect(dots.nth(3)).toHaveAttribute("aria-current", "true");
   await expect(page.getByRole("button", { name: /Pause services slider|Play services slider/ })).toBeVisible();
