@@ -36,7 +36,7 @@ export default function AboutPage() {
             <div className="flex flex-col gap-10 lg:pb-6">
               <p className="text-xl leading-relaxed text-dim">{about.lead}</p>
               <Link
-                href="/#contact"
+                href="/contact"
                 className="group grid size-40 place-items-center rounded-full border border-hairline text-center font-display text-lg font-semibold transition hover:border-brand hover:bg-brand"
               >
                 <span className="flex items-center gap-2">
