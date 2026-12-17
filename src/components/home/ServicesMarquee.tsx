@@ -8,7 +8,7 @@ import { Arrow } from "./ui";
 
 const SPEED = 0.045; // px per ms (~45px/s)
 
-function Card({ s, i, copy }: { s: (typeof services)[number]; i: number; copy: boolean }) {
+function Card({ s, copy }: { s: (typeof services)[number]; copy: boolean }) {
   return (
     <Link
       href={s.href}
@@ -25,8 +25,7 @@ function Card({ s, i, copy }: { s: (typeof services)[number]; i: number; copy: b
         </span>
       </div>
       <div className="p-6">
-        <p className="font-mono text-xs text-brand">{String(i + 1).padStart(2, "0")}</p>
-        <h3 className="mt-2 text-2xl font-bold">{s.title}</h3>
+        <h3 className="text-2xl font-bold">{s.title}</h3>
         <p className="mt-3 text-sm leading-relaxed text-dim">{s.body}</p>
         <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand">
           Learn more <Arrow />
@@ -164,14 +163,14 @@ export function ServicesMarquee() {
       >
         <ul ref={track} aria-label="Our services" className="flex w-max py-3 will-change-transform">
           {[0, 1].map((copy) =>
-            services.map((s, i) => (
+            services.map((s) => (
               <li
                 key={`${copy}-${s.slug}`}
                 aria-hidden={copy ? true : undefined}
                 inert={copy ? true : undefined}
                 className="mr-5 w-[78vw] max-w-sm shrink-0 sm:w-[360px]"
               >
-                <Card s={s} i={i} copy={!!copy} />
+                <Card s={s} copy={!!copy} />
               </li>
             )),
           )}

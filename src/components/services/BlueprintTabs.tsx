@@ -42,7 +42,6 @@ export function BlueprintTabs({ steps }: { steps: Step[] }) {
               i === active ? "border-brand bg-brand text-on-brand" : "border-hairline text-paper hover:border-white/40"
             }`}
           >
-            <span className="mr-2 opacity-60">{String(i + 1).padStart(2, "0")}</span>
             {s.tab}
           </button>
         ))}
@@ -54,8 +53,7 @@ export function BlueprintTabs({ steps }: { steps: Step[] }) {
         className="mt-8 grid gap-8 overflow-hidden rounded-[2rem] border border-hairline bg-card p-6 sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-14"
       >
         <div key={step.tab} className="motion-safe:animate-[fade-up_0.5s_ease-out]">
-          <p className="font-display text-7xl font-bold text-white/10">{String(active + 1).padStart(2, "0")}</p>
-          <h3 className="mt-4 text-3xl font-bold">{step.title}</h3>
+          <h3 className="text-3xl font-bold">{step.title}</h3>
           <p className="mt-5 text-lg leading-relaxed text-dim">{step.body}</p>
         </div>
         <div className="relative aspect-[16/10] overflow-hidden rounded-3xl">

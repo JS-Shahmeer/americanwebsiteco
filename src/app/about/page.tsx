@@ -79,10 +79,9 @@ export default function AboutPage() {
             </div>
           </div>
           <ul className="mt-20 grid gap-px overflow-hidden rounded-[2rem] border border-hairline bg-hairline md:grid-cols-3">
-            {about.pillars.map((p, i) => (
+            {about.pillars.map((p) => (
               <li key={p.title} className="bg-black p-8 lg:p-10">
-                <p className="font-display text-5xl font-bold text-white/10">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-6 text-2xl font-bold">{p.title}</h3>
+                <h3 className="text-2xl font-bold">{p.title}</h3>
                 <p className="mt-4 leading-relaxed text-dim">{p.body}</p>
               </li>
             ))}

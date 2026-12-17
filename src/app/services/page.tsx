@@ -40,8 +40,7 @@ export default function ServicesPage() {
           <div className="container-x">
             <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
               <div>
-                <p className="font-display text-lg font-semibold text-dim">{String(gi + 1).padStart(2, "0")}</p>
-                <h2 id={`${g.id}-title`} className="h2 mt-2">{g.title}</h2>
+                <h2 id={`${g.id}-title`} className="h2">{g.title}</h2>
               </div>
               <p className="text-lg text-dim lg:text-right">{g.blurb}</p>
             </div>

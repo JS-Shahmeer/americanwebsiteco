@@ -149,7 +149,7 @@ export function CoreValues() {
 
           {/* Value cards */}
           <ul className="grid gap-4 sm:grid-cols-2">
-            {values.map((v, i) => (
+            {values.map((v) => (
               <li key={v.title} className="card flex flex-col p-6 sm:p-7">
                 <div className="flex items-center justify-between">
                   <span className="grid size-12 place-items-center rounded-2xl bg-brand text-on-brand">
@@ -157,7 +157,6 @@ export function CoreValues() {
                       <path d={valueIcons[v.icon]} />
                     </svg>
                   </span>
-                  <span className="font-display text-4xl font-bold text-paper/10">{String(i + 1).padStart(2, "0")}</span>
                 </div>
                 <h3 className="mt-5 text-xl font-bold">{v.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-dim">{v.body}</p>

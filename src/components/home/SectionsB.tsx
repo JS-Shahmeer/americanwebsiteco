@@ -17,10 +17,10 @@ export function Process() {
             lead="Five steps, one dedicated team, and an update from us every week."
           />
           <ol className="mt-10 hidden space-y-4 border-l border-hairline lg:block">
-            {steps.map((s, i) => (
+            {steps.map((s) => (
               <li key={s.title} className="relative pl-6 text-sm text-dim">
                 <span className="absolute top-1.5 -left-[5px] size-2.5 rounded-full bg-brand" aria-hidden="true" />
-                <span className="font-mono text-brand">0{i + 1}</span> {s.title}
+                {s.title}
               </li>
             ))}
           </ol>
@@ -34,12 +34,8 @@ export function Process() {
                 <div className="relative aspect-[16/10]">
                   <Photo id={s.photo} alt={s.title} sizes="(min-width: 1024px) 45vw, 100vw" />
                   <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
-                  <span className="absolute top-4 left-4 rounded-full bg-black/60 px-3 py-1 font-mono text-xs backdrop-blur">
-                    0{i + 1} / 0{steps.length}
-                  </span>
                   <div className="absolute inset-x-0 bottom-0 p-6">
-                    <p className="font-mono text-[11px] tracking-[0.2em] text-brand uppercase">Step 0{i + 1}</p>
-                    <h3 className="mt-1 text-2xl font-bold sm:text-3xl">{s.title}</h3>
+                    <h3 className="text-2xl font-bold sm:text-3xl">{s.title}</h3>
                     <p className="mt-2 max-w-md text-sm text-paper/75">{s.body}</p>
                   </div>
                 </div>
