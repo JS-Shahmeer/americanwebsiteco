@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { site } from "@/content/site";
 import { Calculator } from "@/components/home/Calculator";
 import { Contact } from "@/components/home/SectionsB";
-import { Breadcrumbs } from "@/components/inner/Breadcrumbs";
+import { PageBanner } from "@/components/inner/PageBanner";
+import { photos } from "@/content/site";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationId } from "@/lib/schema";
 
@@ -20,7 +21,20 @@ export const metadata: Metadata = {
 export default function WebsiteCalculatorPage() {
   return (
     <>
-      <Calculator top={<Breadcrumbs items={[{ name: "Website Calculator", href: "/website-calculator" }]} className="mb-3 lg:mb-[clamp(0.25rem,1.2vh,0.75rem)]" />} />
+      <PageBanner
+        id="calculator-page-title"
+        crumbs={[{ name: "Website Calculator", href: "/website-calculator" }]}
+        before="Website"
+        accent="calculator"
+        photo={photos.laptopStats}
+        lead={
+          <>
+            Get an instant estimate for your web design project. Pick what you need and the price updates as you go.{" "}
+            <strong className="font-semibold text-paper">Results are estimates only, not a binding offer or final quote.</strong>
+          </>
+        }
+      />
+      <Calculator />
       <Contact />
       <JsonLd
         data={{
