@@ -82,7 +82,7 @@ export function ProposalModal({ serviceBySlug }: { serviceBySlug: Record<string,
           </div>
 
           {/* Form */}
-          <div className="p-6 sm:p-10 md:max-h-[calc(100dvh-1.5rem)] md:overflow-y-auto">
+          <div className="bg-[#212121] p-6 sm:p-10 md:max-h-[calc(100dvh-1.5rem)] md:overflow-y-auto">
             <h2 className="font-display text-2xl font-bold sm:text-3xl">Request a free proposal</h2>
             <p className="mt-2 mb-7 text-sm text-dim">It takes about a minute. Fields marked optional can be left empty.</p>
             <ContactForm bare service={service} />
