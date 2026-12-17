@@ -43,10 +43,9 @@ export function LegalPageView({ page }: { page: LegalPage }) {
           <nav aria-label="On this page" className="lg:sticky lg:top-28 lg:self-start">
             <p className="text-sm font-bold tracking-wide uppercase">On this page</p>
             <ol className="mt-4 grid gap-1 text-sm sm:grid-cols-2 lg:grid-cols-1">
-              {page.sections.map((s, i) => (
+              {page.sections.map((s) => (
                 <li key={s.id}>
                   <a href={`#${s.id}`} className="flex gap-3 rounded-lg py-1.5 text-dim transition hover:text-paper">
-                    <span className="font-mono text-xs leading-5 text-paper/40">{String(i + 1).padStart(2, "0")}</span>
                     {s.title}
                   </a>
                 </li>

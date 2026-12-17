@@ -76,9 +76,9 @@ export default function ContactPage() {
 
             <h2 className="mt-14 font-display text-2xl font-bold">What happens next</h2>
             <ol className="mt-6 space-y-6 border-l border-hairline pl-6">
-              {contact.steps.map((s, i) => (
+              {contact.steps.map((s) => (
                 <li key={s.title} className="relative">
-                  <span className="absolute top-0 -left-[2.4rem] grid size-7 place-items-center rounded-full bg-brand font-mono text-xs font-bold text-on-brand">{i + 1}</span>
+                  <span aria-hidden="true" className="absolute top-1.5 -left-[1.95rem] size-3 rounded-full bg-brand ring-4 ring-brand/20" />
                   <h3 className="font-semibold">{s.title}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-dim">{s.body}</p>
                 </li>

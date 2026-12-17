@@ -76,9 +76,8 @@ export default function ReviewsPage() {
             Our review <span className="accent">promise</span>
           </h2>
           <ul className="mt-12 grid gap-6 md:grid-cols-3">
-            {page.promise.map((p, i) => (
+            {page.promise.map((p) => (
               <li key={p.title} className="card relative p-8">
-                <span aria-hidden="true" className="absolute top-6 right-8 font-display text-6xl font-bold text-white/[0.06]">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="font-display text-xl font-bold">{p.title}</h3>
                 <p className="mt-3 leading-relaxed text-dim">{p.body}</p>
               </li>

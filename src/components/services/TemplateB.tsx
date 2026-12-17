@@ -109,12 +109,9 @@ export function TemplateB({ svc }: { svc: ServiceB }) {
             How we <span className="accent">work</span>
           </h2>
           <ol className="mt-12 grid gap-px overflow-hidden rounded-[2rem] bg-hairline sm:grid-cols-2 lg:grid-cols-4">
-            {svc.process.map((s, i) => (
+            {svc.process.map((s) => (
               <li key={s.accent} className="bg-black/90 p-8 backdrop-blur lg:p-10">
-                <div className="flex items-center gap-3">
-                  <span aria-hidden="true" className="size-3 rounded-full bg-brand ring-4 ring-brand/20" />
-                  <span className="text-sm font-semibold text-dim">Step {i + 1}</span>
-                </div>
+                <span aria-hidden="true" className="block size-3 rounded-full bg-brand ring-4 ring-brand/20" />
                 <h3 className="mt-6 text-2xl leading-tight font-bold">
                   {s.title} <span className="text-brand">{s.accent}</span>
                 </h3>

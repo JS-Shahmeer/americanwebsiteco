@@ -146,11 +146,8 @@ export function TemplateC({ svc }: { svc: ServiceC }) {
             Why choose <span className="accent">us</span>
           </h2>
           <ul className="mt-14 grid gap-6 md:grid-cols-3">
-            {svc.why.map((w, i) => (
+            {svc.why.map((w) => (
               <li key={w.accent} className="card relative overflow-hidden p-8 lg:p-10">
-                <span aria-hidden="true" className="absolute top-6 right-8 font-display text-6xl font-bold text-white/[0.06]">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
                 <h3 className="max-w-[14ch] text-2xl leading-tight font-bold">
                   {w.title} <span className="text-brand">{w.accent}</span>
                 </h3>
