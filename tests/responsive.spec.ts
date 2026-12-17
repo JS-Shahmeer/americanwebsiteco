@@ -7,7 +7,22 @@ const slugs = [
   "ai-chatbots", "ai-voice-assistants", "ai-automation", "ai-integrations", "business-automation", "ai-agents",
   "seo", "social-media-marketing",
 ];
-const pages = ["/", "/about", "/services", "/website-calculator", "/contact", "/reviews", ...slugs.map((s) => `/services/${s}`)];
+const pages = [
+  "/",
+  "/about",
+  "/services",
+  "/website-calculator",
+  "/contact",
+  "/privacy-policy",
+  "/terms",
+  "/refund-policy",
+  "/case-studies",
+  "/blog",
+  "/blog/what-are-seo-geo-and-aeo",
+  "/blog/how-much-does-a-small-business-website-cost",
+  "/reviews",
+  ...slugs.map((s) => `/services/${s}`),
+];
 
 /** The mobile project is 412px wide; also check a small 360px phone. */
 async function phoneWidth(page: Page) {
