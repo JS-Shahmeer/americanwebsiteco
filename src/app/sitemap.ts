@@ -8,6 +8,7 @@ const routes: { path: string; priority: number }[] = [
   { path: "/about", priority: 0.8 },
   { path: "/services", priority: 0.9 },
   { path: "/website-calculator", priority: 0.8 },
+  { path: "/case-studies", priority: 0.7 },
   ...servicePages.map((s) => ({ path: `/services/${s.slug}`, priority: 0.9 })),
 ];
 
