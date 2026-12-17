@@ -149,7 +149,7 @@ test("home page no longer includes the calculator", async ({ page }) => {
 test("services marquee has working navigation dots", async ({ page }) => {
   await page.goto("/");
   const dots = page.getByRole("group", { name: "Choose a service" }).getByRole("button");
-  await expect(dots).toHaveCount(7);
+  await expect(dots).toHaveCount(8);
   await dots.nth(3).click();
   await expect(dots.nth(3)).toHaveAttribute("aria-current", "true");
   await expect(page.getByRole("button", { name: /Pause services slider|Play services slider/ })).toBeVisible();

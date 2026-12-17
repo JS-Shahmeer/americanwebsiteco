@@ -15,7 +15,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://americanwebsiteco.com",
   tagline: "We turn websites into measurable business growth.",
   description:
-    "American Website Co is a US agency that bundles website design, SEO (with GEO and AEO) and social media marketing in one plan for small and growing businesses, plus AI chatbots, voice assistants and automation.",
+    "American Website Co is a US agency that bundles website design, SEO (with GEO and AEO) and social media marketing in one plan for small and growing businesses, plus AI chatbots, voice and WhatsApp agents, and CRM and ERP integration with Odoo, HubSpot, Zoho and Salesforce.",
   phone: "+1 (000) 000-0000", // PLACEHOLDER
   phoneHref: "tel:+10000000000", // PLACEHOLDER
   email: "hello@americanwebsiteco.com", // PLACEHOLDER
@@ -108,6 +108,50 @@ export const reviewPlatforms: ReviewPlatform[] = [
   { id: "trustpilot", name: "Trustpilot", url: "", rating: null, reviews: null },
 ];
 
+/**
+ * Partner credentials, worded exactly as the owner supplied them (2026-12-17).
+ * PLACEHOLDER: add each partner directory URL and the official badge image from each partner portal
+ * before launch. Microsoft replaced "Gold Partner" with "Solutions Partner" designations in 2022,
+ * so confirm the Microsoft wording.
+ */
+export type Partner = { id: string; name: string; tier: string; url: string };
+export const partners: Partner[] = [
+  { id: "shopify", name: "Shopify", tier: "Certified Partner", url: "" },
+  { id: "odoo", name: "Odoo", tier: "Certified Partner", url: "" },
+  { id: "zoho", name: "Zoho", tier: "Advanced Partner", url: "" },
+  { id: "microsoft", name: "Microsoft", tier: "Gold Partner", url: "" },
+];
+
+/** Owner-supplied company statement (2026-12-17), shown on the home and About pages. */
+export const partnerStatement = {
+  title: { before: "Certified partners,", accent: "research first" },
+  paragraphs: [
+    "American Website Co is a certified Shopify, Odoo, Zoho Advanced and Microsoft Gold partner. Our team works daily in WordPress, WooCommerce, Shopify, Wix, Squarespace, Odoo, React and Next.js, and integrates CRMs and ERPs including Odoo, HubSpot, Zoho and Salesforce.",
+    "Our AI team builds chatbots and voice and WhatsApp agents that qualify leads and book appointments. Every project starts with research into your industry, audience and competitors, so the site is built for how your business actually sells.",
+  ],
+  platforms: [
+    { label: "WordPress", href: "/services/wordpress-development" },
+    { label: "WooCommerce", href: "/services/woocommerce-development" },
+    { label: "Shopify", href: "/services/shopify-development" },
+    { label: "Wix", href: "/services/wix-website-design" },
+    { label: "Squarespace", href: "/services/squarespace-website-design" },
+    { label: "Odoo", href: "/services/odoo-website-development" },
+    { label: "React", href: "/services/react-development" },
+    { label: "Next.js", href: "/services/nextjs-development" },
+  ],
+  integrations: [
+    { label: "Odoo", href: "/services/odoo-erp-integration" },
+    { label: "HubSpot", href: "/services/hubspot-integration" },
+    { label: "Zoho", href: "/services/zoho-crm-integration" },
+    { label: "Salesforce", href: "/services/salesforce-integration" },
+  ],
+  ai: [
+    { label: "AI chatbots", href: "/services/ai-chatbots" },
+    { label: "Voice agents", href: "/services/ai-voice-assistants" },
+    { label: "WhatsApp agents", href: "/services/whatsapp-ai-agents" },
+  ],
+};
+
 // PLACEHOLDER numbers: replace with real, verifiable figures.
 export const heroStats = [
   { value: "+300%", label: "Avg. organic traffic growth" },
@@ -116,7 +160,7 @@ export const heroStats = [
 ];
 
 /** Rolling word band (deswave-style). */
-export const rollWords = ["Websites", "SEO", "GEO", "AEO", "Social Media", "AI Chatbots", "Automation", "Shopify", "WordPress", "Next.js"];
+export const rollWords = ["Websites", "SEO", "GEO", "AEO", "Social Media", "AI Chatbots", "WhatsApp Agents", "Shopify", "Odoo", "HubSpot", "Zoho", "Salesforce", "Next.js"];
 
 export const services = [
   { slug: "cms", href: "/services#cms", title: "CMS Websites", body: "Wix, Squarespace, WordPress, Webflow and more: easy-to-edit websites built to rank and convert.", photo: photos.webDesign, tag: "Build on a CMS" },
@@ -124,7 +168,8 @@ export const services = [
   { slug: "ecommerce", href: "/services/shopify-development", title: "E-commerce Stores", body: "Shopify, WooCommerce, BigCommerce and Magento stores with fast product pages and smooth checkout.", photo: photos.phoneApps, tag: "Sell online" },
   { slug: "seo", href: "/services/seo", title: "SEO, GEO & AEO", body: "Rank higher on Google, get cited by AI assistants, and turn search traffic into real enquiries.", photo: photos.analytics, tag: "Boost my rankings" },
   { slug: "social", href: "/services/social-media-marketing", title: "Social Media Marketing", body: "Content, community management and paid social that send ready-to-buy visitors to your site.", photo: photos.presentation, tag: "Grow my audience" },
-  { slug: "ai", href: "/services#ai", title: "AI Solutions", body: "AI chatbots, voice assistants, automation and agents that answer customers and save your team hours every week.", photo: photos.ai, tag: "Automate with AI" },
+  { slug: "ai", href: "/services#ai", title: "AI Solutions", body: "AI chatbots and voice and WhatsApp agents that qualify leads and book appointments, plus automation that saves your team hours.", photo: photos.ai, tag: "Automate with AI" },
+  { slug: "crm", href: "/services#crm", title: "CRM & ERP Integrations", body: "Odoo, HubSpot, Zoho and Salesforce set up and connected to your website, so every lead and order lands in one place.", photo: photos.dashboardDark, tag: "Connect my systems" },
   { slug: "bundle", href: "/services#bundle", title: "Website + SEO + SMM", body: "One plan and one team for your website, search rankings and social media, working together.", photo: photos.teamLaptops, tag: "Bundle and save time" },
 ] as const;
 
@@ -175,7 +220,7 @@ export const strategies = [
 ];
 
 export const steps = [
-  { title: "Discovery & Consultation", body: "We learn your business, goals, audience and technical requirements on a free call.", photo: photos.stickyPlanning },
+  { title: "Research & Discovery", body: "Every project starts with research into your industry, audience and competitors, so the site is built for how your business actually sells.", photo: photos.stickyPlanning },
   { title: "Strategy & Planning", body: "Sitemap, keyword and question research, and a content plan for search and AI answers.", photo: photos.whiteboard },
   { title: "Design & Development", body: "High-fidelity designs for every screen, then a fast, accessible build with structured data.", photo: photos.wireframe },
   { title: "Testing & Optimization", body: "Speed, accessibility, SEO and cross-device QA before anything goes live.", photo: photos.dashboardScreen },
@@ -350,10 +395,10 @@ export const about = {
   ],
   storyPhoto: photos.whiteboard,
   story: [
-    "Every project starts with your customers, not a template. We learn who you serve, what they search for and what makes them pick up the phone, then design the shortest path from first click to booked job.",
+    "Every project starts with research into your industry, audience and competitors, not a template. We learn who you serve, what they search for and what makes them pick up the phone, then design the shortest path from first click to booked job.",
     "Behind the design sits a modern, fast codebase with structured data, clean URLs and content written to answer real questions. That is what helps your site rank in Google, appear in AI Overviews and get cited by assistants like ChatGPT and Perplexity.",
     "After launch we stay on: monitoring speed, rankings and conversions, and improving the site as your business and the search landscape change.",
   ],
-  tools: ["Next.js", "React", "WordPress", "Shopify", "Webflow", "Figma", "Google Analytics", "Search Console", "HubSpot", "Vercel", "Cloudflare", "Schema.org"],
+  tools: ["WordPress", "WooCommerce", "Shopify", "Wix", "Squarespace", "Odoo", "React", "Next.js", "HubSpot", "Zoho", "Salesforce", "WhatsApp Business"],
   cta: { before: "Do you have a project", accent: "you'd like to discuss?", link: "Let's talk" },
 };

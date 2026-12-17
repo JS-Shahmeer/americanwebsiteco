@@ -26,7 +26,7 @@ type CmsInput = {
 };
 
 const process: ServiceB["process"] = [
-  { title: "Discovery and", accent: "Planning", body: "We agree goals, pages, features and the plan for SEO and social media from day one." },
+  { title: "Research and", accent: "Planning", body: "We research your industry, audience and competitors, then agree goals, pages, features and the SEO and social plan." },
   { title: "Design and", accent: "Content", body: "We design every page mobile-first in your brand and prepare copy written for customers and search." },
   { title: "Build and", accent: "Testing", body: "We build on the platform, connect your tools and test speed, forms and every device." },
   { title: "Launch and", accent: "Growth", body: "We launch with analytics, SEO basics and social links in place, then help you grow." },
@@ -352,4 +352,40 @@ export const webflow = cms({
   ],
 });
 
-export const cmsPages: ServiceB[] = [wix, squarespace, shopify, wordpress, woocommerce, magento, bigcommerce, webflow];
+export const odoo = cms({
+  slug: "odoo-website-development",
+  platform: "Odoo",
+  kind: "Website Development",
+  metaTitle: "Odoo Website & eCommerce Development Services",
+  metaDescription:
+    "Odoo website and eCommerce development from a certified Odoo partner. American Website Co builds Odoo websites connected to your CRM, inventory and accounting, ready for SEO and social.",
+  lead: "Odoo websites and online stores built on the same system as your CRM, inventory and invoicing, so every lead and order flows straight into your business.",
+  heroPhoto: photos.dashboardScreen,
+  platforms: [
+    { title: "Odoo Website Design", body: "Custom Odoo themes and page layouts in your brand, easy for your team to edit with the Odoo website builder.", icon: "palette" },
+    { title: "Odoo eCommerce", body: "Online stores with live stock, pricelists, variants and payments, all synced with Odoo Sales and Inventory.", icon: "cart" },
+    { title: "CRM & ERP Connection", body: "Forms, quotes, appointments and orders that land in Odoo CRM, Sales and Accounting with no re-typing.", icon: "plug" },
+  ],
+  approachTitle: "A website that runs on your business system",
+  approachBody: [
+    "Because the website runs inside Odoo, leads go straight to your CRM, products and prices come from your catalog and orders create invoices and deliveries automatically.",
+    "We design every page around your customers, add SEO fields and structured data, and keep the theme light so it stays fast on phones.",
+  ],
+  offerings: ["Odoo website design", "Odoo eCommerce", "Custom Odoo themes", "CRM & ERP connection", "SEO fields & schema", "Editor training"],
+  expertisePhoto: photos.laptopStats,
+  expertise: {
+    title: "Odoo websites built to",
+    accent: "sell.",
+    body: [
+      "As a certified Odoo partner, we know how the website, CRM, Sales, Inventory and Accounting apps fit together, so your site uses live business data instead of copies.",
+      "With SEO and social media in the same bundle, your Odoo pages get found on Google and AI assistants, and every enquiry is tracked back to the channel that brought it.",
+    ],
+  },
+  faqs: [
+    { q: "Why build my website on Odoo?", a: "If you already use Odoo, or plan to, a website on Odoo shares the same database. Leads, orders, stock and invoices update automatically with no plugins or syncing between separate systems." },
+    { q: "Is an Odoo website good for SEO?", a: "Yes. Odoo lets you control titles, descriptions, URLs and redirects. We add structured data, fast page layouts and content planned around what your customers search for." },
+    { q: "Can you move my existing website to Odoo?", a: "Yes. We rebuild your pages in Odoo, migrate products and content and redirect old URLs to protect your rankings." },
+  ],
+});
+
+export const cmsPages: ServiceB[] = [wix, squarespace, shopify, wordpress, woocommerce, magento, bigcommerce, webflow, odoo];

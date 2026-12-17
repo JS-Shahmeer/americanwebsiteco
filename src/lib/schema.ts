@@ -1,4 +1,4 @@
-import { faqs, services, site } from "@/content/site";
+import { faqs, partners, services, site } from "@/content/site";
 
 const sameAs = Object.values(site.social).filter(Boolean);
 
@@ -30,9 +30,26 @@ export function siteSchema() {
           "Answer engine optimization",
           "Social media marketing",
           "AI chatbots",
+          "AI voice agents",
+          "WhatsApp AI agents",
           "Business automation",
+          "CRM integration",
+          "ERP implementation",
+          "Odoo",
+          "HubSpot",
+          "Zoho CRM",
+          "Salesforce",
+          "Shopify",
+          "WordPress",
           "Digital marketing",
         ],
+        hasCredential: partners.map((p) => ({
+          "@type": "EducationalOccupationalCredential",
+          name: `${p.name} ${p.tier}`,
+          credentialCategory: "Partner certification",
+          recognizedBy: { "@type": "Organization", name: p.name },
+          ...(p.url ? { url: p.url } : {}),
+        })),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Web services",

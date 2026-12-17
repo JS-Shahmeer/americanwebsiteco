@@ -17,9 +17,9 @@ const roadmap = (accent: string, after: string): ServiceC["blueprint"] => ({
   before: "Our",
   accent,
   after,
-  body: "AI projects work best in small, measurable steps. We start with one clear use case, prove it works with your real data, then roll it out and keep improving it.",
+  body: "AI projects work best in small, measurable steps. We start with research into your industry, audience and competitors, pick one clear use case, prove it works with your real data, then roll it out and keep improving it.",
   steps: [
-    { tab: "Discover & Map", title: "Discover & map", body: "We learn how your team works today, map the tasks and questions that take the most time and pick the use case with the clearest payback.", photo: photos.whiteboard },
+    { tab: "Research & Map", title: "Research & map", body: "We research your industry, audience and competitors, learn how your team works today and pick the use case with the clearest payback.", photo: photos.whiteboard },
     { tab: "Design & Data", title: "Design & data", body: "We design the conversation or workflow, connect your knowledge and systems, and set the rules for what the AI may and may not do.", photo: photos.wireframe },
     { tab: "Build & Test", title: "Build & test", body: "We build a working pilot, test it against real examples and edge cases, and tune it with your team until the answers are right.", photo: photos.code },
     { tab: "Launch & Train", title: "Launch & train", body: "We launch on your website, phone line or tools, train your staff and set up a simple hand-off to a person whenever it is needed.", photo: photos.meetingLaptop },
@@ -54,7 +54,7 @@ export const aiChatbots = ai({
   metaDescription:
     "Custom AI chatbots for US business websites. American Website Co builds chatbots trained on your services that answer questions, capture leads and book appointments 24/7.",
   h1: { before: "AI", accent: "Chatbots" },
-  lead: "Website chatbots trained on your business that answer questions, capture leads and book appointments around the clock.",
+  lead: "Website chatbots trained on your business that answer questions, qualify leads and book appointments around the clock.",
   heroPhoto: photos.ai,
   intro: {
     before: "Answer every visitor,",
@@ -102,7 +102,7 @@ export const aiVoiceAssistants = ai({
   metaDescription:
     "AI voice assistants that answer business calls, book appointments and take messages 24/7. American Website Co builds natural-sounding AI receptionists for US businesses.",
   h1: { before: "AI Voice", accent: "Assistants" },
-  lead: "Natural-sounding AI receptionists that answer calls, book appointments and route callers, so you never miss a customer again.",
+  lead: "Natural-sounding AI receptionists that answer calls, qualify leads and book appointments, so you never miss a customer again.",
   heroPhoto: photos.presentation,
   intro: {
     before: "Never miss",
@@ -123,9 +123,9 @@ export const aiVoiceAssistants = ai({
   featuresBody: "Your voice assistant handles routine calls so your team can focus on the conversations that need them.",
   features: [
     { title: "AI Receptionist", body: "Greets callers, answers common questions and takes messages in a natural, friendly voice.", icon: "phone" },
+    { title: "Lead Qualification", body: "Asks your qualifying questions on every call and sends hot leads to your team or CRM with a summary.", icon: "target" },
     { title: "Appointment Scheduling", body: "Books, reschedules and confirms appointments directly in your calendar or booking system.", icon: "doc" },
     { title: "Call Routing & Transfer", body: "Understands what callers need and transfers urgent or complex calls to the right person.", icon: "flow" },
-    { title: "After-Hours Answering", body: "Handles evening, weekend and holiday calls so no enquiry waits until the next day.", icon: "star" },
     { title: "Outbound Reminders", body: "Automated reminder and follow-up calls that reduce no-shows and bring customers back.", icon: "refresh" },
     { title: "Call Transcripts & Insights", body: "Searchable transcripts and summaries showing why people call and what they ask most.", icon: "chart" },
   ],
@@ -335,4 +335,53 @@ export const aiAgents = ai({
   cta: { before: "Ready to build your", accent: "AI agent?" },
 });
 
-export const aiPages: ServiceC[] = [aiChatbots, aiVoiceAssistants, aiAutomation, aiIntegrations, businessAutomation, aiAgents];
+export const whatsappAgents = ai({
+  slug: "whatsapp-ai-agents",
+  name: "WhatsApp AI Agents",
+  menu: "WhatsApp AI Agents",
+  metaTitle: "WhatsApp AI Agents for Lead Qualification & Booking",
+  metaDescription:
+    "WhatsApp AI agents that reply instantly, qualify leads and book appointments 24/7. American Website Co builds WhatsApp Business agents connected to your CRM and calendar.",
+  h1: { before: "WhatsApp", accent: "AI Agents" },
+  lead: "AI agents on WhatsApp that reply in seconds, qualify leads and book appointments, then pass every conversation to your team and CRM.",
+  heroPhoto: photos.phoneApps,
+  intro: {
+    before: "Meet customers",
+    accent: "where they message",
+    after: "",
+    sub: "WhatsApp Business Platform, click-to-WhatsApp ads and website chat.",
+    body: "Many customers would rather send a WhatsApp message than fill in a form or call. We build WhatsApp AI agents on the official WhatsApp Business Platform, trained on your services, prices and policies. They answer questions instantly, ask your qualifying questions, book appointments into your calendar and send reminders, and they hand the chat to a person whenever it needs a human touch. Every lead and conversation is saved to your CRM.",
+    photo: photos.teamDiverse,
+  },
+  facts: [
+    { value: "Instant replies", label: "Every WhatsApp message answered in seconds, day or night.", wide: true },
+    { value: "Qualified leads", label: "Your questions asked on every chat." },
+    { value: "Bookings", label: "Appointments booked into your calendar." },
+    { value: "CRM sync", label: "Chats and leads saved to HubSpot, Zoho, Salesforce or Odoo.", wide: true },
+  ],
+  featuresTitle: "Reply faster. Qualify every lead. Fill your calendar.",
+  featuresSub: "WhatsApp agents that sell and book",
+  featuresBody: "Each agent follows your script, your rules and your tone, and knows when to bring in a person.",
+  features: [
+    { title: "Instant WhatsApp Replies", body: "Answers questions about services, prices, hours and locations in seconds, in your brand voice.", icon: "chat" },
+    { title: "Lead Qualification", body: "Asks your qualifying questions, scores each lead and alerts your team about the hottest ones.", icon: "target" },
+    { title: "Appointment Booking", body: "Offers available times, books appointments and sends confirmations and reminders on WhatsApp.", icon: "doc" },
+    { title: "CRM & ERP Integration", body: "Creates and updates contacts, deals and notes in HubSpot, Zoho, Salesforce or Odoo.", icon: "plug" },
+    { title: "Click-to-WhatsApp Ads", body: "Agents that reply to leads from Facebook and Instagram ads the moment they message.", icon: "megaphone" },
+    { title: "Human Hand-Off", body: "Passes the chat to your team with the full history whenever a person is needed.", icon: "users" },
+  ],
+  ctaCard: {
+    title: "Ready to turn WhatsApp into a sales channel?",
+    body: "Get a free WhatsApp agent plan showing the questions it would answer, how it qualifies leads and how bookings reach your calendar.",
+    photo: photos.dashboardDark,
+  },
+  roadmapAccent: "roadmap",
+  faqs: [
+    { q: "Do I need a WhatsApp Business account?", a: "Yes. We set up the official WhatsApp Business Platform for your number, including verification and message templates, so your agent is fully compliant." },
+    { q: "Can the WhatsApp agent book appointments?", a: "Yes. It connects to calendars and booking tools, offers open times, books the appointment and sends confirmations and reminders on WhatsApp." },
+    { q: "Can customers still talk to a person?", a: "Yes. Customers can ask for a person at any time, and the agent hands over the chat with the full history so nobody has to repeat themselves." },
+  ],
+  cta: { before: "Ready to launch your", accent: "WhatsApp agent?" },
+});
+
+export const aiPages: ServiceC[] = [aiChatbots, aiVoiceAssistants, whatsappAgents, aiAutomation, aiIntegrations, businessAutomation, aiAgents];

@@ -2,13 +2,15 @@ import { photos, work, type MenuGroup } from "./site";
 import { cmsPages } from "./services-cms";
 import { customPages } from "./services-custom";
 import { aiPages } from "./services-ai";
+import { crmPages } from "./services-crm";
 
 /* ------------------------------------------------------------------ */
 /* Service pages. The site sells Website + SEO + SMM bundles.           */
 /*   Template 1 (a) -> Custom websites (services-custom.ts)              */
 /*   Template 2 (b) -> CMS websites (services-cms.ts)                    */
 /*   Template 3 (c) -> SEO, GEO & AEO, Social Media Marketing and        */
-/*                     AI Solutions (services-ai.ts)                     */
+/*                     AI Solutions (services-ai.ts) and CRM & ERP       */
+/*                     Integrations (services-crm.ts)                    */
 /* Numbers on these pages describe deliverables, not client results.   */
 /* ------------------------------------------------------------------ */
 
@@ -113,7 +115,7 @@ export const seo: ServiceC = {
     after: "to higher rankings",
     body: "SEO works best as a steady, measurable process. Here is how we take you from audit to compounding growth, with clear milestones at every stage.",
     steps: [
-      { tab: "Audit & Research", title: "Audit & research", body: "We audit your site, rankings, competitors and how AI assistants currently describe you, then find the keywords and questions that bring customers.", photo: photos.analytics },
+      { tab: "Audit & Research", title: "Audit & research", body: "We research your industry, audience and competitors, audit your site and how AI assistants describe you, then find the keywords and questions that bring customers.", photo: photos.analytics },
       { tab: "Technical Fixes", title: "Technical fixes", body: "We fix speed, indexing, broken links and structured data so every important page can be crawled, understood and ranked.", photo: photos.code },
       { tab: "Content & GEO", title: "Content & GEO", body: "We improve key pages and publish question-led content that answers what your customers ask, in a format AI tools can cite.", photo: photos.wireframe },
       { tab: "Local & Authority", title: "Local & authority", body: "We optimize your Google Business Profile, build consistent citations and earn genuine links that prove you are trusted locally.", photo: photos.meetingLaptop },
@@ -182,7 +184,7 @@ export const socialMedia: ServiceC = {
     after: "for social growth",
     body: "A clear monthly rhythm, from planning to reporting, so your social channels stay active, on brand and focused on results.",
     steps: [
-      { tab: "Audit & Strategy", title: "Audit & strategy", body: "We review your profiles, competitors and audience, then set goals, platforms and content pillars.", photo: photos.whiteboard },
+      { tab: "Audit & Strategy", title: "Audit & strategy", body: "We research your industry, audience and competitors, review your profiles, then set goals, platforms and content pillars.", photo: photos.whiteboard },
       { tab: "Content Calendar", title: "Content calendar", body: "Each month you get a calendar of posts, reels and stories to approve before anything goes live.", photo: photos.stickyPlanning },
       { tab: "Create & Publish", title: "Create & publish", body: "We design, write and schedule content in your brand style, then engage with your community every day.", photo: photos.brandingMockup },
       { tab: "Ads & Retargeting", title: "Ads & retargeting", body: "We launch paid campaigns to reach new buyers and bring back website visitors who did not enquire yet.", photo: photos.laptopStats },
@@ -204,13 +206,14 @@ export const socialMedia: ServiceC = {
   cta: { before: "Ready to grow on", accent: "social media?" },
 };
 
-export const servicePages: ServicePage[] = [...cmsPages, ...customPages, ...aiPages, seo, socialMedia];
+export const servicePages: ServicePage[] = [...cmsPages, ...customPages, ...aiPages, ...crmPages, seo, socialMedia];
 
 /** Services menu, footer and overview are built from these groups. */
 export const serviceGroups = [
   { id: "cms", title: "CMS Websites", form: "CMS website", blurb: "Easy-to-manage websites and online stores on the platform that suits your business.", pages: cmsPages },
   { id: "custom", title: "Custom Websites", form: "Custom website", blurb: "Fast, fully custom websites and web apps built with modern frameworks.", pages: customPages },
-  { id: "ai", title: "AI Solutions", form: "AI solutions", blurb: "Chatbots, voice assistants, automation and AI agents that save time and win customers.", pages: aiPages },
+  { id: "ai", title: "AI Solutions", form: "AI solutions", blurb: "Chatbots, voice and WhatsApp agents that qualify leads and book appointments, plus automation.", pages: aiPages },
+  { id: "crm", title: "CRM & ERP Integrations", form: "CRM / ERP integration", blurb: "Odoo, HubSpot, Zoho and Salesforce set up and connected to your website.", pages: crmPages },
   { id: "seo", title: "SEO", form: "SEO, GEO & AEO", blurb: "Rank on Google, Google Maps and AI assistants like ChatGPT.", pages: [seo] },
   { id: "smm", title: "Social Media Marketing", form: "Social media marketing", blurb: "Content, community and paid social that sends buyers to your website.", pages: [socialMedia] },
 ] as const;
