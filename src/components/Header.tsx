@@ -84,7 +84,7 @@ export function Header({ menu }: { menu: MenuGroup[] }) {
                                 >
                                   {g.title}
                                 </Link>
-                                <ul className={`mt-3 grid gap-x-4 ${g.items.length > 6 ? "grid-cols-2" : ""}`}>
+                                <ul className={`mt-3 grid gap-x-4 ${g.items.length > 7 ? "grid-cols-2" : ""}`}>
                                   {g.items.map((c) => (
                                     <li key={c.href}>
                                       <Link

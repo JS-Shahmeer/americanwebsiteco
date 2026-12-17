@@ -18,7 +18,7 @@ for (const path of ["/", "/about"]) {
 test("organization schema lists partner credentials and CRM skills", async ({ page }) => {
   await page.goto("/");
   const org = await page.locator('script[type="application/ld+json"]').evaluateAll((els) =>
-    els.flatMap((e) => JSON.parse(e.textContent || "{}")["@graph"] ?? []).find((n: { "@type": string }) => n["@type"] === "Organization"),
+    els.flatMap((e) => JSON.parse(e.textContent || "{}")["@graph"] ?? []).find((n: { "@type": string | string[] }) => [n["@type"]].flat().includes("Organization")),
   );
   expect(org.hasCredential.map((c: { name: string }) => c.name)).toEqual(["Shopify Certified Partner", "Odoo Certified Partner", "Zoho Advanced Partner", "Microsoft Gold Partner"]);
   expect(org.knowsAbout).toEqual(expect.arrayContaining(["Odoo", "HubSpot", "Zoho CRM", "Salesforce", "WhatsApp AI agents"]));
