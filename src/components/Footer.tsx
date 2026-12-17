@@ -11,8 +11,8 @@ const otherMenus = serviceMenu.filter((g) => g !== cmsMenu && g !== aiMenu);
 export function Footer() {
   return (
     <footer className="border-t border-hairline bg-band pb-24 text-paper">
-      <div className="container-x grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
-        <div className="space-y-5">
+      <div className="container-x grid grid-cols-2 gap-x-6 gap-y-12 py-16 md:grid-cols-4 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
+        <div className="col-span-2 space-y-5 md:col-span-4 lg:col-span-1">
           <Logo />
           <p className="max-w-xs text-sm leading-relaxed text-dim">{site.tagline}</p>
           <address className="space-y-2 text-sm not-italic">

@@ -45,4 +45,5 @@ Use the [website cost calculator](https://americanwebsiteco.com/website-calculat
 - [Sitemap](https://americanwebsiteco.com/sitemap.xml)
 
 ## Contact
+- [Contact page](https://americanwebsiteco.com/contact): free proposal form, phone and email.
 - Email: hello@americanwebsiteco.com
