@@ -235,28 +235,6 @@ export const counters = [
   { value: "13", label: "Platforms We Build On" },
 ];
 
-// PLACEHOLDER: sample portfolio tiles. Replace with real client work.
-// PLACEHOLDER: sample portfolio items. Swap in real client projects (title, type, screenshot) before launch.
-export const work = [
-  { title: "Dental Clinic Website", category: "Web Design", photo: photos.dental },
-  { title: "Law Firm Lead Engine", category: "Web Design", photo: photos.law },
-  { title: "Restaurant Ordering Site", category: "E-commerce", photo: photos.restaurant },
-  { title: "Dealership Inventory Site", category: "Web Development", photo: photos.car },
-  { title: "Real Estate Listings Portal", category: "Web Development", photo: photos.realEstate },
-  { title: "SaaS Analytics Dashboard", category: "UI / UX", photo: photos.dashboardDark },
-  { title: "Brand Identity System", category: "Branding", photo: photos.brandingMockup },
-  { title: "Mobile Booking App", category: "UI / UX", photo: photos.phoneApps },
-  { title: "Local SEO Growth Campaign", category: "SEO & GEO", photo: photos.analytics },
-  { title: "Agency Website Redesign", category: "Web Design", photo: photos.webDesign },
-];
-
-// PLACEHOLDER: sample case studies.
-export const caseStudies = [
-  { badge: "+180% Leads", sector: "Dental", title: "Filling a dental practice's calendar from local search.", photo: photos.dental },
-  { badge: "Top 3 Rankings", sector: "Legal", title: "Owning competitive legal search terms in the metro area.", photo: photos.law },
-  { badge: "2× Online Orders", sector: "Hospitality", title: "Launching direct online ordering for a family restaurant.", photo: photos.restaurant },
-];
-
 // PLACEHOLDER: sample prices for the Plans page module. Confirm before launch.
 export const pricing = [
   {

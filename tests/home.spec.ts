@@ -128,7 +128,7 @@ test("work section pins the giant word and lists every project", async ({ page }
   await expect(word).toHaveText("Work");
   const sticky = await word.evaluate((el) => getComputedStyle(el.parentElement!).position);
   expect(sticky).toBe("sticky");
-  await expect(page.locator("#work article")).toHaveCount(10);
+  await expect(page.locator("#work article")).toHaveCount(8);
   await expect(page.locator("#work").getByRole("link", { name: /View all\s*projects/ })).toBeVisible();
 });
 

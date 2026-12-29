@@ -1,5 +1,6 @@
+import { featuredCases, industryLabel } from "@/content/case-studies";
 import Link from "next/link";
-import { caseStudies, counters, faqs, partners, site, steps, testimonials } from "@/content/site";
+import { counters, faqs, partners, site, steps, testimonials } from "@/content/site";
 import { BrandLogo } from "@/components/BrandLogo";
 import { Photo } from "@/components/Photo";
 import { ContactForm } from "./ContactForm";
@@ -70,26 +71,25 @@ export function CaseStudies() {
     <section aria-labelledby="cases-title" className="section">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <Heading id="cases-title" before="Work that moved the" accent="needle." />
+          <Heading id="cases-title" before="Recent" accent="case studies." />
           <Link href="/case-studies" className="btn-ghost shrink-0 self-start md:self-auto">All case studies <Arrow /></Link>
         </div>
         <ul className="mt-14 grid gap-5 md:grid-cols-3">
-          {caseStudies.map((c) => (
-            <li key={c.title}>
-              <article className="group relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-hairline">
-                <Photo id={c.photo} alt={`${c.sector} case study`} sizes="(min-width: 768px) 33vw, 100vw" className="transition duration-700 group-hover:scale-105" />
+          {featuredCases.map((c) => (
+            <li key={c.slug}>
+              <Link href={`/case-studies/${c.slug}`} className="group relative block aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-hairline">
+                <Photo id={c.images[0].src} alt={`${c.name} website design`} sizes="(min-width: 768px) 33vw, 100vw" className="object-top transition duration-700 group-hover:scale-105" />
                 <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-                <span className="absolute top-4 left-4 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-on-brand">{c.badge}</span>
+                <span className="absolute top-4 left-4 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-on-brand">{industryLabel(c.industry)}</span>
                 <div className="absolute inset-x-0 bottom-0 p-6">
-                  <p className="font-mono text-[11px] tracking-[0.2em] text-brand uppercase">{c.sector}</p>
-                  <h3 className="mt-2 text-xl leading-snug font-bold">{c.title}</h3>
-                  <span className="mt-4 inline-flex items-center gap-2 text-sm text-paper/80">Read case study <Arrow /></span>
+                  <p className="font-mono text-[11px] tracking-[0.2em] text-brand uppercase">{c.name}</p>
+                  <h3 className="mt-2 text-xl leading-snug font-bold text-white">{c.title}</h3>
+                  <span className="mt-4 inline-flex items-center gap-2 text-sm text-white/80">Read case study <Arrow /></span>
                 </div>
-              </article>
+              </Link>
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-xs text-dim">Sample case studies shown for layout.</p>
       </div>
     </section>
   );

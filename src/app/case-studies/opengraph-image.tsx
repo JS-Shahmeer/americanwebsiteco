@@ -5,5 +5,5 @@ export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
-  return ogImage({ eyebrow: "Case studies", title: "Websites, SEO and AI", accent: "in action." });
+  return ogImage({ eyebrow: "Case studies", title: "Websites we designed", accent: "and built." });
 }
