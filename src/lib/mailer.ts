@@ -3,7 +3,7 @@ import nodemailer from "nodemailer";
 /**
  * SMTP settings come from environment variables (set them in Vercel > Project > Settings > Environment Variables).
  * Defaults match Hostinger Email: smtp.hostinger.com, port 465, SSL.
- *   SMTP_USER     full mailbox address, e.g. hello@americanwebsiteco.com (required)
+ *   SMTP_USER     full mailbox address, e.g. info@americanwebsiteco.com (required)
  *   SMTP_PASS     that mailbox's password (required)
  *   SMTP_HOST     default smtp.hostinger.com
  *   SMTP_PORT     default 465 (use 587 for STARTTLS)
