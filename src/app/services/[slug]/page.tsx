@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { servicePages } from "@/content/services";
+import { layoutOf } from "@/content/service-layouts";
 import { serviceMetadata } from "@/components/services/meta";
-import { TemplateA } from "@/components/services/TemplateA";
-import { TemplateB } from "@/components/services/TemplateB";
-import { TemplateC } from "@/components/services/TemplateC";
-import { RelatedArticles } from "@/components/inner/RelatedArticles";
+import { LayoutA } from "@/components/services/LayoutA";
+import { LayoutB } from "@/components/services/LayoutB";
+import { LayoutC } from "@/components/services/LayoutC";
 
 const find = (slug: string) => servicePages.find((s) => s.slug === slug);
 
@@ -21,10 +21,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const svc = find((await params).slug);
   if (!svc) notFound();
-  return (
-    <>
-      {svc.template === "a" ? <TemplateA svc={svc} /> : svc.template === "b" ? <TemplateB svc={svc} /> : <TemplateC svc={svc} />}
-      <RelatedArticles href={`/services/${svc.slug}`} />
-    </>
-  );
+  if (svc.template !== "c") return <LayoutA svc={svc} />;
+  return layoutOf(svc) === "b" ? <LayoutB svc={svc} /> : <LayoutC svc={svc} />;
 }
