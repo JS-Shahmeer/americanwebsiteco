@@ -234,15 +234,6 @@ export const counters = [
   { value: "13", label: "Platforms We Build On" },
 ];
 
-/** Capability tabs: doubles as a keyword map for SEO. */
-export const capabilityTabs = [
-  { tab: "Web Design", items: ["Custom Website Design", "Website Redesign", "Landing Page Design", "E-commerce Website Design", "CMS Website Design", "Mobile UI / UX"] },
-  { tab: "Web Development", items: ["Next.js Development", "WordPress Development", "Shopify Development", "Headless CMS", "Web Applications", "API Integrations"] },
-  { tab: "Graphic Design", items: ["Logo Design", "Brand Identity", "Brand Guidelines", "Social Media Graphics", "Print & Collateral", "Pitch Decks"] },
-  { tab: "SEO, GEO & AEO", items: ["Technical SEO", "Local SEO", "Schema Markup", "AI Overview Optimization", "Answer Engine Content", "Google Business Profile"] },
-  { tab: "AI Solutions", items: ["AI Chat Assistants", "Lead Qualification Bots", "Workflow Automation", "CRM Integrations", "AI Content Systems", "Analytics Dashboards"] },
-];
-
 // PLACEHOLDER: sample portfolio tiles. Replace with real client work.
 // PLACEHOLDER: sample portfolio items. Swap in real client projects (title, type, screenshot) before launch.
 export const work = [
@@ -304,6 +295,15 @@ export const testimonials = [
   { quote: "Clear pricing, no surprises, and real people answering the phone. The best agency experience we have had.", name: "Sample client", role: "Founder, home services" },
   { quote: "Our online orders went up within weeks. The site is simple to update and looks great on phones.", name: "Sample client", role: "Owner, restaurant" },
 ];
+
+/** Extra copy for the home "vision" block (owner asked for more text, 2026-12-29). */
+export const aboutMore = {
+  paragraphs: [
+    "Every project starts with research into your industry, your audience and your competitors, so the plan is built around how your business actually wins customers. From there one team handles design, development, SEO and launch, so nothing gets lost between agencies.",
+    "We build on the platform that fits you, from WordPress, Shopify, Wix and Squarespace to Odoo and custom React or Next.js, and connect it to the CRM and tools you already use.",
+  ],
+  points: ["Research before design", "Mobile-first and fast to load", "Built for Google and AI answers", "You own your site and content"],
+};
 
 /** Question-and-answer content: powers the visible FAQ and FAQPage schema (AEO). */
 export const faqs = [
