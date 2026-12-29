@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { caseStudies, counters, faqs, site, steps, testimonials } from "@/content/site";
+import { caseStudies, counters, faqs, partners, site, steps, testimonials } from "@/content/site";
+import { BrandLogo } from "@/components/BrandLogo";
 import { Photo } from "@/components/Photo";
 import { ContactForm } from "./ContactForm";
 import { Arrow, Heading } from "./ui";
@@ -132,7 +133,23 @@ export function Faq() {
   return (
     <section id="faq" aria-labelledby="faq-title" className="section theme-light">
       <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr]">
-        <Heading id="faq-title" before="Questions," accent="answered." lead="Straight answers about cost, timelines, SEO, GEO and AEO." />
+        <div>
+          <Heading id="faq-title" before="Questions," accent="answered." lead="Straight answers about cost, timelines, SEO, GEO and AEO." />
+          <div className="mt-10 border-t border-hairline pt-8">
+            <h3 id="certs-title" className="text-sm font-semibold">Certifications & partnerships</h3>
+            <ul aria-labelledby="certs-title" className="mt-4 grid grid-cols-2 gap-3">
+              {partners.map((p) => (
+                <li key={p.id} className="card flex items-center gap-3 p-3">
+                  <BrandLogo id={p.id} className="size-11 border border-hairline" />
+                  <span className="min-w-0">
+                    <span className="block font-display font-bold">{p.name}</span>
+                    <span className="block text-[11px] leading-tight font-semibold tracking-[0.08em] text-dim uppercase">{p.tier}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
         <div className="space-y-3">
           {faqs.map((f, i) => (
             <details key={f.q} className="group card px-6" open={i === 0}>

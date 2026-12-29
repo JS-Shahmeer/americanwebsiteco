@@ -57,10 +57,17 @@ test.describe("Home page", () => {
     await expect(page.getByText(/one-page site usually takes/)).toBeVisible();
   });
 
-  test("tabs switch capability panels", async ({ page }) => {
+  test("home feedback: about copy, services heading, testimonials after counters, certifications by FAQ", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("tablist", { name: "Capabilities" }).getByRole("tab", { name: "AI Solutions" }).click();
-    await expect(page.getByRole("tabpanel", { name: "AI Solutions" })).toBeVisible();
+    await expect(page.locator("section[aria-labelledby=vision-title]").getByRole("link", { name: "About us" })).toHaveClass(/btn-primary/);
+    await expect(page.getByText("Research before design")).toBeVisible();
+    await expect(page.locator("#services-title")).toContainText("Services that sell");
+    await expect(page.getByRole("tablist", { name: "Capabilities" })).toHaveCount(0);
+    const order = await page.evaluate(() => [...document.querySelectorAll("main > section, main section")].map((s) => s.getAttribute("aria-labelledby") ?? s.getAttribute("aria-label")));
+    expect(order.indexOf("testimonials-title")).toBe(order.indexOf("Results in numbers") + 1);
+    const certs = page.getByRole("list", { name: "Certifications & partnerships" });
+    await expect(certs.getByRole("listitem")).toHaveCount(4);
+    await expect(certs.getByRole("img", { name: "Microsoft logo" })).toBeVisible();
   });
 
   test("contact form validates required fields", async ({ page }) => {

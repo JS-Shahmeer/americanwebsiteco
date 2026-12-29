@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { photos, rollWords, strategies, values, valuesIntro, whyUs } from "@/content/site";
+import { aboutMore, photos, rollWords, strategies, values, valuesIntro, whyUs } from "@/content/site";
 import { Photo } from "@/components/Photo";
 import { ServicesMarquee } from "./ServicesMarquee";
 import { Arrow, Check, Heading } from "./ui";
@@ -76,7 +76,20 @@ export function About() {
             after="to execution."
             lead="American Website Co is a web design and development agency for small and growing US businesses. We plan, design, build and optimize websites that are easy to find on search engines, easy to quote for AI assistants, and easy for your customers to buy from."
           />
-          <Link href="/about" className="btn-ghost mt-8">About us <Arrow /></Link>
+          <div className="mt-5 space-y-4 leading-relaxed text-dim">
+            {aboutMore.paragraphs.map((p) => (
+              <p key={p.slice(0, 24)}>{p}</p>
+            ))}
+          </div>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            {aboutMore.points.map((p) => (
+              <li key={p} className="flex items-start gap-2.5 text-sm font-medium">
+                <span aria-hidden="true" className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand text-[11px] font-bold text-on-brand">✓</span>
+                {p}
+              </li>
+            ))}
+          </ul>
+          <Link href="/about" className="btn-primary mt-8">About us <Arrow /></Link>
         </div>
       </div>
     </section>
@@ -88,14 +101,14 @@ export function Services() {
   return (
     <section id="services" aria-labelledby="services-title" className="section relative overflow-hidden bg-band">
       <div className="container-x">
-        <Heading id="services-title" before="Design that sells" accent="without" after="compromise." center />
+        <Heading id="services-title" before="Services that sell" accent="without" after="compromise." center />
       </div>
 
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 overflow-hidden">
         <div className="flex w-max animate-marquee-slow">
           {[0, 1].map((k) => (
             <span key={k} className="outline-text pr-16 font-display text-[9rem] leading-none font-bold whitespace-nowrap sm:text-[14rem]">
-              Design that sells without compromise ·
+              Services that sell without compromise ·
             </span>
           ))}
         </div>
