@@ -3,6 +3,7 @@ import { site } from "@/content/site";
 import { servicePages } from "@/content/services";
 import { categories } from "@/content/service-categories";
 import { articles } from "@/content/blog";
+import { caseStudies } from "@/content/case-studies";
 
 // Add each new module's routes here as it ships.
 const routes: { path: string; priority: number }[] = [
@@ -15,6 +16,7 @@ const routes: { path: string; priority: number }[] = [
   { path: "/terms", priority: 0.3 },
   { path: "/refund-policy", priority: 0.3 },
   { path: "/case-studies", priority: 0.7 },
+  ...caseStudies.map((c) => ({ path: `/case-studies/${c.slug}`, priority: 0.6 })),
   { path: "/blog", priority: 0.7 },
   ...articles.map((a) => ({ path: `/blog/${a.slug}`, priority: 0.6 })),
   { path: "/reviews", priority: 0.6 },

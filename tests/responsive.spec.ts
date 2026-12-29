@@ -18,6 +18,7 @@ const pages = [
   "/terms",
   "/refund-policy",
   "/case-studies",
+  "/case-studies/melt-burger-bar",
   "/blog",
   "/blog/what-are-seo-geo-and-aeo",
   "/blog/how-much-does-a-small-business-website-cost",

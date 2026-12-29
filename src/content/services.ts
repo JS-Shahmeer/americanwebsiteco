@@ -1,4 +1,4 @@
-import { photos, work, type MenuGroup } from "./site";
+import { photos, type MenuGroup } from "./site";
 import { cmsPages, wix, squarespace, wordpress, webflow, odoo, shopify, woocommerce, magento, bigcommerce } from "./services-cms";
 import { customPages } from "./services-custom";
 import { aiPages } from "./services-ai";
@@ -252,9 +252,6 @@ export const bundle = {
     { title: "Social Media", body: "Content, community and ads that send buyers to your new site.", icon: "megaphone" },
   ],
 };
-
-/** Sample projects shown on Template 2 pages (same PLACEHOLDER items as the homepage Work section). */
-export const portfolio = work;
 
 export const servicesIndex = {
   metaTitle: "Services | CMS & Custom Websites, SEO and Social Media",

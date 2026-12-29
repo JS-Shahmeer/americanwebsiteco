@@ -34,7 +34,6 @@ export default function CaseStudiesPage() {
       <section aria-label="Projects" className="pb-24 md:pb-32">
         <div className="container-x">
           <CaseStudyGrid studies={caseStudies} />
-          <p className="mt-14 text-xs text-dim">{page.note}</p>
         </div>
       </section>
 
@@ -52,7 +51,7 @@ export default function CaseStudiesPage() {
           publisher: { "@id": organizationId },
           mainEntity: {
             "@type": "ItemList",
-            itemListElement: caseStudies.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.title, url: `${site.url}/case-studies#${s.slug}` })),
+            itemListElement: caseStudies.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, url: `${site.url}/case-studies/${s.slug}` })),
           },
         }}
       />
