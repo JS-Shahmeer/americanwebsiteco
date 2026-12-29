@@ -11,11 +11,17 @@ test("sticky Request Proposal opens the popup form on an inner page", async ({ p
   const dialog = page.getByRole("dialog", { name: "Let's talk." });
   await expect(dialog).toBeVisible();
   const form = dialog.getByRole("form", { name: "Project enquiry" });
-  for (const label of ["Full name", "Email", "Phone (optional)", "Service", "Project details"]) {
+  for (const label of ["Full name", "Email", "Phone (optional)", "Project details"]) {
     await expect(form.getByLabel(label)).toBeVisible();
   }
+  await expect(form.getByRole("combobox", { name: /^Service/ })).toBeVisible();
   // Service pages preselect their own service.
-  await expect(form.getByLabel("Service")).toHaveValue("SEO, GEO & AEO");
+  await expect(form.getByRole("combobox", { name: /^Service/ })).toHaveValue("SEO, GEO & AEO");
+  // Optional SMS consent with the company name and a privacy link, unticked by default.
+  const sms = form.getByRole("checkbox", { name: /receive communications by text message/ });
+  await expect(sms).not.toBeChecked();
+  await expect(form).toContainText("appointment scheduling from American Website Co");
+  await expect(form.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/privacy-policy#text-messages");
   // Required fields are validated before sending.
   await form.getByRole("button", { name: "Send my enquiry" }).click();
   await expect(dialog).toBeVisible();

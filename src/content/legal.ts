@@ -21,7 +21,7 @@ export type LegalPage = {
 
 const company = site.legalName;
 const email = site.email;
-const updated = "2026-12-17";
+const updated = "2026-12-29";
 
 export const privacyPolicy: LegalPage = {
   slug: "privacy-policy",
@@ -58,7 +58,15 @@ export const privacyPolicy: LegalPage = {
       id: "contact-form",
       title: "Our contact form",
       body: [
-        "When you send the enquiry form on this website, it opens your own email app with your message ready to send to us. Your details are not stored on our website; we only receive them once you send the email.",
+        "When you send the enquiry form on this website, your details are emailed to our team so we can reply. They are not stored in a database on this website.",
+      ],
+    },
+    {
+      id: "text-messages",
+      title: "Text messages",
+      body: [
+        `If you tick the text message box on our form, ${company} may text you about project updates, service information and appointment scheduling. Message frequency varies, and message and data rates may apply. Reply STOP to opt out at any time, or HELP for more information. Agreeing to texts is not a condition of working with us.`,
+        "We do not sell, rent or share your mobile number or text message consent with third parties or affiliates for their marketing purposes. Mobile information is shared only with the providers that deliver our messages.",
       ],
     },
     {

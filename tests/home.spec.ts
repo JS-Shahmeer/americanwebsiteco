@@ -68,6 +68,8 @@ test.describe("Home page", () => {
     const certs = page.getByRole("list", { name: "Certifications & partnerships" });
     await expect(certs.getByRole("listitem")).toHaveCount(4);
     await expect(certs.getByRole("img", { name: "Microsoft logo" })).toBeVisible();
+    await expect(page.getByText("Ideas engineered into")).toHaveCount(0);
+    await expect(page.locator("#contact").getByRole("checkbox", { name: /text message/ })).toBeVisible();
   });
 
   test("contact form validates required fields", async ({ page }) => {
