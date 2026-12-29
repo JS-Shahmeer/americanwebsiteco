@@ -18,7 +18,7 @@ export const site = {
     "American Website Co is a US agency that bundles website design, SEO (with GEO and AEO) and social media marketing in one plan for small and growing businesses, plus AI chatbots, voice and WhatsApp agents, and CRM and ERP integration with Odoo, HubSpot, Zoho and Salesforce.",
   phone: "+1 (000) 000-0000", // PLACEHOLDER
   phoneHref: "tel:+10000000000", // PLACEHOLDER
-  email: "info@americanwebsiteco.com", // PLACEHOLDER
+  email: "contact@americanwebsiteco.com", // PLACEHOLDER
   address: { locality: "United States", region: "", country: "US" }, // PLACEHOLDER
   hours: "Mon to Fri, 9:00 AM to 6:00 PM ET", // PLACEHOLDER
   social: {
