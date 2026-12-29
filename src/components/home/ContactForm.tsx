@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { site } from "@/content/site";
 
 /**
@@ -78,6 +79,17 @@ export function ContactForm({ bare = false, service = serviceOptions[0], title =
           <textarea ref={message} name="message" required rows={4} className={input} placeholder="Tell us about your business and what you need." />
         </label>
       </div>
+      <label className="mt-5 flex items-start gap-3 text-xs leading-relaxed text-dim">
+        <input type="checkbox" name="smsConsent" value="yes" className="mt-0.5 size-4 shrink-0 accent-[var(--color-brand)]" />
+        <span>
+          I agree to receive communications by text message regarding project updates, service information and appointment scheduling from {site.legalName}. You
+          may opt out by replying STOP or ask for more information by replying HELP. Message frequency varies. Message and data rates may apply. You may review our{" "}
+          <Link href="/privacy-policy#text-messages" className="font-semibold text-[var(--color-brand)] underline-offset-2 hover:underline">
+            Privacy Policy
+          </Link>{" "}
+          to learn how your data is used.
+        </span>
+      </label>
       {/* Honeypot for bots: hidden from people and assistive tech. */}
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px opacity-0" />
       <button type="submit" disabled={state === "sending"} className="btn-primary mt-6 w-full disabled:opacity-60">

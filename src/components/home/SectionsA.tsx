@@ -23,33 +23,6 @@ export function RollBand() {
   );
 }
 
-/** "Ideas engineered into growth" card + "Bringing your vision to reality" photo collage. */
-export function Intro() {
-  return (
-    <section aria-labelledby="intro-title" className="section relative overflow-hidden">
-      <div className="container-x">
-        <div className="relative overflow-hidden rounded-[2rem] border border-brand/20 bg-gradient-to-br from-[var(--brand-tint)] via-[#0a0a0a] to-black p-8 sm:p-14 lg:p-20">
-          <div aria-hidden="true" className="absolute -top-16 -right-16 size-36 rotate-12 sm:-top-10 sm:-right-10 rounded-[2rem] bg-gradient-to-br from-brand-2 to-brand-3 opacity-80 sm:size-64" />
-          <div aria-hidden="true" className="absolute -bottom-16 left-1/3 hidden size-40 sm:block -rotate-12 rounded-[2rem] bg-gradient-to-br from-brand-2 to-brand-3 opacity-50" />
-          <div className="relative max-w-2xl">
-            <h2 id="intro-title" className="text-4xl leading-[1.02] font-bold sm:text-6xl lg:text-7xl">
-              Ideas engineered into <span className="accent">growth.</span>
-            </h2>
-            <p className="mt-6 max-w-lg text-lg text-paper/75">
-              Websites, apps, SEO and brands: one senior team taking you from first sketch to shipped, ranked and scaling.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="#contact" className="btn-primary">Start a project <Arrow /></Link>
-              <Link href="#work" className="btn-ghost">See our work</Link>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-  );
-}
-
 /** "Bringing your vision to reality": white band with photo collage (deswave about area). */
 export function About() {
   return (

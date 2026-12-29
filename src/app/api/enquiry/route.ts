@@ -47,6 +47,7 @@ export async function POST(request: Request) {
     ["Email", data.email],
     ["Phone", data.phone || "-"],
     ["Service", data.service || "-"],
+    ["Text message consent", body.smsConsent === "yes" ? "Yes" : "No"],
     ["Sent from", data.page || "-"],
   ];
   const text = `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${data.message}`;
