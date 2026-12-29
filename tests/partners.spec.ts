@@ -7,6 +7,7 @@ for (const path of ["/", "/about"]) {
     await expect(section.getByRole("heading", { level: 2 })).toContainText("Certified partners");
     const badges = section.getByRole("list", { name: "Partner certifications" }).getByRole("listitem");
     await expect(badges).toHaveCount(4);
+    for (const n of ["Shopify", "Odoo", "Zoho", "Microsoft"]) await expect(section.getByRole("img", { name: `${n} logo` })).toBeVisible();
     for (const t of ["Shopify", "Odoo", "Zoho", "Microsoft", "Advanced Partner", "Gold Partner"]) await expect(section.getByText(t, { exact: true }).first()).toBeVisible();
     await expect(section).toContainText("certified Shopify, Odoo, Zoho Advanced and Microsoft Gold partner");
     await expect(section).toContainText("research into your industry, audience and competitors");
