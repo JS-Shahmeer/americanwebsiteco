@@ -1,4 +1,4 @@
-import { photos } from "./site";
+import { visuals } from "./visuals";
 import { serviceGroups, type ServicePage } from "./services";
 import { customTiers, storeTiers, websiteTiers, type Tier } from "./service-layouts";
 
@@ -42,7 +42,7 @@ export const categories: Category[] = [
     lead: "Easy-to-manage websites on the platform that suits your business, designed mobile-first, set up for SEO from launch day and simple for your team to edit.",
     bullets: ["Websites from $299", "Fixed, itemised quotes", "You own your site"],
     includes: ["Mobile-first design, built to load fast", "SEO, GEO & AEO basics from launch day", "Contact forms and analytics set up", "Training so your team can edit pages", "One dedicated contact, weekly updates"],
-    photo: photos.webDesign,
+    photo: visuals["services-category-websites"],
     cards: { style: "platform", title: { before: "Choose your", accent: "platform" }, sub: "Every platform we build on, with who it suits best. Not sure? We'll recommend one on a free call." },
     compare: {
       title: { before: "Which platform is", accent: "right for me?" },
@@ -76,7 +76,7 @@ export const categories: Category[] = [
     lead: "Fast product pages, smooth checkout and stores built to rank, on the ecommerce platform that fits your catalog, team and growth plans.",
     bullets: ["Online stores from $999", "SEO-safe migrations", "You own your store"],
     includes: ["Mobile-first theme, built to load fast", "Product, collection and checkout setup", "Payments, shipping and taxes configured", "Product schema and SEO from launch day", "Training and launch support"],
-    photo: photos.phoneApps,
+    photo: visuals["services-category-online-stores"],
     cards: { style: "platform", title: { before: "Choose your", accent: "store platform" }, sub: "Fast product pages and smooth checkout on every platform." },
     compare: {
       title: { before: "Which store platform", accent: "fits you?" },
@@ -109,7 +109,7 @@ export const categories: Category[] = [
     lead: "Fast marketing sites, customer portals, dashboards and business apps, built with modern frameworks and handed over with code you own.",
     bullets: ["Fixed quote after a 15-min call", "100% code ownership", "Built to rank and load fast"],
     includes: ["Custom design, server-rendered for speed", "Technical SEO and schema built in", "Secure logins, roles and integrations", "Tests and code reviews on every release", "Your repository, your hosting accounts"],
-    photo: photos.code,
+    photo: visuals["services-category-custom-builds"],
     cards: { style: "custom", title: { before: "Named by", accent: "what you get" }, sub: "Pick the outcome you need. The tech is in the tags." },
     compare: {
       title: { before: "Which framework", accent: "fits the job?" },
@@ -141,7 +141,7 @@ export const categories: Category[] = [
     lead: "Chatbots, voice and WhatsApp agents that answer, qualify and book around the clock, plus automation that takes repetitive work off your team.",
     bullets: ["Free AI plan for your business", "Human hand-off built in", "Connected to your CRM"],
     includes: ["Research into your industry and customers", "Trained only on information you approve", "Hand-off to a person when it's unsure", "Connected to your calendar and CRM", "Monthly review and tuning"],
-    photo: photos.ai,
+    photo: visuals["services-category-ai-appointments"],
     cards: { style: "ai", title: { before: "Our AI", accent: "solutions" }, sub: "Agents that answer, qualify and book, then hand every conversation to your team and CRM." },
     compare: {
       title: { before: "Which AI tool", accent: "do I need?" },
@@ -181,7 +181,7 @@ export const categories: Category[] = [
     lead: "Odoo, HubSpot, Zoho and Salesforce set up for how you sell, and connected to your website, store, chat and AI agents.",
     bullets: ["Odoo Certified Partner", "Zoho Advanced Partner", "Clean, tested migrations"],
     includes: ["Research into how your team sells today", "Pipelines, fields and automations set up", "Website, store and chat connected", "Existing data cleaned and migrated", "Role-based training for your team"],
-    photo: photos.teamTable,
+    photo: visuals["services-category-crm-erp"],
     cards: { style: "crm", title: { before: "Systems we", accent: "connect" }, sub: "Set up and connected to your website, so every lead and order lands in one place." },
     compare: {
       title: { before: "Which system", accent: "suits you?" },

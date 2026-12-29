@@ -1,3 +1,4 @@
+import { visuals } from "@/content/visuals";
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 import { articles, blogIndex } from "@/content/blog";
@@ -33,7 +34,7 @@ export default function BlogPage() {
 
       <section aria-label="Latest articles" className="pb-13 md:pb-16">
         <div className="container-x">
-          <ArticleCard article={featured} featured />
+          <ArticleCard article={{ ...featured, photo: visuals["blog-featured-article"], photoAlt: "Reading a business guide" }} featured />
           <ul className="mt-20 grid gap-x-8 gap-y-16 border-t border-hairline pt-16 md:grid-cols-2 lg:grid-cols-3">
             {rest.map((a) => (
               <li key={a.slug}>

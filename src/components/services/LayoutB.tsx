@@ -3,6 +3,7 @@ import type { ServiceC } from "@/content/services";
 import { menuLabel } from "@/content/services";
 import { kindOf, layoutB, partnerBySlug } from "@/content/service-layouts";
 import { Photo } from "@/components/Photo";
+import { pageVisuals } from "@/content/visuals";
 import { Breadcrumbs } from "@/components/inner/Breadcrumbs";
 import { serviceCrumbs } from "@/content/service-categories";
 import { RelatedArticles } from "@/components/inner/RelatedArticles";
@@ -78,6 +79,9 @@ export function LayoutB({ svc }: { svc: ServiceC }) {
   const d = layoutB[kind];
   const partner = partnerBySlug[svc.slug];
   const system = svc.h1.before;
+  const v = pageVisuals(svc.slug);
+  const band = v.hero ?? v.feature ?? svc.intro.photo;
+  const side = v.hero && v.feature ? v.feature : undefined;
 
   return (
     <>
@@ -161,7 +165,7 @@ export function LayoutB({ svc }: { svc: ServiceC }) {
           <div className="mt-10">
             <PhotoBand>
               <Photo
-                id={svc.intro.photo}
+                id={band}
                 alt=""
                 sizes="(min-width: 1280px) 1216px, 100vw"
               />
@@ -287,6 +291,11 @@ export function LayoutB({ svc }: { svc: ServiceC }) {
             <p className="mt-4 text-lg leading-relaxed text-dim">
               {d.safety.body}
             </p>
+            {side && (
+              <div className="relative mt-8 hidden aspect-[4/3] overflow-hidden rounded-3xl lg:block">
+                <Photo id={side} alt="" sizes="35vw" />
+              </div>
+            )}
           </div>
           <ul className="grid gap-4 sm:grid-cols-2">
             {d.safety.cards.map((c) => (
@@ -348,15 +357,20 @@ export function LayoutB({ svc }: { svc: ServiceC }) {
             </p>
           </div>
           <ol className="relative grid gap-4 before:absolute before:top-4 before:bottom-4 before:left-[0.6875rem] before:w-px before:bg-[#cfcfc6]">
-            {svc.blueprint.steps.map((s) => (
+            {svc.blueprint.steps.map((s, i) => (
               <li key={s.tab} className="relative pl-10">
                 <span
                   aria-hidden="true"
                   className="absolute top-6 left-1 size-3.5 rounded-full bg-[var(--brand-ink)] ring-4 ring-[#f5f5ef]"
                 />
-                <div className="rounded-3xl border border-hairline bg-white p-6">
-                  <h3 className="text-xl font-bold sm:text-2xl">{s.title}</h3>
-                  <p className="mt-1.5 leading-relaxed text-dim">{s.body}</p>
+                <div className="flex gap-5 rounded-3xl border border-hairline bg-white p-4 sm:p-5">
+                  <div className="relative hidden aspect-square w-28 shrink-0 overflow-hidden rounded-2xl sm:block">
+                    <Photo id={v.process?.[i] ?? s.photo} alt="" sizes="112px" />
+                  </div>
+                  <div className="self-center p-2 sm:p-0">
+                    <h3 className="text-xl font-bold sm:text-2xl">{s.title}</h3>
+                    <p className="mt-1.5 leading-relaxed text-dim">{s.body}</p>
+                  </div>
                 </div>
               </li>
             ))}
@@ -392,6 +406,7 @@ export function LayoutB({ svc }: { svc: ServiceC }) {
         before={svc.cta.before}
         accent={svc.cta.accent}
         sub={`A free plan showing what ${name} would do for your business. No obligation.`}
+        photo={v.cta}
       >
         <ProposalButton>Get my free plan →</ProposalButton>
         <Link href="/contact" className="btn-ghost">

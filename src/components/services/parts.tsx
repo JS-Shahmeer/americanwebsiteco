@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Photo } from "@/components/Photo";
 import type { ReactNode } from "react";
 import type { Tier, Tile } from "@/content/service-layouts";
 import { chatExample } from "@/content/service-layouts";
@@ -143,9 +144,15 @@ export function BundleStrip({ className = "bg-black" }: { className?: string }) 
 }
 
 /** Closing call to action of a service page. */
-export function FinalCta({ before, accent, sub, children }: { before: string; accent: string; sub: string; children?: ReactNode }) {
+export function FinalCta({ before, accent, sub, photo, children }: { before: string; accent: string; sub: string; photo?: string; children?: ReactNode }) {
   return (
     <section aria-labelledby="cta-title" className="relative isolate overflow-hidden bg-black py-16 md:py-24">
+      {photo && (
+        <div aria-hidden="true" className="absolute inset-0 -z-20">
+          <Photo id={photo} alt="" sizes="100vw" className="opacity-35" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-black/85" />
+        </div>
+      )}
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-[radial-gradient(60%_80%_at_50%_100%,rgb(var(--brand-rgb)/0.14),transparent)]" />
       <div className="container-x text-center">
         <h2 id="cta-title" className="mx-auto max-w-4xl font-display text-4xl leading-[1.05] font-bold sm:text-5xl lg:text-6xl">

@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 import { Calculator } from "@/components/home/Calculator";
 import { Contact } from "@/components/home/SectionsB";
 import { PageBanner } from "@/components/inner/PageBanner";
-import { photos } from "@/content/site";
+import { visuals } from "@/content/visuals";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationId } from "@/lib/schema";
 
@@ -26,7 +26,7 @@ export default function WebsiteCalculatorPage() {
         crumbs={[{ name: "Website Calculator", href: "/website-calculator" }]}
         before="Website"
         accent="calculator"
-        photo={photos.laptopStats}
+        photo={visuals["website-calculator-hero"]}
         lead={
           <>
             Get an instant estimate for your web design project. Pick what you need and the price updates as you go.{" "}

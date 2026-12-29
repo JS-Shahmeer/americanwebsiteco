@@ -1,3 +1,4 @@
+import { visuals } from "./visuals";
 /**
  * Single source of truth for brand + homepage content.
  *
@@ -163,14 +164,14 @@ export const heroStats = [
 export const rollWords = ["Websites", "SEO", "GEO", "AEO", "Social Media", "AI Chatbots", "WhatsApp Agents", "Shopify", "Odoo", "HubSpot", "Zoho", "Salesforce", "Next.js"];
 
 export const services = [
-  { slug: "cms", href: "/services/website-design", title: "CMS Websites", body: "Wix, Squarespace, WordPress, Webflow and more: easy-to-edit websites built to rank and convert.", photo: photos.webDesign, tag: "Build on a CMS" },
-  { slug: "custom", href: "/services/custom-web-development", title: "Custom Websites", body: "React, Next.js, Vue, Node.js and Laravel builds for speed, custom features and web apps.", photo: photos.code, tag: "Build it custom" },
-  { slug: "ecommerce", href: "/services/shopify-development", title: "E-commerce Stores", body: "Shopify, WooCommerce, BigCommerce and Magento stores with fast product pages and smooth checkout.", photo: photos.phoneApps, tag: "Sell online" },
+  { slug: "cms", href: "/services/website-design", title: "CMS Websites", body: "Wix, Squarespace, WordPress, Webflow and more: easy-to-edit websites built to rank and convert.", photo: visuals["home-card-cms-websites"], tag: "Build on a CMS" },
+  { slug: "custom", href: "/services/custom-web-development", title: "Custom Websites", body: "React, Next.js, Vue, Node.js and Laravel builds for speed, custom features and web apps.", photo: visuals["home-card-custom-websites"], tag: "Build it custom" },
+  { slug: "ecommerce", href: "/services/shopify-development", title: "E-commerce Stores", body: "Shopify, WooCommerce, BigCommerce and Magento stores with fast product pages and smooth checkout.", photo: visuals["home-card-ecommerce"], tag: "Sell online" },
   { slug: "seo", href: "/services/seo", title: "SEO, GEO & AEO", body: "Rank higher on Google, get cited by AI assistants, and turn search traffic into real enquiries.", photo: photos.analytics, tag: "Boost my rankings" },
-  { slug: "social", href: "/services/social-media-marketing", title: "Social Media Marketing", body: "Content, community management and paid social that send ready-to-buy visitors to your site.", photo: photos.presentation, tag: "Grow my audience" },
-  { slug: "ai", href: "/services/ai-solutions", title: "AI Solutions", body: "AI chatbots and voice and WhatsApp agents that qualify leads and book appointments, plus automation that saves your team hours.", photo: photos.ai, tag: "Automate with AI" },
-  { slug: "crm", href: "/services/crm-erp-integration", title: "CRM & ERP Integrations", body: "Odoo, HubSpot, Zoho and Salesforce set up and connected to your website, so every lead and order lands in one place.", photo: photos.dashboardDark, tag: "Connect my systems" },
-  { slug: "bundle", href: "/services#bundle", title: "Website + SEO + SMM", body: "One plan and one team for your website, search rankings and social media, working together.", photo: photos.teamLaptops, tag: "Bundle and save time" },
+  { slug: "social", href: "/services/social-media-marketing", title: "Social Media Marketing", body: "Content, community management and paid social that send ready-to-buy visitors to your site.", photo: visuals["home-card-social-media"], tag: "Grow my audience" },
+  { slug: "ai", href: "/services/ai-solutions", title: "AI Solutions", body: "AI chatbots and voice and WhatsApp agents that qualify leads and book appointments, plus automation that saves your team hours.", photo: visuals["home-card-ai-solutions"], tag: "Automate with AI" },
+  { slug: "crm", href: "/services/crm-erp-integration", title: "CRM & ERP Integrations", body: "Odoo, HubSpot, Zoho and Salesforce set up and connected to your website, so every lead and order lands in one place.", photo: visuals["home-card-crm-erp"], tag: "Connect my systems" },
+  { slug: "bundle", href: "/services#bundle", title: "Website + SEO + SMM", body: "One plan and one team for your website, search rankings and social media, working together.", photo: visuals["home-card-website-seo-smm"], tag: "Bundle and save time" },
 ] as const;
 
 export const valuesIntro =
@@ -220,11 +221,11 @@ export const strategies = [
 ];
 
 export const steps = [
-  { title: "Research & Discovery", body: "Every project starts with research into your industry, audience and competitors, so the site is built for how your business actually sells.", photo: photos.stickyPlanning },
-  { title: "Strategy & Planning", body: "Sitemap, keyword and question research, and a content plan for search and AI answers.", photo: photos.whiteboard },
-  { title: "Design & Development", body: "High-fidelity designs for every screen, then a fast, accessible build with structured data.", photo: photos.wireframe },
-  { title: "Testing & Optimization", body: "Speed, accessibility, SEO and cross-device QA before anything goes live.", photo: photos.dashboardScreen },
-  { title: "Launch & Support", body: "Launch, indexing and tracking, followed by monthly reporting and improvements.", photo: photos.highFive },
+  { title: "Research & Discovery", body: "Every project starts with research into your industry, audience and competitors, so the site is built for how your business actually sells.", photo: visuals["home-process-1-discovery"] },
+  { title: "Strategy & Planning", body: "Sitemap, keyword and question research, and a content plan for search and AI answers.", photo: visuals["home-process-2-strategy"] },
+  { title: "Design & Development", body: "High-fidelity designs for every screen, then a fast, accessible build with structured data.", photo: visuals["home-process-3-design"] },
+  { title: "Testing & Optimization", body: "Speed, accessibility, SEO and cross-device QA before anything goes live.", photo: visuals["home-process-4-testing"] },
+  { title: "Launch & Support", body: "Launch, indexing and tracking, followed by monthly reporting and improvements.", photo: visuals["home-process-5-launch"] },
 ];
 
 // PLACEHOLDER numbers.
@@ -376,7 +377,7 @@ export const about = {
   titleAccent: "stand out",
   titleAfter: "online.",
   lead: "American Website Co is a US web design and growth agency. We believe a website should do more for your business: more calls, more bookings and more sales.",
-  photo: photos.teamLaptops,
+  photo: visuals["about-hero"],
   statement:
     "We started American Website Co for one reason: too many good businesses were losing customers to slow, forgettable websites. We fix that with fast, search-ready sites built around the one action you want every visitor to take.",
   pillars: [
@@ -393,7 +394,7 @@ export const about = {
       body: "One senior team covering strategy, design, development and SEO. We agree goals upfront, share progress every week and measure success in leads and revenue, not page views.",
     },
   ],
-  storyPhoto: photos.whiteboard,
+  storyPhoto: visuals["about-growth"],
   story: [
     "Every project starts with research into your industry, audience and competitors, not a template. We learn who you serve, what they search for and what makes them pick up the phone, then design the shortest path from first click to booked job.",
     "Behind the design sits a modern, fast codebase with structured data, clean URLs and content written to answer real questions. That is what helps your site rank in Google, appear in AI Overviews and get cited by assistants like ChatGPT and Perplexity.",

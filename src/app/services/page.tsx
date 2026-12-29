@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { visuals } from "@/content/visuals";
 import Link from "next/link";
 import { photos, site } from "@/content/site";
 import { serviceGroups, servicePages, servicesIndex } from "@/content/services";
@@ -163,7 +164,7 @@ export default function ServicesPage() {
               return (
                 <li key={s.slug} id={smm ? "smm" : undefined} className="flex scroll-mt-40 flex-col rounded-3xl border border-hairline bg-white p-6 sm:p-7">
                   <div className="relative h-48 overflow-hidden rounded-2xl sm:h-56">
-                    <Photo id={smm ? photos.phoneApps : photos.analytics} alt="" sizes="(min-width: 1024px) 40vw, 100vw" />
+                    <Photo id={smm ? visuals["home-card-social-media"] : visuals["services-category-get-found"]} alt="" sizes="(min-width: 1024px) 40vw, 100vw" />
                   </div>
                   <div className="mt-5 flex flex-wrap gap-1.5">
                     {c?.tags?.map((t) => (
