@@ -210,7 +210,7 @@ export const servicePages: ServicePage[] = [...cmsPages, ...customPages, ...aiPa
 
 /**
  * Services menu, footer and overview are built from these groups. `category` is the
- * slug of the group's Template 4 category page; `column` stacks groups in the mega menu.
+ * slug of the group's Template D category page; `column` stacks groups in the mega menu.
  */
 export const serviceGroups = [
   { id: "cms", title: "Websites", category: "website-design", column: 0, form: "CMS website", blurb: "Easy-to-manage websites on the platform that suits your business.", pages: [wix, squarespace, wordpress, webflow, odoo] },

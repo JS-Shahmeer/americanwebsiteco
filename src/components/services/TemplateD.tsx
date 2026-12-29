@@ -8,7 +8,7 @@ import { ContactForm } from "@/components/home/ContactForm";
 import { ProposalButton } from "@/components/ProposalButton";
 import { ChatMock, Chip, PartnerBadge, PlatformTile, Tick, TickList } from "./parts";
 
-/* Template 4 (Figma "Services – Redesign", light mix): blocks shared by the
+/* Template D (Figma "Services – Redesign", light mix): blocks shared by the
    Services overview and the category pages (Website Design, Ecommerce, ...). */
 
 const href = (s: ServicePage) => `/services/${s.slug}`;

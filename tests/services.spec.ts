@@ -112,7 +112,7 @@ test.describe("Service pages", () => {
     expect(overflow).toBeLessThanOrEqual(1);
   });
 
-  test("category pages (Template 4) list their services", async ({ page }) => {
+  test("category pages (Template D) list their services", async ({ page }) => {
     for (const [path, h1, links] of [
       ["/services/website-design", "bring customers", ["/services/wix-website-design", "/services/odoo-website-development"]],
       ["/services/ecommerce-development", "that sell", ["/services/shopify-development", "/services/bigcommerce-development"]],

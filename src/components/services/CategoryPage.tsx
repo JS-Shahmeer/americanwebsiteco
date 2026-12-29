@@ -6,10 +6,10 @@ import { Photo } from "@/components/Photo";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqList } from "./shared";
 import { BundleStrip, PhotoBand, SectionHead, TierCards } from "./parts";
-import { CalcPromo, CompareTable, CtaForm, HubHero, ServiceCards } from "./Template4";
+import { CalcPromo, CompareTable, CtaForm, HubHero, ServiceCards } from "./TemplateD";
 
 /**
- * Template 4 category page (Figma "Services – Redesign", light mix): hero with what's
+ * Template D category page (Figma "Services – Redesign", light mix): hero with what's
  * included, photo, the group's service cards, comparison table, packages, FAQ,
  * bundle strip, calculator promo and a closing enquiry form.
  */
