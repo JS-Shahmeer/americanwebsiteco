@@ -1,33 +1,33 @@
 import { expect, test } from "@playwright/test";
 
 const pages = [
-  { path: "/services/wix-website-design", h1: "Wix", template: "b" },
-  { path: "/services/squarespace-website-design", h1: "Squarespace", template: "b" },
-  { path: "/services/shopify-development", h1: "Shopify", template: "b" },
-  { path: "/services/wordpress-development", h1: "WordPress", template: "b" },
-  { path: "/services/woocommerce-development", h1: "WooCommerce", template: "b" },
-  { path: "/services/magento-development", h1: "Magento", template: "b" },
-  { path: "/services/bigcommerce-development", h1: "BigCommerce", template: "b" },
-  { path: "/services/webflow-development", h1: "Webflow", template: "b" },
-  { path: "/services/odoo-website-development", h1: "Odoo", template: "b" },
-  { path: "/services/react-development", h1: "React", template: "a" },
-  { path: "/services/nextjs-development", h1: "Next.js", template: "a" },
-  { path: "/services/vuejs-development", h1: "Vue.js", template: "a" },
-  { path: "/services/nodejs-development", h1: "Node.js", template: "a" },
-  { path: "/services/laravel-development", h1: "Laravel", template: "a" },
-  { path: "/services/ai-chatbots", h1: "Chatbots", template: "c" },
-  { path: "/services/ai-voice-assistants", h1: "Assistants", template: "c" },
-  { path: "/services/whatsapp-ai-agents", h1: "WhatsApp", template: "c" },
-  { path: "/services/ai-automation", h1: "Automation", template: "c" },
-  { path: "/services/ai-integrations", h1: "Integrations", template: "c" },
-  { path: "/services/business-automation", h1: "Automation", template: "c" },
-  { path: "/services/ai-agents", h1: "Agents", template: "c" },
-  { path: "/services/odoo-erp-integration", h1: "Odoo ERP", template: "c" },
-  { path: "/services/hubspot-integration", h1: "HubSpot", template: "c" },
-  { path: "/services/zoho-crm-integration", h1: "Zoho CRM", template: "c" },
-  { path: "/services/salesforce-integration", h1: "Salesforce", template: "c" },
-  { path: "/services/seo", h1: "& AEO", template: "c" },
-  { path: "/services/social-media-marketing", h1: "Marketing", template: "c" },
+  { path: "/services/wix-website-design", h1: "Wix", layout: "a" },
+  { path: "/services/squarespace-website-design", h1: "Squarespace", layout: "a" },
+  { path: "/services/shopify-development", h1: "Shopify", layout: "a" },
+  { path: "/services/wordpress-development", h1: "WordPress", layout: "a" },
+  { path: "/services/woocommerce-development", h1: "WooCommerce", layout: "a" },
+  { path: "/services/magento-development", h1: "Magento", layout: "a" },
+  { path: "/services/bigcommerce-development", h1: "BigCommerce", layout: "a" },
+  { path: "/services/webflow-development", h1: "Webflow", layout: "a" },
+  { path: "/services/odoo-website-development", h1: "Odoo", layout: "a" },
+  { path: "/services/react-development", h1: "React", layout: "a" },
+  { path: "/services/nextjs-development", h1: "Next.js", layout: "a" },
+  { path: "/services/vuejs-development", h1: "Vue.js", layout: "a" },
+  { path: "/services/nodejs-development", h1: "Node.js", layout: "a" },
+  { path: "/services/laravel-development", h1: "Laravel", layout: "a" },
+  { path: "/services/ai-chatbots", h1: "Chatbots", layout: "b" },
+  { path: "/services/ai-voice-assistants", h1: "Assistants", layout: "b" },
+  { path: "/services/whatsapp-ai-agents", h1: "WhatsApp", layout: "b" },
+  { path: "/services/ai-automation", h1: "Automation", layout: "b" },
+  { path: "/services/ai-integrations", h1: "Integrations", layout: "b" },
+  { path: "/services/business-automation", h1: "Automation", layout: "b" },
+  { path: "/services/ai-agents", h1: "Agents", layout: "b" },
+  { path: "/services/odoo-erp-integration", h1: "Odoo ERP", layout: "b" },
+  { path: "/services/hubspot-integration", h1: "HubSpot", layout: "b" },
+  { path: "/services/zoho-crm-integration", h1: "Zoho CRM", layout: "b" },
+  { path: "/services/salesforce-integration", h1: "Salesforce", layout: "b" },
+  { path: "/services/seo", h1: "everywhere", layout: "c" },
+  { path: "/services/social-media-marketing", h1: "customers scroll", layout: "c" },
 ] as const;
 
 async function ldTypes(page: import("@playwright/test").Page) {
@@ -64,30 +64,41 @@ test.describe("Service pages", () => {
     await expect(second).toHaveAttribute("open", "");
   });
 
-  test("design B has the inline enquiry form and portfolio", async ({ page }) => {
+  test("layout A has the inline form, fit check, packages and build steps", async ({ page }) => {
     await page.goto("/services/shopify-development");
     await expect(page.getByRole("form", { name: "Project enquiry" })).toBeVisible();
-    await expect(page.locator("#portfolio-title")).toBeVisible();
-    await expect(page.locator("#process-title")).toBeVisible();
+    await expect(page.getByText("Shopify Certified Partner").first()).toBeVisible();
+    await expect(page.locator("#solutions-title")).toBeVisible();
+    await expect(page.getByText("Great fit if")).toBeVisible();
+    await expect(page.locator('section[aria-labelledby="packages-title"] li[aria-labelledby]')).toHaveCount(3);
+    await expect(page.locator('section[aria-labelledby="process-title"] ol > li')).toHaveCount(4);
+    await expect(page.locator("#cta-title")).toContainText("store?");
   });
 
-  test("design C blueprint tabs switch panels", async ({ page }) => {
-    await page.goto("/services/social-media-marketing");
-    const tabs = page.getByRole("tablist", { name: "Process steps" }).getByRole("tab");
-    await expect(tabs).toHaveCount(5);
-    await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
-    await tabs.nth(2).click();
-    await expect(tabs.nth(2)).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByRole("tabpanel")).toContainText("Create & publish");
-    await tabs.nth(2).press("ArrowRight");
-    await expect(tabs.nth(3)).toHaveAttribute("aria-selected", "true");
-  });
-
-  test("design A shows sub-services and facts", async ({ page }) => {
+  test("layout A custom pages show sub-services", async ({ page }) => {
     await page.goto("/services/nextjs-development");
     await expect(page.locator("#intro-title")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Next.js Websites", exact: true })).toBeVisible();
     await expect(page.locator("#solutions-title")).toBeVisible();
+  });
+
+  test("layout B shows the product mock, flow and roadmap", async ({ page }) => {
+    await page.goto("/services/ai-chatbots");
+    await expect(page.getByText("Example conversation for illustration")).toBeVisible();
+    await expect(page.locator('section[aria-labelledby="how-title"] ol > li')).toHaveCount(5);
+    await expect(page.locator('section[aria-labelledby="blueprint-title"] ol > li')).toHaveCount(5);
+    await page.goto("/services/hubspot-integration");
+    await expect(page.getByText("Example pipeline for illustration")).toBeVisible();
+  });
+
+  test("layout C free check opens the proposal form with the address filled in", async ({ page }) => {
+    await page.goto("/services/seo");
+    const check = page.getByRole("form", { name: "Free visibility check" }).first();
+    await check.getByRole("textbox").fill("example.com");
+    await check.getByRole("button").click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('textarea[name="message"]')).toHaveValue(/example\.com/);
   });
 
   test("overview groups and links to every service", async ({ page }) => {
@@ -95,7 +106,7 @@ test.describe("Service pages", () => {
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/services$/);
     for (const p of pages) await expect(page.locator(`main a[href="${p.path}"]`)).toHaveCount(1);
-    for (const id of ["cms", "custom", "ai", "crm", "seo", "smm", "bundle"]) await expect(page.locator(`#${id}`)).toBeAttached();
+    for (const id of ["cms", "stores", "custom", "ai", "crm", "seo", "smm", "bundle"]) await expect(page.locator(`#${id}`)).toBeAttached();
     expect(await ldTypes(page)).toEqual(expect.arrayContaining(["BreadcrumbList", "CollectionPage"]));
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(1);

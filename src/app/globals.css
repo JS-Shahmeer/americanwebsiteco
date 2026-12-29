@@ -152,6 +152,26 @@ html[data-palette="red"] {
   background: transparent;
 }
 
+/* Cream sections of the "light mix" service layouts: warm off-white band,
+   white cards and the accent in its darker ink so it reads on light. */
+.theme-cream {
+  --color-paper: #0b0b0b;
+  --color-dim: #5b5b55;
+  --color-card: #ffffff;
+  --color-card-2: #f0f0e8;
+  --color-hairline: #e2e2d9;
+  background: #f5f5ef;
+  color: #0b0b0b;
+}
+.theme-cream .accent,
+.theme-cream .text-brand {
+  color: var(--brand-ink);
+}
+.theme-cream .btn-ghost {
+  border-color: #bdbdb3;
+  background: transparent;
+}
+
 /* Sticky stacked process cards */
 .stack-card {
   position: sticky;

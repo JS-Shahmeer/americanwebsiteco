@@ -10,7 +10,7 @@ import { site } from "@/content/site";
 /** `bare` drops the card styling and title, for use inside the proposal popup. */
 export const serviceOptions = ["Website + SEO + Social bundle", "CMS website", "Custom website", "SEO, GEO & AEO", "Social media marketing", "AI solutions", "CRM / ERP integration", "Other"];
 
-export function ContactForm({ bare = false, service = serviceOptions[0] }: { bare?: boolean; service?: string }) {
+export function ContactForm({ bare = false, service = serviceOptions[0], title = "Request a free proposal" }: { bare?: boolean; service?: string; title?: string }) {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const message = useRef<HTMLTextAreaElement>(null);
 
@@ -49,9 +49,9 @@ export function ContactForm({ bare = false, service = serviceOptions[0] }: { bar
       onSubmit={onSubmit}
       noValidate
       aria-label="Project enquiry"
-      className={bare ? "relative text-paper" : "relative rounded-[1.75rem] bg-ink p-6 text-paper shadow-2xl shadow-black/40 sm:p-8"}
+      className={bare ? "relative text-paper" : "relative rounded-[1.75rem] bg-ink p-6 text-paper shadow-2xl shadow-black/40 ring-1 ring-white/10 sm:p-8"}
     >
-      {!bare && <p className="font-display text-2xl font-bold">Request a free proposal</p>}
+      {!bare && <p className="font-display text-2xl font-bold">{title}</p>}
       <div className={`grid gap-4 sm:grid-cols-2 ${bare ? "" : "mt-6"}`}>
         <label className="grid gap-1.5 text-sm text-dim">
           Full name
