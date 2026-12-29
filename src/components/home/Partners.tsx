@@ -1,14 +1,6 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
 import { partners, partnerStatement } from "@/content/site";
-
-function ShieldCheck({ className = "size-6" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z" />
-      <path d="m8.75 12 2.25 2.25 4.25-4.5" />
-    </svg>
-  );
-}
 
 function Chips({ title, items }: { title: string; items: { label: string; href: string }[] }) {
   return (
@@ -41,9 +33,7 @@ export function Partners({ className = "bg-black" }: { className?: string }) {
             {partners.map((p) => {
               const body = (
                 <>
-                  <span className="grid size-11 place-items-center rounded-xl bg-brand/10 text-brand">
-                    <ShieldCheck />
-                  </span>
+                  <BrandLogo id={p.id} />
                   <span className="mt-5 block font-display text-2xl font-bold sm:text-3xl">{p.name}</span>
                   <span className="mt-1 block text-xs font-semibold tracking-[0.14em] text-brand uppercase">{p.tier}</span>
                 </>
