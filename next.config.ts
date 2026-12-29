@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   // Service pages removed when the site refocused on Website + SEO + Social Media bundles.
   async redirects() {
     return [
-      ...["web-design", "web-development", "graphic-design", "ai-solutions"].map((slug) => ({
+      ...["web-development", "graphic-design"].map((slug) => ({
         source: `/services/${slug}`,
         destination: "/services",
         permanent: true,

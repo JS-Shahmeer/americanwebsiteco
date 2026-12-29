@@ -112,15 +112,43 @@ test.describe("Service pages", () => {
     expect(overflow).toBeLessThanOrEqual(1);
   });
 
+  test("category pages (Template 4) list their services", async ({ page }) => {
+    for (const [path, h1, links] of [
+      ["/services/website-design", "bring customers", ["/services/wix-website-design", "/services/odoo-website-development"]],
+      ["/services/ecommerce-development", "that sell", ["/services/shopify-development", "/services/bigcommerce-development"]],
+      ["/services/custom-web-development", "templates", ["/services/nextjs-development", "/services/laravel-development"]],
+      ["/services/ai-solutions", "appointments", ["/services/ai-chatbots", "/services/ai-agents"]],
+      ["/services/crm-erp-integration", "one place", ["/services/hubspot-integration", "/services/salesforce-integration"]],
+    ] as const) {
+      const res = await page.goto(path);
+      expect(res?.status()).toBe(200);
+      await expect(page.locator("h1")).toHaveCount(1);
+      await expect(page.locator("h1")).toContainText(h1);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`${path}$`));
+      for (const l of links) await expect(page.locator(`main a[href="${l}"]`).first()).toBeAttached();
+      await expect(page.locator("#compare-title")).toBeVisible();
+      await expect(page.locator('section[aria-labelledby="packages-title"] li[aria-labelledby]')).toHaveCount(3);
+      expect(await ldTypes(page)).toEqual(expect.arrayContaining(["BreadcrumbList", "CollectionPage", "FAQPage"]));
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow).toBeLessThanOrEqual(1);
+    }
+  });
+
+  test("service page breadcrumbs include the category", async ({ page }) => {
+    await page.goto("/services/shopify-development");
+    const crumbs = page.getByRole("navigation", { name: "Breadcrumb" });
+    await expect(crumbs.getByRole("link", { name: "Ecommerce Development" })).toHaveAttribute("href", "/services/ecommerce-development");
+  });
+
   test("service pages are in the sitemap", async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
-    for (const p of ["/services", ...pages.map((x) => x.path)]) expect(xml).toContain(`${p}<`);
+    for (const p of ["/services", "/services/website-design", "/services/ai-solutions", ...pages.map((x) => x.path)]) expect(xml).toContain(`${p}<`);
   });
 });
 
 test("removed service pages redirect", async ({ request }) => {
   for (const [from, to] of [
-    ["/services/web-design", "/services"],
+    ["/services/web-development", "/services"],
     ["/services/graphic-design", "/services"],
     ["/services/marketing", "/services/social-media-marketing"],
   ]) {
@@ -135,7 +163,7 @@ test("Services mega menu lists the service groups", async ({ page }) => {
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Main" });
   await nav.getByRole("link", { name: "Services", exact: true }).hover();
-  for (const name of ["CMS Websites", "Custom Websites", "AI Solutions", "SEO", "Social Media Marketing", "Shopify", "Next.js", "AI Chatbots", "AI Agents", "WhatsApp AI Agents", "CRM & ERP Integrations", "Odoo", "HubSpot", "Zoho CRM", "Salesforce", "Website Calculator"]) {
+  for (const name of ["Websites", "Online Stores", "Custom Websites", "AI Solutions", "SEO", "Social Media Marketing", "Shopify", "Next.js", "AI Chatbots", "AI Agents", "WhatsApp AI Agents", "CRM & ERP Integrations", "Odoo", "HubSpot", "Zoho CRM", "Salesforce", "Website Calculator"]) {
     await expect(nav.getByRole("link", { name, exact: true }).first()).toBeVisible();
   }
   await expect(nav.getByRole("link", { name: "Industries" })).toHaveCount(0);

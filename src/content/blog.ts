@@ -147,7 +147,7 @@ export const articles: Article[] = [
     ],
     services: [
       { label: "Website Calculator", href: "/website-calculator" },
-      { label: "CMS Websites", href: "/services#cms" },
+      { label: "Website design", href: "/services/website-design" },
       { label: "Custom Websites", href: "/services#custom" },
     ],
   },

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 import { servicePages } from "@/content/services";
+import { categories } from "@/content/service-categories";
 import { articles } from "@/content/blog";
 
 // Add each new module's routes here as it ships.
@@ -17,6 +18,7 @@ const routes: { path: string; priority: number }[] = [
   { path: "/blog", priority: 0.7 },
   ...articles.map((a) => ({ path: `/blog/${a.slug}`, priority: 0.6 })),
   { path: "/reviews", priority: 0.6 },
+  ...categories.map((c) => ({ path: `/services/${c.slug}`, priority: 0.9 })),
   ...servicePages.map((s) => ({ path: `/services/${s.slug}`, priority: 0.9 })),
 ];
 
