@@ -3,6 +3,8 @@ import type { ServiceA, ServiceB } from "@/content/services";
 import { menuLabel, formOptionBySlug } from "@/content/services";
 import { buildSteps, buildWeeks, fitBySlug, heroStats, kindOf, mockBySlug, partnerBySlug, tiersA } from "@/content/service-layouts";
 import { Photo } from "@/components/Photo";
+import { pageVisuals } from "@/content/visuals";
+import { photos } from "@/content/site";
 import { Breadcrumbs } from "@/components/inner/Breadcrumbs";
 import { serviceCrumbs } from "@/content/service-categories";
 import { RelatedArticles } from "@/components/inner/RelatedArticles";
@@ -29,6 +31,9 @@ export function LayoutA({ svc }: { svc: ServiceA | ServiceB }) {
   const weeks = buildWeeks(svc);
   const steps = buildSteps.map((s, i) => ({ ...s, body: svc.template === "b" ? (svc.process[i]?.body ?? s.body) : s.body }));
   const noun = kind === "store" ? "store" : kind === "custom" ? "build" : "site";
+  const v = pageVisuals(svc.slug);
+  const stepFallback = [photos.stickyPlanning, photos.wireframe, photos.code, photos.highFive];
+  const stepPhotos = v.process ? steps.map((_, i) => v.process?.[i] ?? stepFallback[i]) : null;
 
   return (
     <>
@@ -90,7 +95,7 @@ export function LayoutA({ svc }: { svc: ServiceA | ServiceB }) {
               </div>
               <div className="p-3 md:p-5">
                 <div className="relative h-60 overflow-hidden rounded-2xl sm:h-80 lg:h-[24rem]">
-                  <Photo id={svc.heroPhoto} alt={`Example ${name} ${noun}`} sizes="(min-width: 768px) 60vw, 100vw" priority />
+                  <Photo id={v.hero ?? svc.heroPhoto} alt={`Example ${name} ${noun}`} sizes="(min-width: 768px) 60vw, 100vw" priority />
                 </div>
               </div>
             </div>
@@ -137,8 +142,15 @@ export function LayoutA({ svc }: { svc: ServiceA | ServiceB }) {
               ))}
             </div>
           </div>
-          {fit && (
+          {(fit || v.feature) && (
             <div className="grid gap-3.5">
+              {v.feature && (
+                <div className="relative h-56 overflow-hidden rounded-3xl sm:h-64">
+                  <Photo id={v.feature} alt="" sizes="(min-width: 1024px) 45vw, 100vw" />
+                </div>
+              )}
+              {fit && (
+                <>
               <div className="rounded-3xl border border-white/10 bg-[#0e0e0e] px-6 py-5">
                 <p className="text-sm font-semibold text-brand">Great fit if</p>
                 <p className="mt-1 text-white/85">{fit.good}</p>
@@ -154,6 +166,8 @@ export function LayoutA({ svc }: { svc: ServiceA | ServiceB }) {
                   ))}
                 </p>
               </div>
+                </>
+              )}
             </div>
           )}
         </div>
@@ -179,6 +193,11 @@ export function LayoutA({ svc }: { svc: ServiceA | ServiceB }) {
             {steps.map((s, i) => (
               <li key={s.title} className="relative pt-8 pr-6 pb-6">
                 <span aria-hidden="true" className="absolute -top-1.5 left-0 size-3 rounded-full bg-[var(--brand-ink)]" />
+                {stepPhotos && (
+                  <div className="relative mb-5 aspect-[4/3] overflow-hidden rounded-2xl">
+                    <Photo id={stepPhotos[i]} alt="" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw" />
+                  </div>
+                )}
                 <h3 className="text-2xl font-bold">{s.title}</h3>
                 <p className="mt-2 leading-relaxed text-dim">{s.body}</p>
                 <span className="mt-4 inline-flex rounded-full bg-brand px-3 py-1 text-[0.8rem] font-semibold text-on-brand">{weeks[i]}</span>

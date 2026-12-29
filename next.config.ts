@@ -14,10 +14,6 @@ const nextConfig: NextConfig = {
       { source: "/services/marketing", destination: "/services/social-media-marketing", permanent: true },
     ];
   },
-  images: {
-    loader: "custom",
-    loaderFile: "./src/lib/image-loader.ts",
-  },
   turbopack: {
     rules: {
       "*.css": {

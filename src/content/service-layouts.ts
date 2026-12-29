@@ -1,4 +1,5 @@
 import { photos } from "./site";
+import { visuals } from "./visuals";
 import type { ServicePage } from "./services";
 
 /* ------------------------------------------------------------------ */
@@ -333,11 +334,11 @@ export const overview = {
     ],
   },
   sections: {
-    websites: { title: "Websites", sub: "Easy-to-manage websites on the platform that suits your business, built to rank and convert.", photo: photos.webDesign },
-    stores: { title: "Online stores", sub: "Fast product pages and smooth checkout.", photo: photos.phoneApps },
-    custom: { title: "Custom builds", sub: "When off-the-shelf tools can't do it. Named by what you get; the tech is in the tags.", photo: photos.code },
-    ai: { before: "AI that books", accent: "appointments", sub: "Agents that answer, qualify and book around the clock, then hand every conversation to your team and CRM.", photo: photos.ai },
-    crm: { title: "CRM & ERP", sub: "Set up and connected to your website, so every lead and order lands in one place.", photo: photos.teamTable },
+    websites: { title: "Websites", sub: "Easy-to-manage websites on the platform that suits your business, built to rank and convert.", photo: visuals["services-category-websites"] },
+    stores: { title: "Online stores", sub: "Fast product pages and smooth checkout.", photo: visuals["services-category-online-stores"] },
+    custom: { title: "Custom builds", sub: "When off-the-shelf tools can't do it. Named by what you get; the tech is in the tags.", photo: visuals["services-category-custom-builds"] },
+    ai: { before: "AI that books", accent: "appointments", sub: "Agents that answer, qualify and book around the clock, then hand every conversation to your team and CRM.", photo: visuals["services-category-ai-appointments"] },
+    crm: { title: "CRM & ERP", sub: "Set up and connected to your website, so every lead and order lands in one place.", photo: visuals["services-category-crm-erp"] },
     grow: { before: "Get found,", accent: "get followed", sub: "Rank on Google, Google Maps and AI assistants, and keep social sending buyers to your site." },
   },
   ctaPoints: ["We reply within 1 business day", "15-minute call to understand your goals", "Fixed quote and timeline, no obligation"],

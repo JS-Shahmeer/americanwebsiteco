@@ -3,6 +3,7 @@ import type { ServiceC } from "@/content/services";
 import { menuLabel } from "@/content/services";
 import { kindOf, layoutC } from "@/content/service-layouts";
 import { Photo } from "@/components/Photo";
+import { pageVisuals } from "@/content/visuals";
 import { Breadcrumbs } from "@/components/inner/Breadcrumbs";
 import { serviceCrumbs } from "@/content/service-categories";
 import { RelatedArticles } from "@/components/inner/RelatedArticles";
@@ -86,6 +87,9 @@ export function LayoutC({ svc }: { svc: ServiceC }) {
   const d = layoutC[kindOf(svc) === "smm" ? "smm" : "seo"];
   const top = svc.features[d.mostRequested];
   const rest = svc.features.filter((_, i) => i !== d.mostRequested);
+  const v = pageVisuals(svc.slug);
+  const bento = v.feature ?? v.cta ?? svc.ctaCard.photo;
+  const ctaPhoto = v.feature ? v.cta : undefined;
 
   return (
     <>
@@ -130,7 +134,7 @@ export function LayoutC({ svc }: { svc: ServiceC }) {
           </div>
           <div className="mt-10">
             <PhotoBand>
-              <Photo id={svc.intro.photo} alt="" sizes="(min-width: 1280px) 1216px, 100vw" />
+              <Photo id={v.hero ?? svc.intro.photo} alt="" sizes="(min-width: 1280px) 1216px, 100vw" />
             </PhotoBand>
           </div>
         </div>
@@ -145,7 +149,7 @@ export function LayoutC({ svc }: { svc: ServiceC }) {
           <ul className="mt-11 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             <li className="overflow-hidden rounded-3xl border border-hairline bg-white md:col-span-2 lg:row-span-2">
               <div className="relative h-52 lg:h-64">
-                <Photo id={svc.ctaCard.photo} alt="" sizes="(min-width: 1024px) 40vw, 100vw" />
+                <Photo id={bento} alt="" sizes="(min-width: 1024px) 40vw, 100vw" />
               </div>
               <div className="p-7">
                 <span className="rounded-md bg-brand px-2.5 py-1 text-[0.7rem] font-bold tracking-wide text-on-brand uppercase">Most requested</span>
@@ -180,6 +184,9 @@ export function LayoutC({ svc }: { svc: ServiceC }) {
             {svc.blueprint.steps.map((s, i) => (
               <li key={s.tab} className="relative pt-8 pr-6 pb-4">
                 <span aria-hidden="true" className="absolute -top-1.5 left-0 size-3 rounded-full bg-[var(--brand-ink)]" />
+                <div className="relative mb-5 aspect-[4/3] overflow-hidden rounded-2xl">
+                  <Photo id={v.process?.[i] ?? s.photo} alt="" sizes="(min-width: 1024px) 18vw, (min-width: 640px) 45vw, 90vw" />
+                </div>
                 <p className="text-xs font-bold tracking-[0.12em] text-[var(--brand-ink)] uppercase">{d.when[i]}</p>
                 <h3 className="mt-2 text-xl font-bold">{s.title}</h3>
                 <p className="mt-1.5 leading-relaxed text-dim">{s.body}</p>
@@ -282,7 +289,7 @@ export function LayoutC({ svc }: { svc: ServiceC }) {
       <BundleStrip />
       <RelatedArticles href={`/services/${svc.slug}`} className="theme-cream" />
 
-      <FinalCta before={svc.cta.before} accent={svc.cta.accent} sub={`Start with a ${d.check.title.toLowerCase()}. No obligation.`}>
+      <FinalCta before={svc.cta.before} accent={svc.cta.accent} sub={`Start with a ${d.check.title.toLowerCase()}. No obligation.`} photo={ctaPhoto}>
         <div className="w-full max-w-xl text-left">
           <VisibilityCheck label={d.check.title} placeholder={d.check.placeholder} button={d.check.button} tone="light" />
         </div>

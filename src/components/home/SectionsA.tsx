@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { aboutMore, photos, rollWords, strategies, values, valuesIntro, whyUs } from "@/content/site";
+import { visuals } from "@/content/visuals";
+import { aboutMore, rollWords, strategies, values, valuesIntro, whyUs } from "@/content/site";
 import { Photo } from "@/components/Photo";
 import { ServicesMarquee } from "./ServicesMarquee";
 import { Arrow, Check, Heading } from "./ui";
@@ -30,11 +31,11 @@ export function About() {
       <div className="container-x grid items-center gap-12 lg:grid-cols-2">
         <div className="relative grid grid-cols-5 gap-4">
           <div className="relative col-span-3 aspect-[3/4] overflow-hidden rounded-3xl">
-            <Photo id={photos.whiteboard} alt="Strategy session at a whiteboard" sizes="(min-width: 1024px) 30vw, 60vw" />
+            <Photo id={visuals["home-intro-strategy"]} alt="Team planning a client strategy" sizes="(min-width: 1024px) 30vw, 60vw" />
             <span className="absolute bottom-4 left-4 rounded-full bg-black/60 px-3 py-1 text-xs text-white backdrop-blur">Strategy session</span>
           </div>
           <div className="relative col-span-2 mt-16 aspect-[3/5] overflow-hidden rounded-3xl">
-            <Photo id={photos.analytics} alt="Analytics dashboard on a laptop" sizes="(min-width: 1024px) 20vw, 40vw" />
+            <Photo id={visuals["home-intro-seo"]} alt="Reviewing search performance charts" sizes="(min-width: 1024px) 20vw, 40vw" />
             <span className="absolute bottom-4 left-4 rounded-full bg-black/60 px-3 py-1 text-xs text-white backdrop-blur">SEO in action</span>
           </div>
           <div aria-hidden="true" className="absolute -bottom-6 left-1/2 grid size-28 -translate-x-1/2 place-items-center rounded-full bg-brand text-center font-mono text-[10px] leading-tight tracking-widest text-on-brand uppercase">
@@ -117,10 +118,10 @@ export function CoreValues() {
           {/* Photo column with promise card */}
           <div className="relative grid grid-cols-2 gap-4 self-start">
             <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
-              <Photo id={photos.meetingLaptop} alt="Client strategy meeting" sizes="(min-width: 1024px) 20vw, 50vw" />
+              <Photo id={visuals["home-values-meeting"]} alt="Client strategy meeting" sizes="(min-width: 1024px) 20vw, 50vw" />
             </div>
             <div className="relative mt-12 aspect-[4/5] overflow-hidden rounded-3xl">
-              <Photo id={photos.darkDesk} alt="Designer workstation" sizes="(min-width: 1024px) 20vw, 50vw" />
+              <Photo id={visuals["home-values-workstation"]} alt="Designer workstation" sizes="(min-width: 1024px) 20vw, 50vw" />
             </div>
             <figure className="col-span-2 rounded-3xl bg-ink p-6 text-white sm:p-7">
               <svg viewBox="0 0 32 24" className="h-6 w-8 text-brand" aria-hidden="true">
@@ -201,7 +202,7 @@ export function WhyUs() {
           <div aria-hidden="true" className="absolute -top-6 right-2 size-40 rotate-12 sm:-right-4 rounded-3xl bg-brand" />
           <div aria-hidden="true" className="absolute -bottom-6 left-2 size-32 -rotate-12 sm:-left-4 rounded-3xl border-2 border-brand" />
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-hairline">
-            <Photo id={photos.teamDiverse} alt="Agency team reviewing a website build" />
+            <Photo id={visuals["home-visibility-team"]} alt="Agency team reviewing a website build" />
           </div>
         </div>
       </div>
@@ -216,7 +217,7 @@ export function Strategies() {
         <div className="relative order-2 lg:order-1">
           <div aria-hidden="true" className="absolute -top-8 left-2 size-44 -rotate-6 sm:-left-6 rounded-[2rem] bg-gradient-to-br from-brand-2 to-brand-3" />
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-hairline">
-            <Photo id={photos.dashboardScreen} alt="Performance dashboard on a monitor" />
+            <Photo id={visuals["home-growth-dashboard"]} alt="Website designs on a monitor" />
           </div>
           <div className="absolute -right-2 -bottom-8 w-52 rounded-2xl border border-hairline bg-card p-4 shadow-2xl sm:-right-8">
             <p className="text-xs text-dim">Organic sessions</p>

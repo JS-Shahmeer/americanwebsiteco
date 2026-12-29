@@ -65,7 +65,7 @@ export default function AboutPage() {
         <div className="container-x">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] sm:aspect-[4/3] lg:aspect-[4/5]">
-              <Photo id={about.storyPhoto} alt="Strategy session at a whiteboard" sizes="(min-width: 1024px) 45vw, 100vw" />
+              <Photo id={about.storyPhoto} alt="Growth chart on a printed report" sizes="(min-width: 1024px) 45vw, 100vw" />
             </div>
             <div>
               <h2 id="story-title" className="h2">
