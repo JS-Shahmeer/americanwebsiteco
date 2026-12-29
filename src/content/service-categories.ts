@@ -3,7 +3,7 @@ import { serviceGroups, type ServicePage } from "./services";
 import { customTiers, storeTiers, websiteTiers, type Tier } from "./service-layouts";
 
 /* ------------------------------------------------------------------ */
-/* Template 4 category pages (Figma "Services – Redesign", light mix).  */
+/* Template D category pages (Figma "Services – Redesign", light mix).  */
 /* One page per Services menu group; each lists that group's services. */
 /* Comparison dots are our general guidance (1-3), not benchmarks.     */
 /* ------------------------------------------------------------------ */

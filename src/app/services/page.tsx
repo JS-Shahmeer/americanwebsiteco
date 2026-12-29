@@ -7,7 +7,7 @@ import { categories, categoryPages, type Category } from "@/content/service-cate
 import { Photo } from "@/components/Photo";
 import { JsonLd } from "@/components/JsonLd";
 import { Chip, PhotoBand, SectionHead, TierCards } from "@/components/services/parts";
-import { CalcPromo, CompareTable, CtaForm, HubHero, ServiceCards } from "@/components/services/Template4";
+import { CalcPromo, CompareTable, CtaForm, HubHero, ServiceCards } from "@/components/services/TemplateD";
 
 export const metadata: Metadata = {
   title: servicesIndex.metaTitle,
