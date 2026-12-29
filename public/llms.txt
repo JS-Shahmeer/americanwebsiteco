@@ -8,6 +8,8 @@ American Website Co is a certified Shopify, Odoo, Zoho Advanced and Microsoft Go
 We focus on Website + SEO + Social Media bundles: one plan and one team for your website, search rankings and social channels.
 
 ### CMS websites
+- [Website Design](https://americanwebsiteco.com/services/website-design): overview and comparison of Wix, Squarespace, WordPress, Webflow and Odoo websites.
+- [Ecommerce Development](https://americanwebsiteco.com/services/ecommerce-development): overview and comparison of Shopify, WooCommerce, Magento and BigCommerce stores.
 - [Wix Website Design](https://americanwebsiteco.com/services/wix-website-design)
 - [Squarespace Website Design](https://americanwebsiteco.com/services/squarespace-website-design)
 - [Shopify Development](https://americanwebsiteco.com/services/shopify-development)
@@ -19,6 +21,7 @@ We focus on Website + SEO + Social Media bundles: one plan and one team for your
 - [Odoo Website Development](https://americanwebsiteco.com/services/odoo-website-development): Odoo websites and online stores connected to Odoo CRM, inventory and accounting.
 
 ### Custom websites
+- [Custom Web Development](https://americanwebsiteco.com/services/custom-web-development): overview of custom sites, portals and business apps by framework.
 - [React Development](https://americanwebsiteco.com/services/react-development)
 - [Next.js Development](https://americanwebsiteco.com/services/nextjs-development)
 - [Vue.js Development](https://americanwebsiteco.com/services/vuejs-development)
@@ -26,6 +29,7 @@ We focus on Website + SEO + Social Media bundles: one plan and one team for your
 - [Laravel Development](https://americanwebsiteco.com/services/laravel-development)
 
 ### AI solutions
+- [AI Solutions](https://americanwebsiteco.com/services/ai-solutions): overview of chatbots, voice and WhatsApp agents, automation and agents.
 - [AI Chatbots](https://americanwebsiteco.com/services/ai-chatbots): website and messaging chatbots trained on your business that answer questions, capture leads and book appointments.
 - [AI Voice Assistants](https://americanwebsiteco.com/services/ai-voice-assistants): AI receptionists that answer calls, qualify leads, book appointments and route callers.
 - [WhatsApp AI Agents](https://americanwebsiteco.com/services/whatsapp-ai-agents): WhatsApp Business agents that reply instantly, qualify leads and book appointments.
@@ -35,6 +39,7 @@ We focus on Website + SEO + Social Media bundles: one plan and one team for your
 - [AI Agents](https://americanwebsiteco.com/services/ai-agents): supervised AI agents that complete multi-step tasks across your tools.
 
 ### CRM & ERP integrations
+- [CRM & ERP Integration](https://americanwebsiteco.com/services/crm-erp-integration): overview and comparison of Odoo, HubSpot, Zoho and Salesforce.
 - [Odoo ERP Integration](https://americanwebsiteco.com/services/odoo-erp-integration): Odoo CRM, Sales, Inventory, Accounting and eCommerce implementation.
 - [HubSpot Integration](https://americanwebsiteco.com/services/hubspot-integration): HubSpot CRM setup, website integration and workflows.
 - [Zoho CRM Integration](https://americanwebsiteco.com/services/zoho-crm-integration): Zoho CRM and Zoho One customization and integration.

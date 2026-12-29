@@ -4,6 +4,7 @@ import { menuLabel } from "@/content/services";
 import { kindOf, layoutC } from "@/content/service-layouts";
 import { Photo } from "@/components/Photo";
 import { Breadcrumbs } from "@/components/inner/Breadcrumbs";
+import { serviceCrumbs } from "@/content/service-categories";
 import { RelatedArticles } from "@/components/inner/RelatedArticles";
 import { ProposalButton } from "@/components/ProposalButton";
 import { Icon } from "./Icon";
@@ -93,7 +94,7 @@ export function LayoutC({ svc }: { svc: ServiceC }) {
         <div aria-hidden="true" className="wash-hero absolute inset-0 -z-10" />
         <div className="container-x grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-14">
           <div>
-            <Breadcrumbs items={[{ name: "Services", href: "/services" }, { name, href: `/services/${svc.slug}` }]} />
+            <Breadcrumbs items={serviceCrumbs(svc)} />
             <h1 id="svc-title" className="mt-7 text-[clamp(2.6rem,10vw,4.25rem)] leading-[1.02] font-bold tracking-tight lg:text-[4.6rem]">
               {svc.intro.before} <span className="accent">{svc.intro.accent}</span> {svc.intro.after.replace(/\.$/, "")}
             </h1>

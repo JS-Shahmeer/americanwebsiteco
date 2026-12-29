@@ -4,6 +4,7 @@ import { menuLabel, formOptionBySlug } from "@/content/services";
 import { buildSteps, buildWeeks, fitBySlug, heroStats, kindOf, mockBySlug, partnerBySlug, tiersA } from "@/content/service-layouts";
 import { Photo } from "@/components/Photo";
 import { Breadcrumbs } from "@/components/inner/Breadcrumbs";
+import { serviceCrumbs } from "@/content/service-categories";
 import { RelatedArticles } from "@/components/inner/RelatedArticles";
 import { ContactForm } from "@/components/home/ContactForm";
 import { ProposalButton } from "@/components/ProposalButton";
@@ -36,7 +37,7 @@ export function LayoutA({ svc }: { svc: ServiceA | ServiceB }) {
         <div aria-hidden="true" className="wash-hero absolute inset-0 -z-10" />
         <div className="container-x grid gap-12 lg:grid-cols-[1.45fr_1fr] lg:gap-14">
           <div>
-            <Breadcrumbs items={[{ name: "Services", href: "/services" }, { name, href: `/services/${svc.slug}` }]} />
+            <Breadcrumbs items={serviceCrumbs(svc)} />
             {partner && (
               <p className="mt-6">
                 <PartnerBadge label={partner} />

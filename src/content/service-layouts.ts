@@ -106,27 +106,30 @@ export function heroStats(svc: ServicePage): Stat[] {
   return [first, { value: "2–4 wks", label: "typical launch" }, { value: "100%", label: "yours at launch" }];
 }
 
+export const storeTiers = (price: string | null): Tier[] => [
+  { name: "Launch", for: "New store, up to 50 products", price, items: ["Customised premium theme", "Product & collection setup", "Payments, shipping, taxes"], cta: "Start with Launch" },
+  { name: "Grow", for: "Custom theme + migration", price: null, popular: true, items: ["Custom-designed theme", "Full migration with redirects", "Reviews, email & subscription apps"], cta: "Start with Grow" },
+  { name: "Scale", for: "B2B, wholesale or multi-store", price: null, items: ["Custom checkout features", "B2B & wholesale pricing", "ERP / CRM integration"], cta: "Talk to us" },
+];
+
+export const customTiers: Tier[] = [
+  { name: "Launch", for: "Fast custom marketing site", price: null, items: ["Custom design, server-rendered", "Headless CMS for your team", "SEO, schema and analytics"], cta: "Start with Launch" },
+  { name: "Grow", for: "Site + portal or app features", price: null, popular: true, items: ["Logins, accounts and roles", "Dashboards and booking flows", "Payments and API integrations"], cta: "Start with Grow" },
+  { name: "Scale", for: "Business platform", price: null, items: ["Admin panels and workflows", "CRM / ERP integration", "Ongoing support and releases"], cta: "Talk to us" },
+];
+
+export const websiteTiers = (theme: string, price: string | null): Tier[] => [
+  { name: "Launch", for: "New business, first website", price, items: [`${theme}, up to 5 pages`, "Mobile-first design and forms", "SEO basics and analytics"], cta: "Start with Launch" },
+  { name: "Grow", for: "Custom design, more pages", price: null, popular: true, items: ["Up to 15 custom-designed pages", "Blog, bookings or member area", "Copy written for key pages"], cta: "Start with Grow" },
+  { name: "Scale", for: "Multi-location or complex sites", price: null, items: ["Unlimited pages and languages", "CRM and tool integrations", "Ongoing care plan"], cta: "Talk to us" },
+];
+
 export function tiersA(svc: ServicePage): Tier[] {
   const k = kindOf(svc);
-  const name = svc.menu ?? svc.name;
   const price = cardBySlug[svc.slug]?.price ?? null;
-  if (k === "store")
-    return [
-      { name: "Launch", for: "New store, up to 50 products", price, items: ["Customised premium theme", "Product & collection setup", "Payments, shipping, taxes"], cta: "Start with Launch" },
-      { name: "Grow", for: "Custom theme + migration", price: null, popular: true, items: ["Custom-designed theme", "Full migration with redirects", "Reviews, email & subscription apps"], cta: "Start with Grow" },
-      { name: "Scale", for: "B2B, wholesale or multi-store", price: null, items: ["Custom checkout features", "B2B & wholesale pricing", "ERP / CRM integration"], cta: "Talk to us" },
-    ];
-  if (k === "custom")
-    return [
-      { name: "Launch", for: "Fast custom marketing site", price: null, items: ["Custom design, server-rendered", "Headless CMS for your team", "SEO, schema and analytics"], cta: "Start with Launch" },
-      { name: "Grow", for: "Site + portal or app features", price: null, popular: true, items: ["Logins, accounts and roles", "Dashboards and booking flows", "Payments and API integrations"], cta: "Start with Grow" },
-      { name: "Scale", for: "Business platform", price: null, items: ["Admin panels and workflows", "CRM / ERP integration", "Ongoing support and releases"], cta: "Talk to us" },
-    ];
-  return [
-    { name: "Launch", for: "New business, first website", price, items: [`Customised ${name} theme, up to 5 pages`, "Mobile-first design and forms", "SEO basics and analytics"], cta: "Start with Launch" },
-    { name: "Grow", for: "Custom design, more pages", price: null, popular: true, items: ["Up to 15 custom-designed pages", "Blog, bookings or member area", "Copy written for key pages"], cta: "Start with Grow" },
-    { name: "Scale", for: "Multi-location or complex sites", price: null, items: ["Unlimited pages and languages", "CRM and tool integrations", "Ongoing care plan"], cta: "Talk to us" },
-  ];
+  if (k === "store") return storeTiers(price);
+  if (k === "custom") return customTiers;
+  return websiteTiers(`Customised ${svc.menu ?? svc.name} theme`, price);
 }
 
 /** Week labels for the four build steps, by kind. */

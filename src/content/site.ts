@@ -64,7 +64,7 @@ export const photos = {
 
 export type NavItem = { label: string; href: string; children?: NavItem[]; mega?: boolean };
 /** Column of the Services mega menu (built from serviceGroups in the layout). */
-export type MenuGroup = { title: string; href: string; blurb?: string; items: { label: string; href: string }[] };
+export type MenuGroup = { title: string; href: string; column?: number; blurb?: string; items: { label: string; href: string }[] };
 
 /** Information architecture. The Services entry opens the mega menu of service groups. */
 export const nav: NavItem[] = [
@@ -163,13 +163,13 @@ export const heroStats = [
 export const rollWords = ["Websites", "SEO", "GEO", "AEO", "Social Media", "AI Chatbots", "WhatsApp Agents", "Shopify", "Odoo", "HubSpot", "Zoho", "Salesforce", "Next.js"];
 
 export const services = [
-  { slug: "cms", href: "/services#cms", title: "CMS Websites", body: "Wix, Squarespace, WordPress, Webflow and more: easy-to-edit websites built to rank and convert.", photo: photos.webDesign, tag: "Build on a CMS" },
-  { slug: "custom", href: "/services#custom", title: "Custom Websites", body: "React, Next.js, Vue, Node.js and Laravel builds for speed, custom features and web apps.", photo: photos.code, tag: "Build it custom" },
+  { slug: "cms", href: "/services/website-design", title: "CMS Websites", body: "Wix, Squarespace, WordPress, Webflow and more: easy-to-edit websites built to rank and convert.", photo: photos.webDesign, tag: "Build on a CMS" },
+  { slug: "custom", href: "/services/custom-web-development", title: "Custom Websites", body: "React, Next.js, Vue, Node.js and Laravel builds for speed, custom features and web apps.", photo: photos.code, tag: "Build it custom" },
   { slug: "ecommerce", href: "/services/shopify-development", title: "E-commerce Stores", body: "Shopify, WooCommerce, BigCommerce and Magento stores with fast product pages and smooth checkout.", photo: photos.phoneApps, tag: "Sell online" },
   { slug: "seo", href: "/services/seo", title: "SEO, GEO & AEO", body: "Rank higher on Google, get cited by AI assistants, and turn search traffic into real enquiries.", photo: photos.analytics, tag: "Boost my rankings" },
   { slug: "social", href: "/services/social-media-marketing", title: "Social Media Marketing", body: "Content, community management and paid social that send ready-to-buy visitors to your site.", photo: photos.presentation, tag: "Grow my audience" },
-  { slug: "ai", href: "/services#ai", title: "AI Solutions", body: "AI chatbots and voice and WhatsApp agents that qualify leads and book appointments, plus automation that saves your team hours.", photo: photos.ai, tag: "Automate with AI" },
-  { slug: "crm", href: "/services#crm", title: "CRM & ERP Integrations", body: "Odoo, HubSpot, Zoho and Salesforce set up and connected to your website, so every lead and order lands in one place.", photo: photos.dashboardDark, tag: "Connect my systems" },
+  { slug: "ai", href: "/services/ai-solutions", title: "AI Solutions", body: "AI chatbots and voice and WhatsApp agents that qualify leads and book appointments, plus automation that saves your team hours.", photo: photos.ai, tag: "Automate with AI" },
+  { slug: "crm", href: "/services/crm-erp-integration", title: "CRM & ERP Integrations", body: "Odoo, HubSpot, Zoho and Salesforce set up and connected to your website, so every lead and order lands in one place.", photo: photos.dashboardDark, tag: "Connect my systems" },
   { slug: "bundle", href: "/services#bundle", title: "Website + SEO + SMM", body: "One plan and one team for your website, search rankings and social media, working together.", photo: photos.teamLaptops, tag: "Bundle and save time" },
 ] as const;
 

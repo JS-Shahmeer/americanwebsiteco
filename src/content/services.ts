@@ -1,5 +1,5 @@
 import { photos, work, type MenuGroup } from "./site";
-import { cmsPages } from "./services-cms";
+import { cmsPages, wix, squarespace, wordpress, webflow, odoo, shopify, woocommerce, magento, bigcommerce } from "./services-cms";
 import { customPages } from "./services-custom";
 import { aiPages } from "./services-ai";
 import { crmPages } from "./services-crm";
@@ -208,15 +208,22 @@ export const socialMedia: ServiceC = {
 
 export const servicePages: ServicePage[] = [...cmsPages, ...customPages, ...aiPages, ...crmPages, seo, socialMedia];
 
-/** Services menu, footer and overview are built from these groups. */
+/**
+ * Services menu, footer and overview are built from these groups. `category` is the
+ * slug of the group's Template 4 category page; `column` stacks groups in the mega menu.
+ */
 export const serviceGroups = [
-  { id: "cms", title: "CMS Websites", form: "CMS website", blurb: "Easy-to-manage websites and online stores on the platform that suits your business.", pages: cmsPages },
-  { id: "custom", title: "Custom Websites", form: "Custom website", blurb: "Fast, fully custom websites and web apps built with modern frameworks.", pages: customPages },
-  { id: "ai", title: "AI Solutions", form: "AI solutions", blurb: "Chatbots, voice and WhatsApp agents that qualify leads and book appointments, plus automation.", pages: aiPages },
-  { id: "crm", title: "CRM & ERP Integrations", form: "CRM / ERP integration", blurb: "Odoo, HubSpot, Zoho and Salesforce set up and connected to your website.", pages: crmPages },
-  { id: "seo", title: "SEO", form: "SEO, GEO & AEO", blurb: "Rank on Google, Google Maps and AI assistants like ChatGPT.", pages: [seo] },
-  { id: "smm", title: "Social Media Marketing", form: "Social media marketing", blurb: "Content, community and paid social that sends buyers to your website.", pages: [socialMedia] },
+  { id: "cms", title: "Websites", category: "website-design", column: 0, form: "CMS website", blurb: "Easy-to-manage websites on the platform that suits your business.", pages: [wix, squarespace, wordpress, webflow, odoo] },
+  { id: "stores", title: "Online Stores", category: "ecommerce-development", column: 0, form: "CMS website", blurb: "Fast product pages and smooth checkout.", pages: [shopify, woocommerce, magento, bigcommerce] },
+  { id: "custom", title: "Custom Websites", category: "custom-web-development", column: 1, form: "Custom website", blurb: "Fast, fully custom websites and web apps built with modern frameworks.", pages: customPages },
+  { id: "ai", title: "AI Solutions", category: "ai-solutions", column: 2, form: "AI solutions", blurb: "Chatbots, voice and WhatsApp agents that qualify leads and book appointments, plus automation.", pages: aiPages },
+  { id: "crm", title: "CRM & ERP Integrations", category: "crm-erp-integration", column: 3, form: "CRM / ERP integration", blurb: "Odoo, HubSpot, Zoho and Salesforce set up and connected to your website.", pages: crmPages },
+  { id: "seo", title: "SEO", category: null, column: 4, form: "SEO, GEO & AEO", blurb: "Rank on Google, Google Maps and AI assistants like ChatGPT.", pages: [seo] },
+  { id: "smm", title: "Social Media Marketing", category: null, column: 4, form: "Social media marketing", blurb: "Content, community and paid social that sends buyers to your website.", pages: [socialMedia] },
 ] as const;
+
+/** Group (menu column) a service page belongs to. */
+export const groupOf = (slug: string) => serviceGroups.find((g) => g.pages.some((p) => p.slug === slug));
 
 /** Contact-form option preselected on each service page. */
 export const formOptionBySlug: Record<string, string> = Object.fromEntries(
@@ -229,7 +236,8 @@ export const menuLabel = (svc: ServicePage) => svc.menu ?? svc.name;
 /** Services mega menu and footer columns (labels and links only, safe to send to the browser). */
 export const serviceMenu: MenuGroup[] = serviceGroups.map((g) => ({
   title: g.title,
-  href: `/services#${g.id}`,
+  href: g.category ? `/services/${g.category}` : `/services/${g.pages[0].slug}`,
+  column: g.column,
   blurb: g.blurb,
   items: g.pages.map((p) => ({ label: menuLabel(p), href: `/services/${p.slug}` })),
 }));

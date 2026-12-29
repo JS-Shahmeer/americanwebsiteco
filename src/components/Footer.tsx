@@ -4,10 +4,11 @@ import { serviceMenu } from "@/content/services";
 import { Logo } from "./Logo";
 
 const group = (title: string) => serviceMenu.find((g) => g.title === title);
-const cmsMenu = group("CMS Websites")!;
+const cmsMenu = group("Websites")!;
+const storeMenu = group("Online Stores")!;
 const aiMenu = group("AI Solutions")!;
 const crmMenu = group("CRM & ERP Integrations")!;
-const otherMenus = serviceMenu.filter((g) => g !== cmsMenu && g !== aiMenu && g !== crmMenu);
+const otherMenus = serviceMenu.filter((g) => g !== cmsMenu && g !== storeMenu && g !== aiMenu && g !== crmMenu);
 
 export function Footer() {
   return (
@@ -29,8 +30,8 @@ export function Footer() {
           </address>
         </div>
 
-        <FooterCol title={cmsMenu.title}>
-          {cmsMenu.items.map((i) => (
+        <FooterCol title="Websites & Stores">
+          {[...cmsMenu.items, ...storeMenu.items].map((i) => (
             <FooterLink key={i.href} href={i.href}>{i.label}</FooterLink>
           ))}
         </FooterCol>
