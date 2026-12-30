@@ -16,12 +16,6 @@ const marks: Record<ReviewPlatform["id"], ReactNode> = {
       <circle cx="16.6" cy="16" r="2.2" fill="#ef4136" />
     </svg>
   ),
-  thumbtack: (
-    <svg viewBox="0 0 32 32" className="size-8" aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill="#009fd9" />
-      <path d="M10 9h12v3h-4.5v11.5L16 25l-1.5-1.5V12H10V9Z" fill="#fff" />
-    </svg>
-  ),
   bark: (
     <svg viewBox="0 0 32 32" className="size-8" aria-hidden="true">
       <rect width="32" height="32" rx="9" fill="#1f8efa" />

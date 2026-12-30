@@ -87,7 +87,7 @@ export const hero = {
 };
 
 export type ReviewPlatform = {
-  id: "designrush" | "clutch" | "thumbtack" | "bark" | "trustpilot";
+  id: "designrush" | "clutch" | "bark" | "trustpilot";
   name: string;
   /** Public profile URL. The badge links to it when set. */
   url: string;
@@ -104,7 +104,6 @@ export type ReviewPlatform = {
 export const reviewPlatforms: ReviewPlatform[] = [
   { id: "designrush", name: "DesignRush", url: "", rating: null, reviews: null, verified: false },
   { id: "clutch", name: "Clutch", url: "", rating: null, reviews: null },
-  { id: "thumbtack", name: "Thumbtack", url: "", rating: null, reviews: null },
   { id: "bark", name: "Bark", url: "", rating: null, reviews: null },
   { id: "trustpilot", name: "Trustpilot", url: "", rating: null, reviews: null },
 ];

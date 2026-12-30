@@ -5,7 +5,7 @@
 export const reviewsPage = {
   metaTitle: "Client Reviews | What Businesses Say About Us",
   metaDescription:
-    "Read what clients say about working with American Website Co on websites, SEO, social media and AI, and find us on DesignRush, Clutch, Thumbtack, Bark and Trustpilot.",
+    "Read what clients say about working with American Website Co on websites, SEO, social media and AI, and find us on DesignRush, Clutch, Bark and Trustpilot.",
   h1: { before: "What clients", accent: "say" },
   lead: "Honest feedback from the businesses we work with, and where to find us on independent review platforms.",
   sampleNote: "Sample reviews shown for layout.",
