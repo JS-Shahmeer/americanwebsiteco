@@ -2,7 +2,11 @@
 
 Agency website for [americanwebsiteco.com](https://americanwebsiteco.com), built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4.
 
-Design direction: a blend of the two reference homepages. Colors follow deswave (black, charcoal #121212, white bands, lime #c9f31d); the hero has an animated canvas particle wave in the style of autobyte (`src/components/home/HeroCanvas.tsx`). Layout cues: Space Grotesk + italic serif accent words, floating pill header, rolling keyword band, giant "Work" heading, sticky stacked process cards). Photos are free Unsplash images served via a custom `next/image` loader (`src/lib/image-loader.ts`). Designed to be SEO, GEO (generative engine) and AEO (answer engine) friendly.
+Design direction: a blend of the two reference homepages. Colors follow deswave (black, charcoal #121212, white bands, lime #c9f31d); the hero has an animated canvas particle wave in the style of autobyte (`src/components/home/HeroCanvas.tsx`). Layout cues: Space Grotesk + italic serif accent words, floating pill header, rolling keyword band, giant "Work" heading, sticky stacked process cards). Photos are the owner's images in `public/images` (mapped in `src/content/visuals.ts` and `src/content/case-studies.ts`), served through the built-in `next/image` optimizer; a few remaining Unsplash ids use a per-image loader (`src/lib/image-loader.ts`). Designed to be SEO, GEO (generative engine) and AEO (answer engine) friendly.
+
+## Deploying
+
+See [DEPLOY.md](DEPLOY.md) for Hostinger (Node.js web app) settings and the environment variables. `npm run smtp:test` checks the email settings.
 
 ## Getting started
 

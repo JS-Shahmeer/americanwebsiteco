@@ -115,7 +115,7 @@ test.describe("Crawlability (SEO / GEO)", () => {
   });
 
   test("sitemap.xml, llms.txt, manifest and OG image respond", async ({ request }) => {
-    for (const path of ["/sitemap.xml", "/llms.txt", "/manifest.webmanifest", "/opengraph-image", "/icon.svg"]) {
+    for (const path of ["/sitemap.xml", "/llms.txt", "/manifest.webmanifest", "/opengraph-image", "/icon.png", "/apple-icon.png"]) {
       const res = await request.get(path);
       expect(res.status(), path).toBe(200);
     }

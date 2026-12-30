@@ -1,10 +1,12 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { site } from "@/content/site";
 
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
+
+// Brand logo (white and lime on transparent) inlined for the share image.
+const logoSrc = `data:image/png;base64,${readFileSync(join(process.cwd(), "public/logo.png")).toString("base64")}`;
 
 // Space Grotesk (SIL Open Font License, see src/assets/fonts/OFL-LICENSE.txt), the site's display font.
 const fontDir = join(process.cwd(), "src/assets/fonts");
@@ -38,10 +40,8 @@ export function ogImage({ eyebrow, title, accent, footer }: { eyebrow: string; t
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 30, fontWeight: 700 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <div style={{ width: 20, height: 20, borderRadius: 999, background: "#c9f31d" }} />
-            {site.name}
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+          <img src={logoSrc} width={300} height={55} />
           <div style={{ display: "flex", fontSize: 24, fontWeight: 600, color: "#c9f31d", border: "2px solid #c9f31d", borderRadius: 999, padding: "8px 22px" }}>
             {eyebrow}
           </div>
