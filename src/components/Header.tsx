@@ -50,7 +50,7 @@ export function Header({ menu }: { menu: MenuGroup[] }) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
       <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 rounded-2xl border border-hairline bg-ink/75 px-4 backdrop-blur-xl sm:px-5">
-        <Logo />
+        <Logo priority />
 
         <nav aria-label="Main" className="hidden self-stretch xl:block">
           <ul className="flex h-full items-stretch">

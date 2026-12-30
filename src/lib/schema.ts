@@ -15,7 +15,7 @@ export function siteSchema() {
         name: site.name,
         legalName: site.legalName,
         url: site.url,
-        logo: `${site.url}/icon.svg`,
+        logo: `${site.url}/icon-512.png`,
         image: `${site.url}/opengraph-image`,
         description: site.description,
         email: site.email,
