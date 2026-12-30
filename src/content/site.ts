@@ -17,11 +17,11 @@ export const site = {
   tagline: "We turn websites into measurable business growth.",
   description:
     "American Website Co is a US agency that bundles website design, SEO (with GEO and AEO) and social media marketing in one plan for small and growing businesses, plus AI chatbots, voice and WhatsApp agents, and CRM and ERP integration with Odoo, HubSpot, Zoho and Salesforce.",
-  phone: "+1 (000) 000-0000", // PLACEHOLDER
-  phoneHref: "tel:+10000000000", // PLACEHOLDER
+  // No phone number yet (owner, 2026-12-30). Set both to show it again in the header, footer, forms, contact page and schema.
+  phone: null as string | null, // e.g. "+1 (555) 123-4567"
+  phoneHref: null as string | null, // e.g. "tel:+15551234567"
   email: "contact@americanwebsiteco.com", // PLACEHOLDER
   address: { locality: "United States", region: "", country: "US" }, // PLACEHOLDER
-  hours: "Mon to Fri, 9:00 AM to 6:00 PM ET", // PLACEHOLDER
   social: {
     // PLACEHOLDER: add real profile URLs, they feed schema.org `sameAs`
     instagram: "",

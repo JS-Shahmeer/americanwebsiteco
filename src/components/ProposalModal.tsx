@@ -70,10 +70,12 @@ export function ProposalModal({ serviceBySlug }: { serviceBySlug: Record<string,
               ))}
             </ul>
             <dl className="mt-8 hidden gap-4 border-t border-current/20 pt-6 text-sm md:grid">
-              <div>
-                <dt className="opacity-60">Call us</dt>
-                <dd><a href={site.phoneHref} className="text-lg font-bold hover:underline">{site.phone}</a></dd>
-              </div>
+              {site.phone && site.phoneHref && (
+                <div>
+                  <dt className="opacity-60">Call us</dt>
+                  <dd><a href={site.phoneHref} className="text-lg font-bold hover:underline">{site.phone}</a></dd>
+                </div>
+              )}
               <div>
                 <dt className="opacity-60">Email</dt>
                 <dd><a href={`mailto:${site.email}`} className="text-lg font-bold break-words hover:underline">{site.email}</a></dd>

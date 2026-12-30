@@ -145,9 +145,11 @@ export function Header({ menu }: { menu: MenuGroup[] }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href={site.phoneHref} className="hidden items-center gap-2 rounded-full border border-hairline bg-white/[0.03] px-4 py-2 text-xs whitespace-nowrap text-paper/70 lg:flex xl:hidden 2xl:flex">
-            <PhoneIcon /> Call Us Now: <span className="font-semibold text-paper">{site.phone}</span>
-          </a>
+          {site.phone && site.phoneHref && (
+            <a href={site.phoneHref} className="hidden items-center gap-2 rounded-full border border-hairline bg-white/[0.03] px-4 py-2 text-xs whitespace-nowrap text-paper/70 lg:flex xl:hidden 2xl:flex">
+              <PhoneIcon /> Call Us Now: <span className="font-semibold text-paper">{site.phone}</span>
+            </a>
+          )}
           <button type="button" onClick={openProposal} aria-haspopup="dialog" className="btn-primary hidden px-5! py-2.5! sm:inline-flex">
             Request Proposal
           </button>
@@ -247,7 +249,9 @@ export function Header({ menu }: { menu: MenuGroup[] }) {
             >
               Request Proposal
             </button>
-            <a href={site.phoneHref} className="btn-ghost">Call {site.phone}</a>
+            {site.phone && site.phoneHref && (
+              <a href={site.phoneHref} className="btn-ghost">Call {site.phone}</a>
+            )}
           </div>
         </nav>
       </div>

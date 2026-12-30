@@ -184,10 +184,12 @@ export function Contact() {
             Do you have a project you&apos;d like to discuss? Tell us about your business and goals. We reply within one business day with next steps and a free proposal.
           </p>
           <dl className="mt-10 grid gap-5">
-            <div>
-              <dt className="text-sm text-black/60">Call us</dt>
-              <dd><a href={site.phoneHref} className="text-xl font-bold hover:underline">{site.phone}</a></dd>
-            </div>
+            {site.phone && site.phoneHref && (
+              <div>
+                <dt className="text-sm text-black/60">Call us</dt>
+                <dd><a href={site.phoneHref} className="text-xl font-bold hover:underline">{site.phone}</a></dd>
+              </div>
+            )}
             <div>
               <dt className="text-sm text-black/60">Email</dt>
               <dd><a href={`mailto:${site.email}`} className="text-xl font-bold break-words hover:underline">{site.email}</a></dd>

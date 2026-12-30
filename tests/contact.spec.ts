@@ -7,7 +7,7 @@ test.describe("Contact page", () => {
     await expect(page.locator("h1")).toContainText("Let's");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/contact$/);
     await expect(page.getByRole("form", { name: "Project enquiry" })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Call us/ })).toHaveAttribute("href", /^tel:/);
+    await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
     await expect(page.getByRole("link", { name: /Email us/ })).toHaveAttribute("href", /^mailto:/);
     await expect(page.locator("#faq-title")).toBeVisible();
     const types = await page.locator('script[type="application/ld+json"]').evaluateAll((els) =>
@@ -37,5 +37,14 @@ test.describe("Contact page", () => {
 
   test("is in the sitemap", async ({ request }) => {
     expect(await (await request.get("/sitemap.xml")).text()).toContain("/contact<");
+  });
+
+  test("no phone number, office hours or sitemap link while the number is pending", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+    const footer = page.locator("footer");
+    await expect(footer.getByText(/Mon to Fri|Call:/)).toHaveCount(0);
+    await expect(footer.locator('a[href="/sitemap.xml"]')).toHaveCount(0);
+    await expect(footer.locator('a[href^="mailto:"] svg')).toHaveCount(1);
   });
 });
