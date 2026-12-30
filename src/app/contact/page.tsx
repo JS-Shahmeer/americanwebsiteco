@@ -14,10 +14,9 @@ export const metadata: Metadata = {
   openGraph: { title: `${contact.metaTitle} | ${site.name}`, description: contact.metaDescription, url: "/contact" },
 };
 
-const ways = [
-  { label: "Call us", value: site.phone, href: site.phoneHref, icon: "M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" },
+const ways: { label: string; value: string; href?: string; icon: string }[] = [
+  ...(site.phone && site.phoneHref ? [{ label: "Call us", value: site.phone, href: site.phoneHref, icon: "M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" }] : []),
   { label: "Email us", value: site.email, href: `mailto:${site.email}`, icon: "M3 5h18v14H3zM3 6l9 7 9-7" },
-  { label: "Office hours", value: site.hours, icon: "M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" },
 ];
 
 export default function ContactPage() {
@@ -120,7 +119,7 @@ export default function ContactPage() {
                 contactPoint: {
                   "@type": "ContactPoint",
                   contactType: "sales",
-                  telephone: site.phone,
+                  ...(site.phone ? { telephone: site.phone } : {}),
                   email: site.email,
                   areaServed: "US",
                   availableLanguage: "English",

@@ -18,15 +18,9 @@ export function Footer() {
           <Logo />
           <p className="max-w-xs text-sm leading-relaxed text-dim">{site.tagline}</p>
           <address className="space-y-2 text-sm not-italic">
-            <a href={site.phoneHref} className="flex items-center gap-2 hover:text-brand">
-              <Dot /> Call: {site.phone}
-            </a>
             <a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:text-brand">
-              <Dot /> {site.email}
+              <MailIcon /> {site.email}
             </a>
-            <span className="flex items-center gap-2 text-dim">
-              <Dot /> {site.hours}
-            </span>
           </address>
         </div>
 
@@ -72,7 +66,6 @@ export function Footer() {
             <li><Link href="/privacy-policy" className="hover:text-paper">Privacy Policy</Link></li>
             <li><Link href="/terms" className="hover:text-paper">Terms & Conditions</Link></li>
             <li><Link href="/refund-policy" className="hover:text-paper">Refund Policy</Link></li>
-            <li><a href="/sitemap.xml" className="hover:text-paper">Sitemap</a></li>
           </ul>
         </div>
       </div>
@@ -80,8 +73,13 @@ export function Footer() {
   );
 }
 
-function Dot() {
-  return <span className="size-1.5 rounded-full bg-brand" aria-hidden="true" />;
+function MailIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-4 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
+    </svg>
+  );
 }
 
 function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
