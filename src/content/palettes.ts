@@ -3,7 +3,7 @@
  * delete PaletteSwitcher from the layout) once a final palette is chosen,
  * then copy that palette's values into the @theme block in globals.css.
  */
-export const paletteSwitcher = true;
+export const paletteSwitcher = false;
 
 export const palettes = [
   { id: "lime", name: "Electric Lime", color: "#c9f31d" },

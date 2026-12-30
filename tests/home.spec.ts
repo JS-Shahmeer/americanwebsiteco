@@ -135,8 +135,8 @@ test("work section pins the giant word and lists every project", async ({ page }
 test("hero shows the review platform badges", async ({ page }) => {
   await page.goto("/");
   const list = page.getByRole("list", { name: "Review platforms" });
-  await expect(list.getByRole("listitem")).toHaveCount(5);
-  for (const name of ["DesignRush", "Clutch", "Thumbtack", "Bark", "Trustpilot"]) {
+  await expect(list.getByRole("listitem")).toHaveCount(4);
+  for (const name of ["DesignRush", "Clutch", "Bark", "Trustpilot"]) {
     await expect(list.getByText(name, { exact: true })).toBeVisible();
   }
 });
