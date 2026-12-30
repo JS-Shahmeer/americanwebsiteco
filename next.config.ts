@@ -14,14 +14,6 @@ const nextConfig: NextConfig = {
       { source: "/services/marketing", destination: "/services/social-media-marketing", permanent: true },
     ];
   },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 export default nextConfig;

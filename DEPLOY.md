@@ -14,9 +14,11 @@ The site is a standard Next.js 16 app (`next build` + `next start`). It runs on 
 | Framework preset | Next.js |
 | Node version | 22.x (20.x also works; Next.js 16 needs 20.9 or newer) |
 | Package manager | npm |
-| Build command | `npm run build` |
+| Build command | `npm run build` (must be this, not `next build`) |
 | Start command (if asked) | `npm start` |
 | Output directory (if asked) | `.next` |
+
+`npm run build` runs `next build --webpack`. Hostinger's web app hosting blocks the local connections Turbopack (the default Next.js 16 bundler) uses for CSS, which fails with "Node.js worker processes could not connect to Turbopack". Webpack builds the same site without that.
 
 `next start` listens on the `PORT` Hostinger provides, so no port setting is needed.
 
